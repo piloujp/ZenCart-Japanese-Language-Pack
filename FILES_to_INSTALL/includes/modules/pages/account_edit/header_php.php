@@ -49,7 +49,7 @@ if (!empty($_POST['action']) && $_POST['action'] === 'process') {
         $messageStack->add('account_edit', ENTRY_FIRST_NAME_ERROR);
     }
 
-    if ($_SESSION['language'] == 'japanese') {
+    if ($_SESSION['language'] === 'japanese') {
         $firstname_kana = zen_db_prepare_input($_POST['firstname_kana']);
         if (mb_strlen($firstname_kana) < zen_config('ENTRY_FIRST_NAME_MIN_LENGTH')) {
             $error = true;
@@ -62,7 +62,7 @@ if (!empty($_POST['action']) && $_POST['action'] === 'process') {
         $messageStack->add('account_edit', ENTRY_LAST_NAME_ERROR);
     }
 
-    if ($_SESSION['language'] == 'japanese') {
+    if ($_SESSION['language'] === 'japanese') {
         $lastname_kana = zen_db_prepare_input($_POST['lastname_kana']);
         if (mb_strlen($lastname_kana) < zen_config('ENTRY_LAST_NAME_MIN_LENGTH')) {
             $error = true;
@@ -132,7 +132,7 @@ if (!empty($_POST['action']) && $_POST['action'] === 'process') {
             ['fieldName' => 'customers_email_format', 'value' => $email_format, 'type' => 'stringIgnoreNull'],
         ];
 
-        if ($_SESSION['language'] == 'japanese') {
+        if ($_SESSION['language'] === 'japanese') {
             $sql_data_array[] = ['fieldName'=>'customers_firstname_kana', 'value' => $firstname_kana, 'type' => 'stringIgnoreNull'];
             $sql_data_array[] = ['fieldName'=>'customers_lastname_kana', 'value' => $lastname_kana, 'type' => 'stringIgnoreNull'];
         }
@@ -165,6 +165,10 @@ if (!empty($_POST['action']) && $_POST['action'] === 'process') {
             ['fieldName' => 'entry_firstname', 'value' => $firstname, 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'entry_lastname', 'value' => $lastname, 'type' => 'string'],
         ];
+        if ($_SESSION['language'] === 'japanese') {
+            $sql_data_array[] = ['fieldName'=>'entry_firstname_kana', 'value' => $firstname_kana, 'type' => 'stringIgnoreNull'];
+            $sql_data_array[] = ['fieldName'=>'entry_lastname_kana', 'value' => $lastname_kana, 'type' => 'stringIgnoreNull'];
+        }
         $customer->updatePrimaryAddress($sql_data_array);
 
         $zco_notifier->notify('NOTIFY_HEADER_ACCOUNT_EDIT_UPDATES_COMPLETE');

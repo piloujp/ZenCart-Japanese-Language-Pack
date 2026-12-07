@@ -239,6 +239,15 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
                                 array('fieldName'=>'customers_lastname', 'value'=>$lastname, 'type'=>'stringIgnoreNull'),
                                 array('fieldName'=>'customers_default_address_id', 'value'=>$_GET['edit'], 'type'=>'integer'));
 
+      if ($_SESSION['language'] == 'japanese') {
+        $sql_data_array[] = array('fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull');
+        $sql_data_array[] = array('fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull');
+      }
+        $sql_data_array[] = array('fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull');
+        if (ACCOUNT_FAX_NUMBER == 'true') {
+          $sql_data_array[] = array('fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull');
+        }
+
         if (zen_config('ACCOUNT_GENDER') === 'true') $sql_data_array[] = array('fieldName'=>'customers_gender', 'value'=>$gender, 'type'=>'enum:m|f');
         $where_clause = "customers_id = :customersID";
         $where_clause = $db->bindVars($where_clause, ':customersID', $_SESSION['customer_id'], 'integer');
