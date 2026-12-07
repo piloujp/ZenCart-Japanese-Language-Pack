@@ -1594,7 +1594,7 @@ class order extends base
             'suburb' => $address['suburb'],
             'city' => $address['city'],
             'postcode' => $address['postcode'],
-            'state' => ((zen_not_null($address['state'])) ? $address['state'] : $address['zone_name']),
+            'state' => ((zen_not_null($address['state'])) ? ($_SESSION['language'] === 'japanese' && $address['country_name'] === 'Japan' ? $address['zone_iso'] : $address['state']) : $address['zone_name']),
             'state_code' => ((zen_not_null($address['zone_iso'])) ? $address['zone_iso'] : $address['zone_name']),
             'zone_id' => $address['zone_id'],
             'country' => [
