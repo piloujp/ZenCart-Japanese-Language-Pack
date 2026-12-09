@@ -189,4 +189,4 @@ FROM project_version;
 
 ## Now set to new version
 UPDATE project_version SET project_version_comment = 'New Installation with Japanese Pack v2.2.2', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Main';
-UPDATE project_version SET project_version_minor = '2.0210', project_version_comment = 'New Installation with Japanese Pack v2.2.2', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Database';
+UPDATE project_version SET project_version_minor = '3.0210', project_version_comment = 'New Installation with Japanese Pack v2.2.2', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Database';
