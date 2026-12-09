@@ -105,6 +105,7 @@ return [
     'TEXT_HELP_CONTENT_UPGRADEADMINPWD' => '%%TEXT_HELP_CONTENT_UPGRADEADMINNAME%%',
     'TEXT_VALIDATION_ADMIN_PASSWORD' => '有効なパスワードが必要です',
     'TEXT_ERROR_ADMIN_CREDENTIALS' => '有効な管理者権限を確認することが出来ませんでした。<br><br>' . '%%TEXT_HELP_CONTENT_UPGRADEADMINNAME%%',
+    'TEXT_ERROR_UPGRADE_NOT_AUTHORIZED' => 'データベースのアップグレード要求は承認されませんでした。管理者資格情報を再入力して、再度お試しください。',
     'TEXT_UPGRADE_IN_PROGRESS' => 'アップグレードの実行中です。処理の各ステップの進行状況については、以下に表示されます ...',
     'TEXT_UPGRADE_TO_VER_X_COMPLETED' => 'バージョン %s へのアップグレードが完了しました。',
     'TEXT_CANNOT_DETECT_VERSION' => '致命的なエラー: 既存の Zen Cart データベースのバージョンを検出できません。バージョンが古すぎるか (v1.2.6 より前の場合は、まず v1.2.6 にアップグレードしてください)、または深刻な損傷を受けています。',
