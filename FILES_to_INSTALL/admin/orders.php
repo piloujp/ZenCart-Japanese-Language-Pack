@@ -609,9 +609,7 @@ if (!empty($action) && $order_exists === true) {
                                 <td><strong><?= ENTRY_CUSTOMER_ADDRESS ?></strong><br>
                                         <button type="button" class="btn btn-xs btn-default mt-3" title="<?= TEXT_COPY ?>" onclick="copyToClipboard('customer', this)"><?= TEXT_COPY ?></button>
                                 </td>
-                                <td><?= zen_address_format($order->customer['format_id'], $order->customer, 1, '', '<br>')
-                                    . (!empty($order->customer['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . $order->customer['name_kana'] . '</small>' : '') ?>
-                                </td>
+                                <td><?= zen_address_format($order->customer['format_id'], $order->customer, 1, '', '<br>') ?></td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
@@ -645,7 +643,7 @@ if (!empty($action) && $order_exists === true) {
                                 <td><a href="tel:<?= preg_replace('/\s+/', '', zen_output_string_protected($order->customer['telephone'])) ?>"><?= zen_output_string_protected($order->customer['telephone']) ?></a></td>
                             </tr>
                             <?php
-                            if (!empty($order->customer['fax']) && (preg_replace('/\s+/', '', zen_output_string_protected($order->customer['fax'])) != preg_replace('/\s+/', '', zen_output_string_protected($order->customer['telephone'])))) {
+                            if (!empty($order->customer['fax'])) {
                             ?>
                             <tr>
                                 <td><strong><?php echo ENTRY_FAX_NUMBER; ?></strong></td>
@@ -701,12 +699,7 @@ if (!empty($action) && $order_exists === true) {
                                     <button type="button" class="btn btn-xs btn-default mt-3" title="<?= TEXT_COPY ?>" onclick="copyToClipboard('delivery', this)"><?= TEXT_COPY ?></button>
                                     <?php } ?>
                                 </td>
-                                <td><?= (empty($order->delivery) ? TEXT_NONE : zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>'))
-                                    . (!empty($order->delivery['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . $order->delivery['name_kana'] . '</small>' : '')
-                                    . (!empty($order->delivery['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . $order->delivery['telephone'] . '</small>' : '')
-                                    . (!empty($order->delivery['fax']) && $order->delivery['fax'] != $order->delivery['telephone'] ? '<br><small>' . ENTRY_FAX_NUMBER . $order->delivery['fax'] . '</small>' : '')
-                                    . (!empty($order->delivery['timespec']) ? '<br><small>' . TEXT_TIME_SPECIFY . $order->delivery['timespec'] . '</small>' :'') ?>
-                                </td>
+                                <td><?= empty($order->delivery) ? TEXT_NONE : zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>') ?></td>
                             </tr>
 <?php if (!empty($order->delivery)) { ?>
                             <tr>
@@ -745,11 +738,7 @@ if (!empty($action) && $order_exists === true) {
                                 <td><strong><?= ENTRY_BILLING_ADDRESS ?></strong><br>
                                         <button type="button" class="btn btn-xs btn-default mt-3" title="<?= TEXT_COPY ?>" onclick="copyToClipboard('billing', this)"><?= TEXT_COPY ?></button>
                                 </td>
-                                <td><?= zen_address_format($order->billing['format_id'], $order->billing, 1, '', '<br>')
-                                    . (!empty($order->billing['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . $order->billing['name_kana'] . '</small>' : '')
-                                    . (!empty($order->billing['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . $order->billing['telephone'] . '</small>' : '')
-                                    . ((!empty($order->delivery['fax']) && $order->delivery['fax'] != $order->delivery['telephone']) ? '<br><small>' . ENTRY_FAX_NUMBER . $order->delivery['fax'] . '</small>' : '') ?>
-                                </td>
+                                <td><?= zen_address_format($order->billing['format_id'], $order->billing, 1, '', '<br>') ?></td>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>

@@ -553,7 +553,6 @@ class order extends base
         if (!empty($customer->getData('customers_firstname'))) {
             $this->customer = self::getAddress($customerAddresses, self::getAddressKey($customerAddresses, $customer->getData('customers_default_address_id')));
             $this->customer['telephone'] = $customer->getData('customers_telephone');
-            $this->customer['fax'] = $customer->getData('customers_fax');
             $this->customer['email_address'] = $customer->getData('customers_email_address');
         }
 
@@ -583,7 +582,6 @@ class order extends base
             ];
         } elseif (!is_null($deliveryKey)) {
             $this->delivery = self::getAddress($customerAddresses, $deliveryKey);
-            $this->delivery['timespec'] = (isset($_SESSION['shipping']['timespec'])) ? $_SESSION['shipping']['timespec'] : '';
         }
 
         if (!is_null($billKey)) {
@@ -881,7 +879,6 @@ class order extends base
     public function create(array $zf_ot_modules): ?int
     {
         global $db;
-        $japan_id = zen_country_iso_to_id('JP');
 
         $this->notify('NOTIFY_ORDER_CART_EXTERNAL_TAX_DURING_ORDER_CREATE', [], $zf_ot_modules);
 
@@ -910,33 +907,33 @@ class order extends base
 
         $sql_data_array = [
             'customers_id' => $_SESSION['customer_id'],
-            'customers_name' => ($this->customer['country']['id'] == $japan_id) ? $this->customer['lastname'] . ' ' . $this->customer['firstname'] : $this->customer['firstname'] . ' ' . $this->customer['lastname'],
+            'customers_name' => $this->customer['firstname'] . ' ' . $this->customer['lastname'],
             'customers_company' => $this->customer['company'],
             'customers_street_address' => $this->customer['street_address'],
             'customers_suburb' => $this->customer['suburb'],
             'customers_city' => $this->customer['city'],
             'customers_postcode' => $this->customer['postcode'],
-            'customers_state' => $_SESSION['language'] === 'japanese' && $this->customer['country']['title'] === 'Japan' ? $this->customer['state_code'] : $this->customer['state'],
+            'customers_state' => $this->customer['state'],
             'customers_country' => $this->customer['country']['title'],
             'customers_telephone' => $this->customer['telephone'],
             'customers_email_address' => $this->customer['email_address'],
             'customers_address_format_id' => $this->customer['format_id'],
-            'delivery_name' => ($this->delivery['country']['id'] == $japan_id) ? $this->delivery['lastname'] . ' ' . $this->delivery['firstname'] : $this->delivery['firstname'] . ' ' . $this->delivery['lastname'],
+            'delivery_name' => $this->delivery['firstname'] . ' ' . $this->delivery['lastname'],
             'delivery_company' => $this->delivery['company'],
             'delivery_street_address' => $this->delivery['street_address'],
             'delivery_suburb' => $this->delivery['suburb'],
             'delivery_city' => $this->delivery['city'],
             'delivery_postcode' => $this->delivery['postcode'],
-            'delivery_state' => $_SESSION['language'] === 'japanese' && $this->delivery['country']['title'] === 'Japan' ? $this->delivery['state_code'] : $this->delivery['state'],
+            'delivery_state' => $this->delivery['state'],
             'delivery_country' => $this->delivery['country']['title'],
             'delivery_address_format_id' => (int)$this->delivery['format_id'],
-            'billing_name' => ($this->billing['country']['id'] == $japan_id) ? $this->billing['lastname'] . ' ' . $this->billing['firstname'] : $this->billing['firstname'] . ' ' . $this->billing['lastname'],
+            'billing_name' => $this->billing['firstname'] . ' ' . $this->billing['lastname'],
             'billing_company' => $this->billing['company'],
             'billing_street_address' => $this->billing['street_address'],
             'billing_suburb' => $this->billing['suburb'],
             'billing_city' => $this->billing['city'],
             'billing_postcode' => $this->billing['postcode'],
-            'billing_state' => $_SESSION['language'] === 'japanese' && $this->billing['country']['title'] === 'Japan' ? $this->billing['state_code'] : $this->billing['state'],
+            'billing_state' => $this->billing['state'],
             'billing_country' => $this->billing['country']['title'],
             'billing_address_format_id' => $this->billing['format_id'],
             'payment_method' => (($this->info['payment_module_code'] === '' && $this->info['payment_method'] === '') ? PAYMENT_METHOD_GV : $this->info['payment_method']),
@@ -959,15 +956,6 @@ class order extends base
             'language_code' => $_SESSION['languages_code'],
             'order_weight' => $_SESSION['cart']->weight,
             'is_wholesale' => $this->info['is_wholesale'],
-            'customers_fax' => $this->customer['fax'],
-            'customers_name_kana' => $this->customer['lastname_kana'] . ' ' . $this->customer['firstname_kana'],
-            'delivery_telephone' => $this->delivery['telephone'],
-            'delivery_fax' => $this->delivery['fax'],
-            'delivery_name_kana' => $this->delivery['lastname_kana'] . ' ' . $this->delivery['firstname_kana'],
-            'billing_telephone' => $this->billing['telephone'],
-            'billing_fax' => $this->billing['fax'],
-            'billing_name_kana' => $this->billing['lastname_kana'] . ' ' . $this->billing['firstname_kana'],
-            'delivery_timespec' => $this->delivery['timespec'],
         ];
 
         zen_db_perform(TABLE_ORDERS, $sql_data_array);
@@ -1379,12 +1367,10 @@ class order extends base
         // let's start with the email confirmation
         // make an array to store the html version
         $html_msg = [];
-        $japan_id = zen_country_iso_to_id('JP');
-        $customerGreet = $this->customer['country']['id'] == $japan_id || $_SESSION['language'] === 'japanese' ? $this->customer['lastname'] . ' ' . $this->customer['firstname'] . EMAIL_GREET : $this->customer['firstname'] . ' ' . $this->customer['lastname'];
 
         //intro area
-        $email_order = EMAIL_TEXT_HEADER . "\n\n" .
-            $customerGreet . "\n\n" .
+        $email_order = EMAIL_TEXT_HEADER . EMAIL_TEXT_FROM . zen_config('STORE_NAME') . "\n\n" .
+            $this->customer['firstname'] . ' ' . $this->customer['lastname'] . "\n\n" .
             EMAIL_THANKS_FOR_SHOPPING . "\n" . EMAIL_DETAILS_FOLLOW . "\n" .
             EMAIL_SEPARATOR . "\n" .
             EMAIL_TEXT_ORDER_NUMBER . ' ' . $zf_insert_id . "\n" .
@@ -1394,7 +1380,6 @@ class order extends base
         $html_msg['EMAIL_TEXT_HEADER'] = EMAIL_TEXT_HEADER;
         $html_msg['EMAIL_TEXT_FROM'] = EMAIL_TEXT_FROM;
         $html_msg['INTRO_STORE_NAME'] = zen_config('STORE_NAME');
-        $html_msg['EMAIL_GREET'] = EMAIL_GREET;
         $html_msg['EMAIL_THANKS_FOR_SHOPPING'] = EMAIL_THANKS_FOR_SHOPPING;
         $html_msg['EMAIL_DETAILS_FOLLOW'] = EMAIL_DETAILS_FOLLOW;
         $html_msg['INTRO_ORDER_NUM_TITLE'] = EMAIL_TEXT_ORDER_NUMBER;
@@ -1448,19 +1433,11 @@ class order extends base
         }
         $html_msg['SHIPPING_METHOD_TITLE'] = HEADING_SHIPPING_METHOD;
         $html_msg['SHIPPING_METHOD_DETAIL'] = (!empty($this->info['shipping_method'])) ? $this->info['shipping_method'] : 'n/a';
-        $html_msg['TEXT_TIME_SPECIFY'] = (!empty($this->delivery['timespec'])) ? TEXT_TIME_SPECIFY : '';
-        $html_msg['TIMESPEC'] = (!empty($this->delivery['timespec'])) ? $this->delivery['timespec'] : '';
 
         if ($this->content_type !== 'virtual' && !$storepickup) {
-            if (!empty($this->delivery['timespec'])) {
-            $email_order .= "\n" . EMAIL_TEXT_DELIVERY_ADDRESS . "\n" .
-                EMAIL_SEPARATOR . "\n" . zen_address_label($_SESSION['customer_id'], $_SESSION['sendto'], false, '', "\n") . "\n" .
-                EMAIL_TEXT_TELEPHONE . $this->delivery['telephone'] . "\n" . TEXT_TIME_SPECIFY . $this->delivery['timespec'] . "\n\n";
-            } else {
             $email_order .= "\n" . EMAIL_TEXT_DELIVERY_ADDRESS . "\n" .
                 EMAIL_SEPARATOR . "\n" .
                 zen_address_label($_SESSION['customer_id'], $_SESSION['sendto'], false, '', "\n") . "\n";
-            }
         }
         if (!empty($this->customer['telephone'])) {
             $email_order .= EMAIL_TEXT_TELEPHONE . $this->customer['telephone'] . "\n\n";

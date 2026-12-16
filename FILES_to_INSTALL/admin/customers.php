@@ -81,14 +81,10 @@ if (!empty($action)) {
             }
 
             $customers_firstname = zen_db_prepare_input(zen_sanitize_string($_POST['customers_firstname']));
-            $customers_firstname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['customers_firstname_kana'] ?? ''));
             $customers_lastname = zen_db_prepare_input(zen_sanitize_string($_POST['customers_lastname']));
-            $customers_lastname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['customers_lastname_kana'] ?? ''));
             $customers_email_address = zen_db_prepare_input($_POST['customers_email_address']);
             $customers_telephone = zen_db_prepare_input($_POST['customers_telephone']);
-            $entry_telephone = zen_db_prepare_input($_POST['entry_telephone'] ?? '');
             $customers_fax = zen_db_prepare_input($_POST['customers_fax'] ?? '');
-            $entry_fax = zen_db_prepare_input($_POST['entry_fax'] ?? '');
             $customers_newsletter = zen_db_prepare_input($_POST['customers_newsletter']);
             $customers_group_pricing = (int)($_POST['customers_group_pricing'] ?? 0); //- Not present if wholesale pricing is selected!
             $customers_email_format = zen_db_prepare_input($_POST['customers_email_format']);
@@ -179,9 +175,7 @@ if (!empty($action)) {
             if ($error === false) {
                 $sql_data_array = [
                     ['fieldName' => 'customers_firstname', 'value' => $customers_firstname, 'type' => 'stringIgnoreNull'],
-                    ['fieldName' => 'customers_firstname_kana', 'value' => $customers_firstname_kana, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'customers_lastname', 'value' => $customers_lastname, 'type' => 'stringIgnoreNull'],
-                    ['fieldName' => 'customers_lastname_kana', 'value' => $customers_lastname_kana, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'customers_email_address', 'value' => $customers_email_address, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'customers_telephone', 'value' => $customers_telephone, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'customers_fax', 'value' => $customers_fax, 'type' => 'stringIgnoreNull'],
@@ -215,15 +209,11 @@ if (!empty($action)) {
 
                 $sql_data_array = [
                     ['fieldName' => 'entry_firstname', 'value' => $customers_firstname, 'type' => 'stringIgnoreNull'],
-                    ['fieldName' => 'entry_firstname_kana', 'value' => $customers_firstname_kana, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'entry_lastname', 'value' => $customers_lastname, 'type' => 'stringIgnoreNull'],
-                    ['fieldName' => 'entry_lastname_kana', 'value' => $customers_lastname_kana, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'entry_street_address', 'value' => $entry_street_address, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'entry_postcode', 'value' => $entry_postcode, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'entry_city', 'value' => $entry_city, 'type' => 'stringIgnoreNull'],
                     ['fieldName' => 'entry_country_id', 'value' => $entry_country_id, 'type' => 'integer'],
-                    ['fieldName' => 'entry_telephone', 'value' => $entry_telephone, 'type' => 'stringIgnoreNull'],
-                    ['fieldName' => 'entry_fax', 'value' => $entry_fax, 'type' => 'stringIgnoreNull'],
                 ];
 
                 if (zen_config('ACCOUNT_COMPANY') === 'true') {
@@ -628,57 +618,6 @@ if ($action === 'edit' || $action === 'update') {
                     <?= ($error === true && $entry_email_address_check_error === true) ? '&nbsp;' . ENTRY_EMAIL_ADDRESS_ERROR : '' ?>
                 </div>
             </div>
-             <div class="form-group">
-                <?= zen_draw_label(ENTRY_TELEPHONE_NUMBER, 'customers_telephone', 'class="col-sm-3 control-label"') ?>
-                <div class="col-sm-9 col-md-6">
-                    <?= zen_draw_input_field(
-                        'customers_telephone',
-                        htmlspecialchars(
-                            $cInfo->customers_telephone,
-                            ENT_COMPAT,
-                            CHARSET,
-                            true
-                        ),
-                        zen_set_field_length(
-                            TABLE_CUSTOMERS,
-                            'customers_telephone',
-                            15
-                        ) . ' class="form-control" id="customers_telephone" minlength="' . zen_config('ENTRY_TELEPHONE_MIN_LENGTH') . '"',
-                        true
-                    ) ?>
-                </div>
-            </div>
-<?php
-    if (zen_config('ACCOUNT_FAX_NUMBER') === 'true') {
-?>
-            <div class="form-group">
-                <?= zen_draw_label(ENTRY_FAX_NUMBER, 'customers_fax', 'class="col-sm-3 control-label"') ?>
-                <div class="col-sm-9 col-md-6">
-<?php
-        if ($processed === true) {
-            echo $cInfo->customers_fax . zen_draw_hidden_field('customers_fax');
-        } else {
-            echo zen_draw_input_field(
-                'customers_fax',
-                htmlspecialchars(
-                    (string)$cInfo->customers_fax,
-                    ENT_COMPAT,
-                    CHARSET,
-                    true
-                ),
-                zen_set_field_length(
-                    TABLE_CUSTOMERS,
-                    'customers_fax',
-                    15
-                ) . ' class="form-control" id="customers_fax"'
-            );
-        }
-?>
-                </div>
-            </div>
-<?php
-    }
-?>
  <?php
     // -----
     // If a plugin has additional fields to add to the form, it supplies that information here.

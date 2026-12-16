@@ -93,26 +93,6 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
     $messageStack->add('addressbook', ENTRY_LAST_NAME_ERROR);
   }
 
-  if ($_SESSION['language'] == 'japanese') {
-    $firstname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['firstname_kana']));
-    if (mb_strlen($firstname_kana) < zen_config('ENTRY_FIRST_NAME_MIN_LENGTH')) {
-      $error = true;
-      $messageStack->add('addressbook', ENTRY_FIRST_NAME_KANA_ERROR);
-    }
-    $lastname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['lastname_kana']));
-    if (mb_strlen($lastname_kana) < zen_config('ENTRY_LAST_NAME_MIN_LENGTH')) {
-      $error = true;
-      $messageStack->add('addressbook', ENTRY_LAST_NAME_KANA_ERROR);
-    }
-  }
-  $entry_telephone = zen_db_prepare_input($_POST['entry_telephone']);
-  if (strlen($entry_telephone) < zen_config('ENTRY_TELEPHONE_MIN_LENGTH')) {
-      $error = true;
-      $messageStack->add('addressbook', ENTRY_TELEPHONE_NUMBER_ERROR);
-  }
-  if (ACCOUNT_FAX_NUMBER == 'true') {
-      $entry_fax = zen_db_prepare_input($_POST['entry_fax']);
-  }
   if (mb_strlen($street_address) < zen_config('ENTRY_STREET_ADDRESS_MIN_LENGTH')) {
     $error = true;
     $messageStack->add('addressbook', ENTRY_STREET_ADDRESS_ERROR);
@@ -210,15 +190,6 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
       }
     }
 
-      if ($_SESSION['language'] == 'japanese') {
-        $sql_data_array[] = array('fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull');
-        $sql_data_array[] = array('fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull');
-      }
-        $sql_data_array[] = array('fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull');
-        if (ACCOUNT_FAX_NUMBER == 'true') {
-          $sql_data_array[] = array('fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull');
-        }
-
     if ($_POST['action'] == 'update') {
       $where_clause = "address_book_id = :edit and customers_id = :customersID";
       $where_clause = $db->bindVars($where_clause, ':customersID', $_SESSION['customer_id'], 'integer');
@@ -238,15 +209,6 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
         $sql_data_array = array(array('fieldName'=>'customers_firstname', 'value'=>$firstname, 'type'=>'stringIgnoreNull'),
                                 array('fieldName'=>'customers_lastname', 'value'=>$lastname, 'type'=>'stringIgnoreNull'),
                                 array('fieldName'=>'customers_default_address_id', 'value'=>$_GET['edit'], 'type'=>'integer'));
-
-      if ($_SESSION['language'] == 'japanese') {
-        $sql_data_array[] = array('fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull');
-        $sql_data_array[] = array('fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull');
-      }
-        $sql_data_array[] = array('fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull');
-        if (ACCOUNT_FAX_NUMBER == 'true') {
-          $sql_data_array[] = array('fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull');
-        }
 
         if (zen_config('ACCOUNT_GENDER') === 'true') $sql_data_array[] = array('fieldName'=>'customers_gender', 'value'=>$gender, 'type'=>'enum:m|f');
         $where_clause = "customers_id = :customersID";
