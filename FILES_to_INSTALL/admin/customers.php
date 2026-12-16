@@ -649,7 +649,7 @@ if ($action === 'edit' || $action === 'update') {
                 </div>
             </div>
 <?php
-    if (ACCOUNT_FAX_NUMBER === 'true') {
+    if (zen_config('ACCOUNT_FAX_NUMBER') === 'true') {
 ?>
             <div class="form-group">
                 <?= zen_draw_label(ENTRY_FAX_NUMBER, 'customers_fax', 'class="col-sm-3 control-label"') ?>
