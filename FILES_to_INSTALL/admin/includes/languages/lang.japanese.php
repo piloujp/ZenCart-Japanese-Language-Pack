@@ -207,7 +207,7 @@ $define = [
     'ENTRY_NEWSLETTER_NO' => '購読しない',
     'ENTRY_NEWSLETTER_YES' => '購読する',
     'ENTRY_NOTHING_TO_SEND' => 'メッセージの入力内容がありません。',
-    'ENTRY_ORDER_ID' => '注文番号',
+    'ENTRY_ORDER_ID' => '注文番号：',
     'ENTRY_PASSWORD_CHANGE_ERROR' => '<strong>新しいパスワードを設定できませんでした。</strong><br>',
     'ENTRY_POST_CODE' => '郵便番号：',
     'ENTRY_POST_CODE_ERROR' => '&nbsp;<span class="errorText">' . zen_config('ENTRY_POSTCODE_MIN_LENGTH') . '文字以上</span>',
