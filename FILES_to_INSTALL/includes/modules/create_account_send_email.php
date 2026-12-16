@@ -42,7 +42,7 @@ if ($send_welcome_email !== true) {
 }
 
 // build the message content
-$name = $firstname . ' ' . $lastname;
+$name = $_SESSION['language'] === 'japanese' ? $lastname . ' ' . $firstname : $firstname . ' ' . $lastname;
 
 if (zen_config('ACCOUNT_GENDER') === 'true') {
     $email_text = sprintf(($gender === 'm') ? EMAIL_GREET_MR : EMAIL_GREET_MS, $lastname);
