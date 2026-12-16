@@ -129,30 +129,19 @@ function zen_get_country_zones(int|string $country_id): array
 {
     global $db;
     $zones_array = array();
-    if ($_SESSION['language'] === "japanese" && $country_id == zen_country_iso_to_id('JP')) {
-        $zones = $db->Execute("SELECT zone_id, zone_code, zone_name
-                            FROM " . TABLE_ZONES . "
-                            WHERE zone_country_id = " . (int)$country_id . "
-                            ORDER BY zone_id");
-        foreach ($zones as $zone) {
-            $zones_array[] = [
-                'id' => $zone['zone_id'],
-                'text' => $zone['zone_code'],
-                'zone_code' => $zone['zone_code'],
-                ];
-        }
-    } else {
-        $zones = $db->Execute("SELECT zone_id, zone_code, zone_name
-                            FROM " . TABLE_ZONES . "
-                            WHERE zone_country_id = " . (int)$country_id . "
-                            ORDER BY zone_name");
-        foreach ($zones as $zone) {
-            $zones_array[] = [
-                'id' => $zone['zone_id'],
-                'text' => $zone['zone_name'],
-                'zone_code' => $zone['zone_code'],
-                ];
-        }
+    $japan_id = zen_country_iso_to_id('JP');
+    $zone_var_name = ($_SESSION['language'] === "japanese" && (int)$country_id === $japan_id) ? 'zone_code' : 'zone_name';
+    $zone_orderby_var = ($_SESSION['language'] === "japanese" && (int)$country_id === $japan_id) ? 'zone_id' : 'zone_name';
+    $zones = $db->Execute("SELECT zone_id, zone_name, zone_code
+                           FROM " . TABLE_ZONES . "
+                           WHERE zone_country_id = " . (int)$country_id . "
+                           ORDER BY " . $zone_orderby_var);
+    foreach ($zones as $zone) {
+        $zones_array[] = [
+            'id' => $zone['zone_id'],
+            'text' => $zone[$zone_var_name],
+            'zone_code' => $zone['zone_code'],
+            ];
     }
 
     return $zones_array;

@@ -334,17 +334,11 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
         $output_string .= '  } else if (' . $country . ' == "' . $countries->fields['zone_country_id'] . '") {' . "\n";
       }
 
-      if ($_SESSION['language'] == "japanese" AND (int)$countries->fields['zone_country_id'] == zen_country_iso_to_id('JP')) {
+      $zone_var_name = ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) ? 'zone_id' : 'zone_name';
       $states = $db->Execute("SELECT zone_code AS zone_name, zone_id
                               FROM " . TABLE_ZONES . "
                               WHERE zone_country_id = '" . $countries->fields['zone_country_id'] . "'
-                              ORDER BY zone_id");
-      } else {
-      $states = $db->Execute("SELECT zone_name, zone_id
-                              FROM " . TABLE_ZONES . "
-                              WHERE zone_country_id = '" . $countries->fields['zone_country_id'] . "'
-                              ORDER BY zone_name");
-      }
+                              ORDER BY " . $zone_var_name);
 
       $num_state = 1;
       while (!$states->EOF) {
