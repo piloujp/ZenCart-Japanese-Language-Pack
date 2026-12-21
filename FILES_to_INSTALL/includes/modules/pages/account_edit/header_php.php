@@ -49,6 +49,7 @@ if (!empty($_POST['action']) && $_POST['action'] === 'process') {
         $messageStack->add('account_edit', ENTRY_FIRST_NAME_ERROR);
     }
 
+// BOF Japanese Language Pack modification
     if ($_SESSION['language'] === 'japanese') {
         $firstname_kana = zen_db_prepare_input($_POST['firstname_kana']);
         if (mb_strlen($firstname_kana) < zen_config('ENTRY_FIRST_NAME_MIN_LENGTH')) {
@@ -69,6 +70,7 @@ if (!empty($_POST['action']) && $_POST['action'] === 'process') {
             $messageStack->add('account_edit', ENTRY_LAST_NAME_KANA_ERROR);
         }
     }
+// EOF Japanese Language Pack modification
 
     if (zen_config('ACCOUNT_DOB') === 'true' && ((int)zen_config('ENTRY_DOB_MIN_LENGTH') > 0 || !empty($_POST['dob']))) {
         if (strlen($dob) > 10 || zen_valid_date($dob) === false) {
@@ -132,10 +134,12 @@ if (!empty($_POST['action']) && $_POST['action'] === 'process') {
             ['fieldName' => 'customers_email_format', 'value' => $email_format, 'type' => 'stringIgnoreNull'],
         ];
 
+// BOF Japanese Language Pack modification
         if ($_SESSION['language'] === 'japanese') {
             $sql_data_array[] = ['fieldName'=>'customers_firstname_kana', 'value' => $firstname_kana, 'type' => 'stringIgnoreNull'];
             $sql_data_array[] = ['fieldName'=>'customers_lastname_kana', 'value' => $lastname_kana, 'type' => 'stringIgnoreNull'];
         }
+// EOF Japanese Language Pack modification
 
         if ((int)zen_config('CUSTOMERS_REFERRAL_STATUS') === 2 && $customers_referral !== '') {
             $sql_data_array[] = ['fieldName' => 'customers_referral', 'value' => $customers_referral, 'type' => 'stringIgnoreNull'];
@@ -165,10 +169,12 @@ if (!empty($_POST['action']) && $_POST['action'] === 'process') {
             ['fieldName' => 'entry_firstname', 'value' => $firstname, 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'entry_lastname', 'value' => $lastname, 'type' => 'string'],
         ];
+// BOF Japanese Language Pack modification
         if ($_SESSION['language'] === 'japanese') {
             $sql_data_array[] = ['fieldName'=>'entry_firstname_kana', 'value' => $firstname_kana, 'type' => 'stringIgnoreNull'];
             $sql_data_array[] = ['fieldName'=>'entry_lastname_kana', 'value' => $lastname_kana, 'type' => 'stringIgnoreNull'];
         }
+// EOF Japanese Language Pack modification
         $customer->updatePrimaryAddress($sql_data_array);
 
         $zco_notifier->notify('NOTIFY_HEADER_ACCOUNT_EDIT_UPDATES_COMPLETE');

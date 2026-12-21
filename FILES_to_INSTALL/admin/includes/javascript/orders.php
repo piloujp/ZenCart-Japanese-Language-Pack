@@ -18,6 +18,7 @@ if (isset($action) && $action === 'edit') {
             $addressBlock[$address_type] = '';
             continue;
         }
+// BOF Japanese Language Pack Modification
         if ($order->{$address_type}['country']['title'] === 'Japan') {
             $addressBlock[$address_type] =
                 '〒' . $order->{$address_type}['postcode'] . '\n' .
@@ -44,6 +45,7 @@ if (isset($action) && $action === 'edit') {
                 (empty($order->{$address_type}['telephone']) ? '' : $order->{$address_type}['telephone']) . '\n' .
                 (empty($order->{$address_type}['email_address']) ? '' : $order->{$address_type}['email_address']);
         }
+// EOF Japanese Language Pack Modification
     }
     ?>
     <script>

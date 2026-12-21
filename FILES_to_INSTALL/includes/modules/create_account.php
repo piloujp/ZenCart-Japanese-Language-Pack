@@ -123,6 +123,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
         $messageStack->add('create_account', ENTRY_LAST_NAME_ERROR);
     }
 
+// BOF Japanese Language Pack modification
     if ($_SESSION['language'] === 'japanese') {
         $firstname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['firstname_kana']));
         $lastname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['lastname_kana']));
@@ -135,6 +136,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
             $messageStack->add('checkout_address', ENTRY_LAST_NAME_KANA_ERROR);
         }
     }
+// EOF Japanese Language Pack modification
 
     if (zen_config('ACCOUNT_DOB') === 'true') {
         if ((int)zen_config('ENTRY_DOB_MIN_LENGTH') > 0 or !empty($_POST['dob'])) {
@@ -281,13 +283,13 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
     //
     $field_length_checks = [
         [TABLE_CUSTOMERS, 'customers_firstname', $firstname, ENTRY_FIRST_NAME],
-        [TABLE_CUSTOMERS, 'customers_firstname_kana', $firstname_kana, ENTRY_FIRST_NAME_KANA],
+        [TABLE_CUSTOMERS, 'customers_firstname_kana', $firstname_kana, ENTRY_FIRST_NAME_KANA], // For Japanese Language Pack
         [TABLE_CUSTOMERS, 'customers_lastname', $lastname, ENTRY_LAST_NAME],
-        [TABLE_CUSTOMERS, 'customers_lastname_kana', $lastname_kana, ENTRY_LAST_NAME_KANA],
+        [TABLE_CUSTOMERS, 'customers_lastname_kana', $lastname_kana, ENTRY_LAST_NAME_KANA], // For Japanese Language Pack
         [TABLE_ADDRESS_BOOK, 'entry_firstname', $firstname, ENTRY_FIRST_NAME],
-        [TABLE_ADDRESS_BOOK, 'entry_firstname_kana', $firstname_kana, ENTRY_FIRST_NAME_KANA],
+        [TABLE_ADDRESS_BOOK, 'entry_firstname_kana', $firstname_kana, ENTRY_FIRST_NAME_KANA], // For Japanese Language Pack
         [TABLE_ADDRESS_BOOK, 'entry_lastname', $lastname, ENTRY_LAST_NAME],
-        [TABLE_ADDRESS_BOOK, 'entry_lastname_kana', $lastname_kana, ENTRY_LAST_NAME_KANA],
+        [TABLE_ADDRESS_BOOK, 'entry_lastname_kana', $lastname_kana, ENTRY_LAST_NAME_KANA], // For Japanese Language Pack
         [TABLE_CUSTOMERS, 'customers_email_address', $email_address, ENTRY_EMAIL_ADDRESS],
         [TABLE_CUSTOMERS, 'customers_nick', $nick, ENTRY_NICK],
         [TABLE_CUSTOMERS, 'customers_telephone', $telephone, ENTRY_TELEPHONE_NUMBER],
@@ -299,8 +301,8 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
         [TABLE_ADDRESS_BOOK, 'entry_city', $city, ENTRY_CITY],
         [TABLE_ADDRESS_BOOK, 'entry_state', $state, ENTRY_STATE],
         [TABLE_ADDRESS_BOOK, 'entry_postcode', $postcode, ENTRY_POST_CODE],
-        [TABLE_ADDRESS_BOOK, 'entry_telephone', $telephone, ENTRY_TELEPHONE_NUMBER],
-        [TABLE_ADDRESS_BOOK, 'entry_fax', $fax, ENTRY_FAX_NUMBER],
+        [TABLE_ADDRESS_BOOK, 'entry_telephone', $telephone, ENTRY_TELEPHONE_NUMBER], // For Japanese Language Pack
+        [TABLE_ADDRESS_BOOK, 'entry_fax', $fax, ENTRY_FAX_NUMBER], // For Japanese Language Pack
     ];
     foreach (zen_get_field_length_violations($field_length_checks) as [$field_label, $max_length]) {
         $error = true;
@@ -329,6 +331,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
 
         $customer = new Customer();
 
+// BOF Japanese Language Pack modification
         if ($_SESSION['language'] === 'japanese') {
             $data = compact(
                 'firstname', 'firstname_kana', 'lastname', 'lastname_kana', 'email_address', 'nick', 'email_format', 'telephone', 'fax',
@@ -344,6 +347,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
                 'suburb', 'city', 'zone_id', 'state', 'postcode', 'country', 'ip_address'
             );
         }
+// EOF Japanese Language Pack modification
 
         $result = $customer->create($data);
         if (!empty($result)) {

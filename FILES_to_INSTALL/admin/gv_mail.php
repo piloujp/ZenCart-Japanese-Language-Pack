@@ -94,11 +94,11 @@ if ($action !== '') {
                     VALUES (" . (int)$insert_id . ", 0, 'Admin', '" . zen_db_input($row['customers_email_address']) . "', now() )"
                 );
 
-                $message = EMAIL_SALUTATION . ' ' . $row['customers_firstname'] . ' ' . $row['customers_lastname'] . EMAIL_GREET . ',' . "\n\n";
+                $message = EMAIL_SALUTATION . ' ' . $row['customers_firstname'] . ' ' . $row['customers_lastname'] . EMAIL_GREET . ',' . "\n\n"; // For Japanese Language Pack
                 $html_msg['EMAIL_SALUTATION'] = EMAIL_SALUTATION;
                 $html_msg['EMAIL_FIRST_NAME'] = $row['customers_firstname'];
                 $html_msg['EMAIL_LAST_NAME'] = $row['customers_lastname'];
-                $html_msg['EMAIL_GREET'] = EMAIL_GREET;
+                $html_msg['EMAIL_GREET'] = EMAIL_GREET; // For Japanese Language Pack
 
                 $message .= zen_db_prepare_input($_POST['message']);
                 if (zen_config('EMAIL_USE_HTML') === 'true') {

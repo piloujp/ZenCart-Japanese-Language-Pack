@@ -52,6 +52,7 @@
   }
 ?>
 
+<?php // BOF Japanese Language Pack modification ?>
 <?php if ($_SESSION['language'] == 'japanese') { ?>
 <label class="inputLabel" for="lastname"><?php echo ENTRY_LAST_NAME; ?></label>
 <?php echo zen_draw_input_field('lastname', '', zen_set_field_length(TABLE_CUSTOMERS, 'customers_lastname', '40') . ' id="lastname" placeholder="' . ENTRY_LAST_NAME_TEXT . '"'. ((int)zen_config('ENTRY_LAST_NAME_MIN_LENGTH') > 0 ? ' required' : '')); ?>
@@ -127,6 +128,7 @@
 ?>
 
 <?php } else { ?>
+<?php // EOF Japanese Language Pack modification ?>
 
 <label class="inputLabel" for="firstname"><?php echo ENTRY_FIRST_NAME; ?></label>
 <?php echo zen_draw_input_field('firstname', '', zen_set_field_length(TABLE_CUSTOMERS, 'customers_firstname', '40') . ' id="firstname" placeholder="' . ENTRY_FIRST_NAME_TEXT . '"' . ((int)zen_config('ENTRY_FIRST_NAME_MIN_LENGTH') > 0 ? ' required' : '')); ?>
@@ -191,7 +193,7 @@
 ); ?>
 <br class="clearBoth">
 
-<?php } ?>
+<?php } // For Japanese Language Pack ?>
 
 </fieldset>
 

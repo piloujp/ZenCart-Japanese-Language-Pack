@@ -1013,6 +1013,7 @@ class Customer extends base
             return [];
         }
 
+// BOF Japanese Language Pack modification
         $sql =
             "SELECT ab.*,
                     entry_firstname AS firstname, entry_lastname AS lastname,
@@ -1034,6 +1035,7 @@ class Customer extends base
                     LEFT JOIN " . TABLE_ZONES . " z ON (ab.entry_zone_id = z.zone_id AND z.zone_country_id = c.countries_id)
               WHERE customers_id = :customersID
               ORDER BY firstname, lastname";
+// EOF Japanese Language Pack modification
 
         $sql = $db->bindVars($sql, ':customersID', $customer_id, 'integer');
         $results = $db->Execute($sql);
@@ -1054,15 +1056,15 @@ class Customer extends base
             $addressArray[] = [
                 'firstname' => $result['firstname'],
                 'lastname' => $result['lastname'],
-                'firstname_kana' => $result['firstname_kana'],
-                'lastname_kana' => $result['lastname_kana'],
+                'firstname_kana' => $result['firstname_kana'], // For Japanese Language Pack
+                'lastname_kana' => $result['lastname_kana'], // For Japanese Language Pack
                 'company' => $result['company'],
                 'address_book_id' => $result['address_book_id'],
                 'country_id' => $result['country_id'],
                 'country_iso' => $result['country_iso'],
                 'country_name' => $result['country_name'],
-                'telephone' => $result['telephone'],
-                'fax' => $result['fax'],
+                'telephone' => $result['telephone'], // For Japanese Language Pack
+                'fax' => $result['fax'], // For Japanese Language Pack
                 'format_id' => $format_id,
                 'address' => $result,
             ];
@@ -1287,6 +1289,7 @@ class Customer extends base
         $text_deleted = (defined('DB_TEXT_DELETED')) ? zen_db_input(constant('DB_TEXT_DELETED')) : 'deleted';
 
         if ($forget_only) {
+// BOF Japanese Language Pack modification
             $db->Execute(
                 "UPDATE " . TABLE_ADDRESS_BOOK . "
                     SET entry_gender = '',
@@ -1322,6 +1325,7 @@ class Customer extends base
                         customers_fax = ''
                   WHERE customers_id = " . (int)$this->customer_id
             );
+// EOF Japanese Language Pack modification
         } else {
             $db->Execute(
                 "DELETE FROM " . TABLE_ADDRESS_BOOK . "
@@ -1380,9 +1384,9 @@ class Customer extends base
 
         $sql_data_array = [
             ['fieldName' => 'customers_firstname', 'value' => $data['firstname'], 'type' => 'stringIgnoreNull'],
-            ['fieldName' => 'customers_firstname_kana', 'value' => $data['firstname_kana'] ?? '', 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'customers_firstname_kana', 'value' => $data['firstname_kana'] ?? '', 'type' => 'stringIgnoreNull'], // For Japanese Language Pack
             ['fieldName' => 'customers_lastname', 'value' => $data['lastname'], 'type' => 'stringIgnoreNull'],
-            ['fieldName' => 'customers_lastname_kana', 'value' => $data['lastname_kana'] ?? '', 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'customers_lastname_kana', 'value' => $data['lastname_kana'] ?? '', 'type' => 'stringIgnoreNull'], // For Japanese Language Pack
             ['fieldName' => 'customers_email_address', 'value' => $data['email_address'], 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'customers_nick', 'value' => $data['nick'], 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'customers_telephone', 'value' => $data['telephone'], 'type' => 'stringIgnoreNull'],
@@ -1423,15 +1427,15 @@ class Customer extends base
         $sql_data_array = [
             ['fieldName' => 'customers_id', 'value' => $customer_id, 'type' => 'integer'],
             ['fieldName' => 'entry_firstname', 'value' => $data['firstname'], 'type' => 'stringIgnoreNull'],
-            ['fieldName' => 'entry_firstname_kana', 'value' => $data['firstname_kana'] ?? '', 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'entry_firstname_kana', 'value' => $data['firstname_kana'] ?? '', 'type' => 'stringIgnoreNull'], // For Japanese Language Pack
             ['fieldName' => 'entry_lastname', 'value' => $data['lastname'], 'type' => 'stringIgnoreNull'],
-            ['fieldName' => 'entry_lastname_kana', 'value' => $data['lastname_kana'] ?? '', 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'entry_lastname_kana', 'value' => $data['lastname_kana'] ?? '', 'type' => 'stringIgnoreNull'], // For Japanese Language Pack
             ['fieldName' => 'entry_street_address', 'value' => $data['street_address'], 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'entry_postcode', 'value' => $data['postcode'], 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'entry_city', 'value' => $data['city'], 'type' => 'stringIgnoreNull'],
             ['fieldName' => 'entry_country_id', 'value' => $data['country'], 'type' => 'integer'],
-            ['fieldName' => 'entry_telephone', 'value' => $data['telephone'], 'type' => 'stringIgnoreNull'],
-            ['fieldName' => 'entry_fax', 'value' => $data['fax'], 'type' => 'stringIgnoreNull'],
+            ['fieldName' => 'entry_telephone', 'value' => $data['telephone'], 'type' => 'stringIgnoreNull'], // For Japanese Language Pack
+            ['fieldName' => 'entry_fax', 'value' => $data['fax'], 'type' => 'stringIgnoreNull'], // For Japanese Language Pack
         ];
 
         if (zen_config('ACCOUNT_GENDER') === 'true') {

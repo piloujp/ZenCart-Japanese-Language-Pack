@@ -129,6 +129,7 @@ function zen_get_country_zones(int|string $country_id): array
 {
     global $db;
     $zones_array = array();
+// BOF Japanese Language Pack modification
     $japan_id = zen_country_iso_to_id('JP');
     $zone_var_name = ($_SESSION['language'] === "japanese" && (int)$country_id === $japan_id) ? 'zone_code' : 'zone_name';
     $zone_orderby_var = ($_SESSION['language'] === "japanese" && (int)$country_id === $japan_id) ? 'zone_id' : 'zone_name';
@@ -140,6 +141,7 @@ function zen_get_country_zones(int|string $country_id): array
         $zones_array[] = [
             'id' => $zone['zone_id'],
             'text' => $zone[$zone_var_name],
+// EOF Japanese Language Pack modification
             'zone_code' => $zone['zone_code'],
             ];
     }
@@ -158,6 +160,7 @@ function zen_get_country_zones(int|string $country_id): array
 function zen_get_zone_name(int $country_id, int $zone_id, ?string $default_zone = '')
 {
     global $db;
+// BOF Japanese Language Pack modification
     $zone_var_name = ($_SESSION['language'] === "japanese" && $country_id == zen_country_iso_to_id('JP')) ? 'zone_code' : 'zone_name';
     $sql = "SELECT " . $zone_var_name . "
             FROM " . TABLE_ZONES . "
@@ -168,6 +171,7 @@ function zen_get_zone_name(int $country_id, int $zone_id, ?string $default_zone 
 
     if ($result->RecordCount()) {
         return $result->fields[$zone_var_name];
+// EOF Japanese Language Pack modification
     }
     return $default_zone;
 }
@@ -289,9 +293,11 @@ function zen_address_format($address_format_id = 1, $incoming = array(), $html =
     $address['state'] = !empty($incoming['state']) ? zen_output_string_protected($incoming['state']) : '';
     $address['postcode'] = !empty($incoming['postcode']) ? zen_output_string_protected($incoming['postcode']) : '';
     $address['zip'] = $address['postcode'];
+// BOF Japanese Language Pack modification
     $address['telephone'] = !empty($incoming['telephone']) ? zen_output_string_protected($incoming['telephone']) : '';
     $address['fax'] = !empty($incoming['fax']) ? zen_output_string_protected($incoming['fax']) : '';
     $address['salutation'] = !empty($incoming['salutation']) ? zen_output_string_protected($incoming['salutation']) : (!empty($incoming['firstname']) || !empty($incoming['lastname']) || !empty($incoming['name']) ? ADDRESS_SALUTATION : '');
+// EOF Japanese Language Pack modification
 
     $address['streets'] = !empty($address['suburb']) ? $address['street'] . $address['cr'] . $address['suburb'] : $address['street'];
 
@@ -363,9 +369,11 @@ function zen_address_format($address_format_id = 1, $incoming = array(), $html =
             'zip' => $address['$zip'],
             'cr' => $address['$cr'],
             'hr' => $address['$hr'],
+// BOF Japanese Language Pack modification
             'telephone' => $address['$telephone'],
             'fax' => $address['$fax'],
             'salutation' => $address['$salutation'],
+// EOF Japanese Language Pack modification
         ],
         $address_out
     );
@@ -386,6 +394,7 @@ function zen_address_format($address_format_id = 1, $incoming = array(), $html =
 function zen_address_label($customers_id, $address_id = 1, $html = false, $boln = '', $eoln = "\n")
 {
     global $db, $zco_notifier;
+// BOF Japanese Language Pack modification
     $sql = "SELECT entry_firstname AS firstname, entry_lastname AS lastname,
                    entry_company AS company, entry_street_address AS street_address,
                    entry_suburb AS suburb, entry_city AS city, entry_postcode AS postcode,
@@ -394,6 +403,7 @@ function zen_address_label($customers_id, $address_id = 1, $html = false, $boln 
             FROM " . TABLE_ADDRESS_BOOK . "
             WHERE customers_id = " . (int)$customers_id . "
             AND address_book_id = " . (int)$address_id;
+// EOF Japanese Language Pack modification
 
     $address = $db->Execute($sql);
 
