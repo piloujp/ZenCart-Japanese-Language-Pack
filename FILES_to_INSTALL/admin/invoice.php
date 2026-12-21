@@ -3,7 +3,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license https://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: JSWebSteve 2026 Jan 23 Modified in v2.2.1 $
+ * @version $Id: Ian Wilson 2026 Dec 15 Modified in v2.2.3 $
  */
 require('includes/application_top.php');
 // To override the $show_* or $attr_img_width values, see
@@ -124,7 +124,7 @@ if (empty($order->info)) {
     }
 ?>
               <tr>
-                <td class="main"><?php echo '<a href="mailto:' . $order->customer['email_address'] . '">' . $order->customer['email_address'] . '</a>'; ?></td>
+                <td class="main"><?php echo '<a href="mailto:' . zen_output_string_protected($order->customer['email_address']) . '">' . zen_output_string_protected($order->customer['email_address']) . '</a>'; ?></td>
               </tr>
             </table>
           </td>
@@ -135,11 +135,11 @@ if (empty($order->info)) {
               </tr>
               <tr>
                 <td class="main"><?php echo (!empty($order->delivery) ? zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>') : TEXT_NONE);
-                                echo !empty($order->delivery['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . $order->delivery['telephone'] . '</small>' : '';
+                                echo !empty($order->delivery['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($order->delivery['telephone']) . '</small>' : '';
                 ?></td>
               </tr>
               <tr>
-                <td class="main"><?php echo !empty($order->delivery['timespec']) ? '<small>' . TEXT_TIME_SPECIFY . $order->delivery['timespec'] . '</small>' :''; ?></td>
+                <td class="main"><?php echo !empty($order->delivery['timespec']) ? '<small>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) . '</small>' :''; ?></td>
               </tr>
             </table>
           </td>
@@ -252,7 +252,7 @@ if (empty($order->info)) {
              */
             $sort_order = false;
             $zco_notifier->notify('NOTIFY_ADMIN_INVOICE_SORT_DISPLAY', $order->products, $sort_order);
-            for ($ii = 0, $n = count($order->products); $ii < $n; $ii++) {
+            for ($ii = 0, $n = sizeof($order->products); $ii < $n; $ii++) {
                 if (is_array($sort_order)) {
                     $i = $sort_order[$ii];
                 } else {
@@ -277,7 +277,7 @@ if (empty($order->info)) {
               </td>
               <td class="dataTableContent"><?php echo $product_name; ?>
                   <?php
-                  if (isset($order->products[$i]['attributes']) && (($k = count($order->products[$i]['attributes'])) > 0)) {
+                  if (isset($order->products[$i]['attributes']) && (($k = sizeof($order->products[$i]['attributes'])) > 0)) {
                     ?>
                   <ul>
                       <?php
@@ -421,7 +421,7 @@ if (empty($order->info)) {
       ?>
       <table class="table">
           <?php
-          for ($i = 0, $n = count($order->totals); $i < $n; $i++) {
+          for ($i = 0, $n = sizeof($order->totals); $i < $n; $i++) {
             ?>
           <tr>
             <td>&nbsp;</td>

@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright Copyright 2003-2025 Zen Cart Development Team
+ * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: DrByte 2025 Oct 03 Modified in v2.2.0 $
+ * @version $Id: Ian Wilson 2026 Dec 08 Modified in v2.2.3 $
  */
 require 'includes/application_top.php';
 
@@ -90,25 +90,8 @@ if ($_GET['action'] == 'confirmrelease' && isset($_POST['gid'])) {
 
       zen_record_admin_activity('GV Queue entry released in the amount of ' . $gv_amount . ' for ' . $mail->fields['customers_email_address'], 'info');
 
-      $gv_result = $db->Execute("SELECT amount
-                                 FROM " . TABLE_COUPON_GV_CUSTOMER . "
-                                 WHERE customer_id = " . (int)$gv_resulta->fields['customer_id']);
-
-      $customer_gv = false;
-      $total_gv_amount = 0;
-      if ($gv_result->RecordCount() > 0) {
-        $total_gv_amount = $gv_result->fields['amount'];
-        $customer_gv = true;
-      }
-      $total_gv_amount += $gv_amount;
-      if ($customer_gv) {
-        $db->Execute("UPDATE " . TABLE_COUPON_GV_CUSTOMER . "
-                      SET amount = " . (float)$total_gv_amount . "
-                      WHERE customer_id = " . (int)$gv_resulta->fields['customer_id']);
-      } else {
-        $db->Execute("INSERT INTO " . TABLE_COUPON_GV_CUSTOMER . " (customer_id, amount)
-                      VALUES (" . (float)$gv_resulta->fields['customer_id'] . ", " . (int)$total_gv_amount . ")");
-      }
+      // one statement, so a customer spending their balance at the same moment is not overwritten
+      zen_gv_balance_add((int)$gv_resulta->fields['customer_id'], $gv_amount);
       $db->Execute("UPDATE " . TABLE_COUPON_GV_QUEUE . "
                     SET release_flag= 'Y'
                     WHERE unique_id = " . (int)$_POST['gid']);

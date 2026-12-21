@@ -6,7 +6,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: DrByte 2026 Feb 26 Modified in v2.2.1 $
+ * @version $Id: DrByte 2026 Jun 29 Modified in v2.2.3 $
  */
 
 /**
@@ -189,18 +189,10 @@ function zen_image_OLD($src, $title = '', $width = '', $height = '', $parameters
  * HTML image wrapper function
  * @since ZC v1.0.3
  */
-if (!function_exists('zen_image')) {
 function zen_image($src, $title = '', $width = '', $height = '', $parameters = '')
 {
     global $template_dir, $zco_notifier;
-    // off-site images hook
-    $image_html = '';
-    $GLOBALS['zco_notifier']->notify('NOTIFY_CATALOG_ZEN_IMAGE_OVERRIDE', compact('src', 'title', 'width', 'height', 'parameters'), $image_html);
 
-    if ($image_html !== '') {
-        return $image_html;
-    }
-    // end hook
     // soft clean the title attribute's value
     $title = zen_clean_html($title);
 
@@ -308,7 +300,6 @@ function zen_image($src, $title = '', $width = '', $height = '', $parameters = '
 
     return $image;
 }
-}
 
 /**
  * The HTML form submit button wrapper function
@@ -317,10 +308,10 @@ function zen_image($src, $title = '', $width = '', $height = '', $parameters = '
  */
   function zen_image_submit($image, $alt = '', $parameters = '', $sec_class = '') {
     global $template, $current_page_base, $zco_notifier;
-    if ((strtolower(IMAGE_USE_CSS_BUTTONS) === 'yes' || (strtolower(IMAGE_USE_CSS_BUTTONS) === 'found' && !is_file(DIR_FS_CATALOG . DIR_WS_TEMPLATE . 'buttons/' . $_SESSION['language'] . '/' . $image))) && mb_strlen($alt)<30) return zenCssButton($image, $alt, 'submit', $sec_class, $parameters);
+    if ((strtolower(IMAGE_USE_CSS_BUTTONS) === 'yes' || (strtolower(IMAGE_USE_CSS_BUTTONS) === 'found' && !file_exists(DIR_FS_CATALOG . DIR_WS_TEMPLATE . 'buttons/' . $_SESSION['language'] . '/' . $image))) && mb_strlen($alt)<30) return zenCssButton($image, $alt, 'submit', $sec_class, $parameters);
     $zco_notifier->notify('PAGE_OUTPUT_IMAGE_SUBMIT');
 
-    $image_submit = '<input type="image" src="' . zen_output_string($template->get_template_dir($image, DIR_WS_TEMPLATE, $current_page_base, 'buttons/' . $_SESSION['language']) . '/' . $image) . '" alt="' . zen_output_string($alt) . '"';
+    $image_submit = '<input type="image" src="' . zen_output_string($template->get_template_dir($image, DIR_WS_TEMPLATE, $current_page_base, 'buttons/' . $_SESSION['language'] . '/') . $image) . '" alt="' . zen_output_string($alt) . '"';
 
     if (!empty($alt)) $image_submit .= ' title="' . zen_output_string($alt) . '"';
 
@@ -535,17 +526,11 @@ function zen_js_zone_list(string $country, string $form, string $field) {
             $output_string .= '  } else if (' . $country . ' == "' . $countries->fields['zone_country_id'] . '") {' . "\n";
         }
 
-        if ($_SESSION['language'] == "japanese" AND (int)$countries->fields['zone_country_id'] == zen_country_iso_to_id('JP')) {
-            $sql = "SELECT zone_code AS zone_name, zone_id
-                    FROM " . TABLE_ZONES . "
-                    WHERE zone_country_id = " . (int)$countries->fields['zone_country_id'] . "
-                    ORDER BY zone_id";
-        } else {
-            $sql = "SELECT zone_name, zone_id
-                    FROM " . TABLE_ZONES . "
-                    WHERE zone_country_id = " . (int)$countries->fields['zone_country_id'] . "
-                    ORDER BY zone_name";
-        }
+        $zone_var_name = ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) ? 'zone_id' : 'zone_name'; // For Japanese Language Pack
+        $sql = "SELECT zone_name, zone_id
+                FROM " . TABLE_ZONES . "
+                WHERE zone_country_id = " . (int)$countries->fields['zone_country_id'] . "
+                ORDER BY " . $zone_var_name; // For Japanese Language Pack
         $results = $db->Execute($sql);
         $num_state = 1;
         foreach ($results as $state) {
@@ -605,7 +590,7 @@ function zen_draw_input_field($name, $value = '', $parameters = '', $type = 'tex
     }
 
     $field = '<input type="' . zen_output_string($type) . '" name="' . zen_sanitize_string(zen_output_string($name)) . '"';
-    if (isset($GLOBALS[$name]) && is_string($GLOBALS[$name]) && $GLOBALS[$name] !== '' && $reinsert_value == true) {
+    if (isset($GLOBALS[$name]) && is_string($GLOBALS[$name]) && $reinsert_value == true) {
       $field .= ' value="' . zen_output_string(stripslashes($GLOBALS[$name])) . '"';
     } elseif (zen_not_null($value)) {
       $field .= ' value="' . zen_output_string($value) . '"';

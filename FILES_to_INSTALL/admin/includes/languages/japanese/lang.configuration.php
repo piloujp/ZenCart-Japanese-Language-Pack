@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright Copyright 2003-2025 Zen Cart Development Team
+ * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: lat9 2025 Sep 24 Modified in v2.2.0 $
+ * @version $Id: lat9 2026 Jun 11 Modified in v2.2.3 $
 */
 $define = [
     'TEXT_DATA_OUT_OF_RANGE' => 'データが範囲外です',
@@ -16,7 +16,7 @@ $define = [
     'TEXT_HINT_PASSWORD_RESET_TOKEN_VALID_MINUTES' => '１〜１４４０の整数を指定してください。',
 
     'TEXT_VALUE_SAVED' => '「%1s」の値が%2sから%3sに変更されました。',
-// bof constant configuration group page titles
+// bof constant configuration group titles  for table configuration_group
 //    'CFG_GRP_TITLE_MY_STORE' => 'ショップ全般の設定',
 //    'CFG_GRP_TITLE_MINIMUM_VALUES' => '最小値の設定',
 //    'CFG_GRP_TITLE_MAXIMUM_VALUES' => '最大値の設定',
@@ -69,8 +69,8 @@ $define = [
     'CFG_GRP_TITLE_INDEX_LISTING' => '%%BOX_CONFIGURATION_INDEX_LISTING%%',
     'CFG_GRP_TITLE_DEFINE_PAGE_STATUS' => '%%BOX_CONFIGURATION_DEFINE_PAGE_STATUS%%',
     'CFG_GRP_TITLE_EZ_PAGES_SETTINGS' => '%%BOX_CONFIGURATION_EZPAGES_SETTINGS%%',
-// eof constant configuration group page titles
-// bof constant configuration titles and descriptions
+// eof constant configuration group titles for table configuration_group
+// bof constant configuration titles and descriptions for table configuration
     'CFGTITLE_STORE_NAME' => 'ショップ名',
     'CFGDESC_STORE_NAME' => 'ショップ名を設定します。',
     'CFGTITLE_STORE_OWNER' => 'ショップオーナー名',
@@ -1045,7 +1045,7 @@ $define = [
     'CFGDESC_SESSION_USE_ROOT_COOKIE_PATH' => '通常、Zencart はインストールされいてるディレクトリを cookie のパスとして利用します。しかし、サーバーの中にはそれでは問題が発生するケースが有ります。この設定項目では cookie のパスをショップのディレクトリではなく、サーバーのルートに設定できます。セッションで問題が発生する場合にのみ利用してください。　デフォルトは False(利用しない）です。<br>この設定を変更するということは、管理画面へのログインに問題が発生していることを意味しますので、一旦ブラウザの cookie をクリアしてください。',
     'CFGTITLE_SESSION_ADD_PERIOD_PREFIX' => 'cookie domain の頭にピリオドを追加',
     'CFGDESC_SESSION_ADD_PERIOD_PREFIX' => '通常、Zencart は cookie domain に対して頭にピリオドをつけます（例：　.www.mydomain.com ）　サーバーの設定によってはそれでは問題が発生するケースが有ります。セッションで問題が発生する場合には、この設定を False にして試してみてください。 デフォルトは True です。',
-//eof constant configuration titles and descriptions
+// End of constant configuration titles and descriptions for table configuration
 ];
 
 return $define;

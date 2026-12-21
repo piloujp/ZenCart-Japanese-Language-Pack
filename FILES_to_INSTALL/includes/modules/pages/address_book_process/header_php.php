@@ -5,7 +5,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: torvista 2026 Mar 13 Modified in v2.2.1 $
+ * @version $Id: Scott C Wilson 2026 Dec 14 Modified in v2.2.3 $
  */
 // This should be first line of the script:
 $zco_notifier->notify('NOTIFY_HEADER_START_ADDRESS_BOOK_PROCESS');
@@ -51,6 +51,11 @@ if (isset($_GET['action']) && ($_GET['action'] == 'deleteconfirm') && isset($_PO
  * Process new/update actions
  */
 if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['action'] == 'update'))) {
+  // the add-entry form is hidden once the address book is full, but the POST can still be sent directly
+  if ($_POST['action'] == 'process' && zen_customer_address_book_is_full((int)$_SESSION['customer_id'])) {
+    $messageStack->add_session('addressbook', ERROR_ADDRESS_BOOK_FULL);
+    zen_redirect(zen_href_link(FILENAME_ADDRESS_BOOK, '', 'SSL'));
+  }
   $process = true;
 
   if (ACCOUNT_GENDER == 'true') $gender = zen_db_prepare_input($_POST['gender']);

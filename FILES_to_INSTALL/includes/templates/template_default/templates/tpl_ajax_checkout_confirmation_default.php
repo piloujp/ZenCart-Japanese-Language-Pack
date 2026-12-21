@@ -5,10 +5,10 @@
  * Loaded automatically by index.php?main_page=checkout_confirmation.
  * Displays final checkout details, cart, payment and shipping info details.
  *
- * @copyright Copyright 2003-2024 Zen Cart Development Team
+ * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: lat9 2024 Jan 19 Modified in v2.0.0-alpha1 $
+ * @version $Id: Ian Wilson 2026 Dec 02 Modified in v2.2.3 $
  */
 ?>
 <div class="centerColumn" id="checkoutConfirmDefault">
@@ -32,7 +32,7 @@
 ?>
 
 <h3 id="checkoutConfirmDefaultPayment"><?php echo HEADING_PAYMENT_METHOD; ?></h3>
-<h4 id="checkoutConfirmDefaultPaymentTitle"><?php echo $GLOBALS[$class]->title; ?></h4>
+<h4 id="checkoutConfirmDefaultPaymentTitle"><?php echo $GLOBALS[$class]->title ?? PAYMENT_METHOD_GV; ?></h4>
 
 <?php
   if (is_array($payment_modules->modules)) {
@@ -44,7 +44,7 @@
 ?>
 <div class="important">
 <?php
-      for ($i=0, $n=count($confirmation['fields']); $i<$n; $i++) {
+      for ($i=0, $n=sizeof($confirmation['fields']); $i<$n; $i++) {
 ?>
 <div class="back"><?php echo $confirmation['fields'][$i]['title']; ?></div>
 <div ><?php echo $confirmation['fields'][$i]['field']; ?></div>
@@ -117,7 +117,7 @@
         <th scope="col" id="ccProductsHeading"><?php echo TABLE_HEADING_PRODUCTS; ?></th>
 <?php
   // If there are tax groups, display the tax columns for price breakdown
-  if (count($order->info['tax_groups']) > 1) {
+  if (sizeof($order->info['tax_groups']) > 1) {
 ?>
           <th scope="col" id="ccTaxHeading"><?php echo HEADING_TAX; ?></th>
 <?php
@@ -126,16 +126,16 @@
           <th scope="col" id="ccTotalHeading"><?php echo TABLE_HEADING_TOTAL; ?></th>
         </tr>
 <?php // now loop thru all products to display quantity and price ?>
-<?php for ($i=0, $n=count($order->products); $i<$n; $i++) { ?>
+<?php for ($i=0, $n=sizeof($order->products); $i<$n; $i++) { ?>
         <tr class="<?php echo $order->products[$i]['rowClass']; ?>">
           <td  class="cartQuantity"><?php echo $order->products[$i]['qty']; ?>&nbsp;x</td>
           <td class="cartProductDisplay"><?php echo $order->products[$i]['name']; ?>
           <?php echo (!empty($stock_check[$i])) ? $stock_check[$i] : ''; ?>
 
 <?php // if there are attributes, loop thru them and display one per line
-    if (isset($order->products[$i]['attributes']) && count($order->products[$i]['attributes']) > 0 ) {
+    if (isset($order->products[$i]['attributes']) && sizeof($order->products[$i]['attributes']) > 0 ) {
     echo '<ul class="cartAttribsList">';
-      for ($j=0, $n2=count($order->products[$i]['attributes']); $j<$n2; $j++) {
+      for ($j=0, $n2=sizeof($order->products[$i]['attributes']); $j<$n2; $j++) {
 ?>
       <li><?php echo $order->products[$i]['attributes'][$j]['option'] . ': ' . nl2br(zen_output_string_protected($order->products[$i]['attributes'][$j]['value'])); ?></li>
 <?php
@@ -146,7 +146,7 @@
         </td>
 
 <?php // display tax info if exists ?>
-<?php if (count($order->info['tax_groups']) > 1)  { ?>
+<?php if (sizeof($order->info['tax_groups']) > 1)  { ?>
         <td class="cartTotalDisplay">
           <?php echo zen_display_tax_value($order->products[$i]['tax']); ?>%</td>
 <?php    }  // endif tax info display  ?>

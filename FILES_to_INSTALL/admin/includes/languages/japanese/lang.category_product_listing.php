@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright Copyright 2003-2024 Zen Cart Development Team
+ * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: Steve 2024 May 31 Modified in v2.1.0-alpha1 $
+ * @version $Id: DrByte 2026 Jun 27 Modified in v2.2.3 $
 */
 
 $define = [
@@ -50,6 +50,7 @@ $define = [
     'TEXT_INFO_ATTRIBUTES_FEATURES_DELETE' => '<strong>全ての</strong> 商品オプションを削除する：<br>',
     'TEXT_INFO_ATTRIBUTES_FEATURES_COPY_TO_PRODUCT' => '以下の商品の商品オプションを<strong>他の商品</strong>にコピー：<br>',
     'TEXT_INFO_ATTRIBUTES_FEATURES_COPY_TO_CATEGORY' => '以下の商品の商品オプションを<strong>カテゴリ</strong>にコピー：<br>',
+    'TEXT_COPY_ADDITIONAL_IMAGES' => '商品の追加画像をコピーしますか？',
     'TEXT_COPY_ATTRIBUTES' => '商品オプションも複製しますか？',
     'TEXT_COPY_SPECIALS' => '商品の特売価格を複製しますか?',
     'TEXT_COPY_DISCOUNTS_ONLY' => '「まとめ購入割引」のある商品の複製時にのみ使用...',

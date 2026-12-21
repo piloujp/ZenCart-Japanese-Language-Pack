@@ -3,7 +3,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: lat9 2026 Mar 17 Modified in v2.2.1 $
+ * @version $Id: Scott C Wilson 2026 Dec 12 Modified in v2.2.3 $
 */
 
 $define = [
@@ -38,6 +38,7 @@ $define = [
     'TEXT_PLUGIN_AUTHOR' => '<strong>作成者：</strong> %s',
     'TEXT_PLUGIN_DOWNLOAD_PAGE' => '<a target="_blank" rel="noreferrer" href="https://www.zen-cart.com/downloads.php?do=file&id=%s">プラグインダウンロードページ</a>',
     'TEXT_NEW_PLUGIN_DOWNLOAD_AVAILABLE' => '新しいバージョン%1$sは、<a target="_blank" rel="noreferrer" href="https://www.zen-cart.com/downloads.php?do=file&id=%2$s">サポート フォーラム</a>からダウンロードできます。',
+    'TEXT_CAUTION_PLUGIN_UPGRADE_AVAILABLE' => '%1$s：バージョン %2$s がインストールされていますが、プラグインフォルダーにはバージョン %3$s が存在します。プラグインを選択し、<strong>アップグレード可能（Upgrade Available）</strong> をクリックしてアップグレードしてください。',
     'TEXT_CONFIRM_UNINSTALL' => '本当にこのプラグインをアンインストールしますか？',
     'TEXT_CONFIRM_UPGRADE' => '本当にこのプラグインをアップグレードしますか？',
     'TEXT_CONFIRM_DISABLE' => '本当にこのプラグインを無効にしますか？',

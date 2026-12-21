@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright Copyright 2003-2025 Zen Cart Development Team
+ * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: DrByte 2025 Jan 23 Modified in v2.2.0 $
+ * @version $Id: DrByte 2026 Jun 29 Modified in v2.2.3 $
  */
 
 /**
@@ -140,7 +140,6 @@ function zen_catalog_base_link($connection = '')
  * HTML image wrapper function
  * @since ZC v1.0.3
  */
-if (!function_exists('zen_image')) {
   function zen_image($src, $alt = '', $width = '', $height = '', $params = '') {
     if ($src === DIR_WS_CATALOG_IMAGES) {
       return '';
@@ -178,7 +177,6 @@ if (!function_exists('zen_image')) {
 
     return $image;
   }
-}
 
 /**
  * @deprecated since v1.5.8. Use <button> markup instead
@@ -279,7 +277,7 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
   $classes = $iconMap[$icon];
   if (is_array($classes)) {
     return "<div class=\"icon-{$icon} fa-stack\"{$tooltip}{$fw}>" .
-      implode(
+      join(
         '',
         array_map(
           function ($cls) {
@@ -309,14 +307,14 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
  * @since ZC v1.0.3
  */
   function zen_draw_separator($image = 'pixel_black.gif', $width = '100%', $height = '1') {
-    if (!empty($width)) {
-        if (substr(rtrim($width), -1) !== '%') {
-            $width .= 'px';
+	if (!empty($width)) {
+		if (substr(rtrim($width), -1) !== '%') {
+            $width = $width . 'px';
         }
-        $param = 'style="width:' . $width . ';"';
-    } else {
-        $param = '';
-    }
+		$param = 'style="width:' . $width . ';"';
+	} else {
+		$param = '';
+	}
     return zen_image(DIR_WS_IMAGES . $image, '', '', $height, $param);
   }
 /**
@@ -346,17 +344,13 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
         $output_string .= '  } else if (' . $country . ' == "' . $countries->fields['zone_country_id'] . '") {' . "\n";
       }
 
-      if ($_SESSION['language'] == "japanese" AND (int)$countries->fields['zone_country_id'] == zen_country_iso_to_id('JP')) {
+// BOF Japanese Language Pack Modification
+      $zone_var_name = ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) ? 'zone_id' : 'zone_name';
       $states = $db->Execute("SELECT zone_code AS zone_name, zone_id
                               FROM " . TABLE_ZONES . "
                               WHERE zone_country_id = '" . $countries->fields['zone_country_id'] . "'
-                              ORDER BY zone_id");
-      } else {
-      $states = $db->Execute("SELECT zone_name, zone_id
-                              FROM " . TABLE_ZONES . "
-                              WHERE zone_country_id = '" . $countries->fields['zone_country_id'] . "'
-                              ORDER BY zone_name");
-      }
+                              ORDER BY " . $zone_var_name);
+// EOF Japanese Language Pack Modification
 
       $num_state = 1;
       while (!$states->EOF) {

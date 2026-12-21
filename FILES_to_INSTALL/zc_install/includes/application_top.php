@@ -1,9 +1,9 @@
 <?php
 /**
- * @copyright Copyright 2003-2025 Zen Cart Development Team
+ * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: DrByte 2025 Oct 22 Modified in v2.2.0 $
+ * @version $Id: DrByte 2026 Dec 11 Modified in v2.2.3 $
  */
 
 @ini_set('arg_separator.output', '&');
@@ -134,6 +134,8 @@ foreach (glob(DIR_FS_INSTALL . 'includes/extra_configures/*.php') ?? [] as $file
 
 require DIR_FS_ROOT . 'includes/classes/traits/ObserverManager.php';
 require DIR_FS_ROOT . 'includes/classes/traits/NotifierManager.php';
+require DIR_FS_ROOT . 'includes/classes/traits/Singleton.php';
+require DIR_FS_ROOT . 'includes/classes/EventDto.php';
 require DIR_FS_ROOT . 'includes/classes/class.base.php';
 require DIR_FS_ROOT . 'includes/classes/class.notifier.php';
 require DIR_FS_INSTALL . 'includes/functions/general.php';
@@ -186,8 +188,10 @@ $page_directory = 'includes/modules/pages/' . $current_page;
 
 $languagesInstalled = $languageManager->getLanguagesInstalled();
 $installer_lng = 'ja_jp';
-if (isset($_POST['lng'])) $installer_lng = $_POST['lng'];
-if (isset($_GET['lng'])) $installer_lng = $_GET['lng'];
+$requested_lng = $_GET['lng'] ?? $_POST['lng'] ?? null;
+if (is_string($requested_lng) && isset($languagesInstalled[$requested_lng])) {
+    $installer_lng = $requested_lng;
+}
 
 $languageManager->loadLanguageDefines($installer_lng, $current_page, 'ja_jp');
 $lng_short = substr($installer_lng, 0, strpos($installer_lng, '_'));

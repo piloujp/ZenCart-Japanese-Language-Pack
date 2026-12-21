@@ -8,6 +8,7 @@ $define = [
     'TEXT_INVALID_REDEEM_AMOUNT' => '入力された適用金額がギフト券残額に合いません。もう一度入力してください。',
     'MODULE_ORDER_TOTAL_GV_USER_BALANCE' => 'ご利用可能残額：',
     'MODULE_ORDER_TOTAL_GV_REDEEM_INSTRUCTIONS' => '<p>すでにお客様のアカウントに登録済みのギフト券をお使いになるには「ご利用額」の欄にお使いになる金額を入力し、「続ける」ボタンをクリックするとショッピングカートに適用されます</p><p><em>新しい</em>ギフト券を引き換える場合は、引換コードを入力してください。「続ける」ボタンをクリックすると額面がお客様のアカウントに追加されます。</p>',
+    'MODULE_ORDER_TOTAL_GV_BALANCE_SHORTFALL_NOTE' => 'この注文を確認してください。顧客がもはや保有していないギフト券の金額分が割引として適用されており、代金もすでに決済済みです。そのため、当該顧客のギフト券残高がマイナスになっている可能性があります。',
     'MODULE_ORDER_TOTAL_GV_INCLUDE_ERROR' => ' 税込み設定 = true は、再計算 = なしの場合にのみ発生します。',
 // bof constant configuration titles and descriptions for order total module ot_gv
     'CFGTITLE_MODULE_ORDER_TOTAL_GV_STATUS' => 'このモジュールはインストールされています',

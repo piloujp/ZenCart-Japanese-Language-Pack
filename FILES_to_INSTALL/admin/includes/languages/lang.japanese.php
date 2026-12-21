@@ -3,7 +3,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
-* @version $Id: lat9 2026 Feb 28 Modified in v2.2.1 $
+* @version $Id: Ian Wilson 2026 Dec 03 Modified in v2.2.3 $
 */
 
 @setlocale(LC_TIME, ['ja', 'ja_JP', 'ja_JP.utf8', 'Japanese_Japan.932']);
@@ -675,6 +675,7 @@ $define = [
     'WARNING_SESSION_AUTO_START' => '警告： session.auto_start が有効になっています。　-　php.ini ファイルでこの設定を無効にしてください。（設定変更を有効にするためには、webサーバの再起動が必要かも知れません。',
     'WARNING_SQL_CACHE_DIRECTORY_NON_EXISTENT' => '警告： SQLキャッシュディレクトリが存在していません： ' . DIR_FS_SQL_CACHE . '. このディレクトリが作られるまで、SQLキャッシュは動作しません。',
     'WARNING_SQL_CACHE_DIRECTORY_NOT_WRITEABLE' => '警告： SQLキャッシュディレクトリに書き込みが出来ません。 ' . DIR_FS_SQL_CACHE . '. 正しくパミッションの設定が行われるまで、SQLキャッシュは動作しません。',
+    'WARNING_TRUSTED_PROXIES_NOT_DEFINED' => '警告：このリクエストには転送ヘッダーが含まれています。ストアがプロキシやCDNの背後にある可能性がありますが、`admin/includes/configure.php` 内で `TRUSTED_PROXIES` が定義されていません。もしプロキシやCDNの背後にある場合は、`includes/dist-configure.php` の例に従い、`includes/configure.php` および `admin/includes/configure.php` の両方で、`TRUSTED_PROXIES` に該当するプロキシのアドレスを追加してください。そうしない場合、訪問者のIPアドレスはプロキシのIPアドレスとして記録されてしまいます。もしプロキシやCDNの背後にない場合は、両方のファイルに「define(\'TRUSTED_PROXIES\', []);」を追加してください。',
     'WARNING_WELCOME_DISCOUNT_COUPON_EXPIRES_IN' => '警告！ ウェルカムメールのクーポン券は、%s日で期限切れになります。',
     'WHOS_ONLINE_ACTIVE_NO_CART_TEXT' => 'カートなしで有効',
     'WHOS_ONLINE_ACTIVE_TEXT' => 'カートで有効',

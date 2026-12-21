@@ -4,7 +4,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: DrByte 2026 Jan 06 Modified in v2.2.1 $
+ * @version $Id: Ian Wilson 2026 Dec 02 Modified in v2.2.3 $
  */
 require 'includes/application_top.php';
 $currencies = new currencies();
@@ -420,7 +420,6 @@ switch ($_GET['action']) {
                   $cc_query_raw = "SELECT *
                                    FROM " . TABLE_COUPON_REDEEM_TRACK . "
                                    WHERE coupon_id = " . (int)$_GET['cid'];
-                  $cc_query_numrows = $cc_query_numrows ?? 0;
                   $cc_split = new splitPageResults($_GET['reports_page'], MAX_DISPLAY_SEARCH_RESULTS_DISCOUNT_COUPONS_REPORTS, $cc_query_raw, $cc_query_numrows);
                   $cc_list = $db->Execute($cc_query_raw);
                   if ($cc_list->EOF && empty($cInfo)) {
@@ -442,8 +441,8 @@ switch ($_GET['action']) {
                                                 WHERE customers_id = " . (int)$item['customer_id']);
                       ?>
                       <td class="dataTableContent"><?= $item['customer_id'] ?></td>
-                      <td class="dataTableContent text-center"><?= $customer->fields['customers_firstname'] . ' ' . $customer->fields['customers_lastname'] ?></td>
-                      <td class="dataTableContent text-center"><?= $item['redeem_ip'] ?></td>
+                      <td class="dataTableContent text-center"><?= zen_output_string_protected($customer->fields['customers_firstname'] . ' ' . $customer->fields['customers_lastname']) ?></td>
+                      <td class="dataTableContent text-center"><?= zen_output_string_protected($item['redeem_ip']) ?></td>
                       <td class="dataTableContent text-center"><?= zen_date_short($item['redeem_date']) ?></td>
                       <td class="dataTableContent text-right"><?= $item['order_id'] ?></td>
                       <td class="dataTableContent text-right">
@@ -518,7 +517,6 @@ switch ($_GET['action']) {
                                                            FROM " . TABLE_COUPONS . "
                                                            WHERE coupon_code LIKE '" . $_GET['codebase'] . "%'" . ")
                                    AND crt.coupon_id = c.coupon_id";
-                  $cc_query_numrows = $cc_query_numrows ?? 0;
                   $cc_split = new splitPageResults($_GET['reports_page'], MAX_DISPLAY_SEARCH_RESULTS_DISCOUNT_COUPONS_REPORTS, $cc_query_raw, $cc_query_numrows);
                   $cc_list = $db->Execute($cc_query_raw);
 
@@ -538,8 +536,8 @@ switch ($_GET['action']) {
                                                 WHERE customers_id = " . (int)$item['customer_id']);
                       ?>
                       <td class="dataTableContent"><?= $item['customer_id'] ?></td>
-                      <td class="dataTableContent text-center"><?= $customer->fields['customers_firstname'] . ' ' . $customer->fields['customers_lastname'] ?></td>
-                      <td class="dataTableContent text-center"><?= $item['redeem_ip'] ?></td>
+                      <td class="dataTableContent text-center"><?= zen_output_string_protected($customer->fields['customers_firstname'] . ' ' . $customer->fields['customers_lastname']) ?></td>
+                      <td class="dataTableContent text-center"><?= zen_output_string_protected($item['redeem_ip']) ?></td>
                       <td class="dataTableContent"><?= $item['coupon_code'] ?></td>
                       <td class="dataTableContent text-center"><?= zen_date_short($item['redeem_date']) ?></td>
                       <td class="dataTableContent text-right"><?= $item['order_id'] ?></td>
@@ -1057,7 +1055,7 @@ switch ($_GET['action']) {
             }
             if (empty($coupon_finishdate)) {
               $coupon_finishdate = preg_split("/[-]/", date('Y-m-d'));
-              $coupon_finishdate[0] += 1;
+              $coupon_finishdate[0] = $coupon_finishdate[0] + 1;
             } else {
               $coupon_finishdate = preg_split("/[-]/", $coupon_finishdate);
             }
@@ -1198,7 +1196,6 @@ switch ($_GET['action']) {
                                      WHERE coupon_type != 'G'" . $mysqlSearch . $mysqlActive;
                   $maxDisplaySearchResults = ((defined('MAX_DISPLAY_SEARCH_RESULTS_DISCOUNT_COUPONS') && (int)MAX_DISPLAY_SEARCH_RESULTS_DISCOUNT_COUPONS > 0) ? (int)MAX_DISPLAY_SEARCH_RESULTS_DISCOUNT_COUPONS : 20);
 
-                  $cc_query_numrows = $cc_query_numrows ?? 0;
                   $cc_split = new splitPageResults($_GET['page'], $maxDisplaySearchResults, $cc_query_raw, $cc_query_numrows);
                   $cc_list = $db->Execute($cc_query_raw);
 
@@ -1210,7 +1207,7 @@ switch ($_GET['action']) {
                       $cInfo = new objectInfo($item);
                     }
                     if (isset($cInfo)) {
-                        $coupon_referrer = '';
+					    $coupon_referrer = '';
                         $sql = "SELECT referrer_domain
                                 FROM " . TABLE_COUPON_REFERRERS . "
                                 WHERE coupon_id = " . (int)$cInfo->coupon_id ?? 0;
@@ -1219,7 +1216,7 @@ switch ($_GET['action']) {
                             $coupon_referrer .= $result['referrer_domain'] . ',';
                         }
                         $cInfo->referrer = trim($coupon_referrer, ',');
-                    }
+					}
 
                     if ((isset($cInfo)) && ($item['coupon_id'] == $cInfo->coupon_id)) {
                       ?>

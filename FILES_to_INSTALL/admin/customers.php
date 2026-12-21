@@ -3,7 +3,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: lat9 2026 Mar 17 Modified in v2.2.1 $
+ * @version $Id: DrByte 2026 Jun 29 Modified in v2.2.3 $
  */
 require 'includes/application_top.php';
 
@@ -1086,8 +1086,8 @@ if ($action === 'edit' || $action === 'update') {
     foreach ($addressArray as $addresses) {
 ?>
                     <h3 class="addressBookDefaultName">
-                        <?= !empty($addresses['firstname_kana']) ? '<small>' . $addresses['firstname_kana'] . '</small>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' : '' ?>
-                        <?= !empty($addresses['lastname_kana']) ? '&nbsp;<small>' . $addresses['lastname_kana'] . '</small><br>' : '' ?>
+                        <?= !empty($addresses['firstname_kana']) ? '<small>' . zen_output_string_protected($addresses['firstname_kana'] . '</small>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' : '' ?>
+                        <?= !empty($addresses['lastname_kana']) ? '&nbsp;<small>' . zen_output_string_protected($addresses['lastname_kana'] . '</small><br>' : '' ?>
                         <?= zen_output_string_protected($addresses['firstname'] . ' ' . $addresses['lastname']) ?>
                         <?= ((int)$addresses['address_book_id'] === zen_get_customers_address_primary((int)$_GET['cID'])) ?
                             '&nbsp;' . PRIMARY_ADDRESS :
@@ -1101,8 +1101,8 @@ if ($action === 'edit' || $action === 'update') {
                             ' ',
                             '<br>'
                         ) ?>
-                        <?= !empty($addresses['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . $addresses['telephone'] . '</small>' : '' ?>
-                        <?= !empty($addresses['fax']) ? '<br><small>' . ENTRY_FAX_NUMBER . $addresses['fax'] . '</small>' : '' ?>
+                        <?= !empty($addresses['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($addresses['telephone']) . '</small>' : '' ?>
+                        <?= !empty($addresses['fax']) ? '<br><small>' . ENTRY_FAX_NUMBER . zen_output_string_protected($addresses['fax']) . '</small>' : '' ?>
                     </address>
 
                     <br class="clearBoth">
@@ -1472,7 +1472,6 @@ if ($action === 'edit' || $action === 'update') {
         }
     }
 
-    $customers_query_numrows = $customers_query_numrows ?? 0;
     $customers_split = new splitPageResults(
         $_GET['page'],
         MAX_DISPLAY_SEARCH_RESULTS_CUSTOMER,
