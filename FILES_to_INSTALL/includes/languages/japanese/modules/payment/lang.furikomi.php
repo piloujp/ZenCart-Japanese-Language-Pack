@@ -16,6 +16,7 @@ $define = [
 //    . "\n口座名義人： " . (defined('MODULE_PAYMENT_FURIKOMI_ACCNAM2') ? MODULE_PAYMENT_FURIKOMI_ACCNAM2 : '口座名義人')
 //    . "\nスイフトコード：" . (defined('MODULE_PAYMENT_FURIKOMI_SWIFT2') ? MODULE_PAYMENT_FURIKOMI_SWIFT2 : 'スイフトコード')
     . '</pre><p>ご注文ありがとう御座いました。入金確認後、商品を送ります。',
+    'MODULE_PAYMENT_FURIKOMI_TEXT_MISSING_INFO' => '（未設定 - 転送データが不足しています）)',
 // bof constant configuration titles and descriptions for payment module furikomi
     'CFGTITLE_MODULE_PAYMENT_FURIKOMI_STATUS' => '銀行振込モジュールを有効にする',
     'CFGDESC_MODULE_PAYMENT_FURIKOMI_STATUS' => '銀行振込による支払いを受け入れますか？',

@@ -94,9 +94,10 @@
 <?php echo zen_draw_radio_field('shipping', $quotes[$i]['id'] . '_' . $quotes[$i]['methods'][$j]['id'], $checked, 'id="ship-'.$quotes[$i]['id'] . '-' . str_replace(' ', '-', $quotes[$i]['methods'][$j]['id']) .'"'); ?>
 <label for="ship-<?php echo $quotes[$i]['id'] . '-' . str_replace(' ', '-', $quotes[$i]['methods'][$j]['id']); ?>" class="checkboxLabel"><?php echo $quotes[$i]['methods'][$j]['title']; ?></label>
 <?php
-//display delivery time option if avialable
+//display delivery time option if available for Japanese Language Pack
 if (isset ($quotes[$i]['methods'][$j]['option'])) {
-echo $quotes[$i]['methods'][$j]['option'];}
+echo zen_output_string_protected($quotes[$i]['methods'][$j]['option']);}
+// EOF Japanese Language Pack modification
 ?>
 <br class="clearBoth">
 <?php

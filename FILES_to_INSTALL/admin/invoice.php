@@ -134,12 +134,14 @@ if (empty($order->info)) {
                 <td class="main"><b><?php echo ENTRY_SHIP_TO; ?></b></td>
               </tr>
               <tr>
-                <td class="main"><?php echo (!empty($order->delivery) ? zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>') : TEXT_NONE);
-                                echo !empty($order->delivery['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($order->delivery['telephone']) . '</small>' : '';
-                ?></td>
+<?php // BOF Japanese Language Pack modification ?>
+                <td class="main"><?= (!empty($order->delivery) ? zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>') : TEXT_NONE)
+                                 . (!empty($order->delivery['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($order->delivery['telephone']) . '</small>' : '') ?>
+                </td>
               </tr>
               <tr>
-                <td class="main"><?php echo !empty($order->delivery['timespec']) ? '<small>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) . '</small>' :''; ?></td>
+                <td class="main"><?= !empty($order->delivery['timespec']) ? '<small>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) . '</small>' :'' ?></td>
+<?php // EOF Japanese Language Pack modification ?>
               </tr>
             </table>
           </td>

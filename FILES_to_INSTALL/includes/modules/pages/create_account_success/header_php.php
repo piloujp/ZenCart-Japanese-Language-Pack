@@ -38,6 +38,7 @@ if ($_SESSION['cart']->count_contents() > 0) {
 }
 
 /*  prepare address list */
+// For Japanese Language Pack
 $addresses_query = "SELECT address_book_id, entry_firstname as firstname, entry_firstname_kana as firstname_kana, entry_lastname as lastname, entry_lastname_kana as lastname_kana,
                            entry_company as company, entry_street_address as street_address,
                            entry_suburb as suburb, entry_city as city, entry_postcode as postcode,

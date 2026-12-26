@@ -162,13 +162,15 @@ if (isset($_SESSION['cart']->cartID)) {
             unset($_SESSION['shipping']);
           } else {
             if ( (isset($quote[0]['methods'][0]['title'])) && (isset($quote[0]['methods'][0]['cost'])) ) {
+// BOF Japanese Language Pack modification
                 $_SESSION['shipping'] = ['id' => $_POST['shipping'],
-                            'title' => (($free_shipping == true) ?  $quote[0]['methods'][0]['title'] : $quote[0]['module']),
+                            'title' => (($free_shipping == true) ?  zen_output_string_protected($quote[0]['methods'][0]['title']) : zen_output_string_protected($quote[0]['module'])),
                             'cost' => $quote[0]['methods'][0]['cost']
                             ];
                 if (isset($quote[0]['methods'][0]['timespec'])) {
-                    $_SESSION['shipping']['timespec'] = $quote[0]['methods'][0]['timespec']; //add for japanese shipping module or any module with delivery time option
+                    $_SESSION['shipping']['timespec'] = zen_output_string_protected($quote[0]['methods'][0]['timespec']); //add for japanese shipping module or any module with delivery time option
                 }
+// EOF Japanese Language Pack modification
 
               zen_redirect(zen_href_link(FILENAME_CHECKOUT_PAYMENT, '', 'SSL'));
             }

@@ -242,8 +242,8 @@ class order extends base
             'format_id' => $order->fields['customers_address_format_id'],
             'telephone' => $order->fields['customers_telephone'],
             'email_address' => $order->fields['customers_email_address'],
-            'fax' => $order->fields['customers_fax'],
-            'name_kana' => $order->fields['customers_name_kana'],
+            'fax' => $order->fields['customers_fax'], // For Japanese Language Pack
+            'name_kana' => $order->fields['customers_name_kana'], // For Japanese Language Pack
         ];
         $this->customer['zone_id'] = $this->getCountryZoneId((int)$this->customer['country']['id'], $this->customer['state']);
 
@@ -257,10 +257,10 @@ class order extends base
             'state' => $order->fields['delivery_state'],
             'country' => $this->getCountryInfo($order->fields['delivery_country']),
             'format_id' => $order->fields['delivery_address_format_id'],
-            'telephone' => $order->fields['delivery_telephone'],
-            'fax' => $order->fields['delivery_fax'],
-            'name_kana' => $order->fields['delivery_name_kana'],
-            'timespec' => $order->fields['delivery_timespec'],
+            'telephone' => $order->fields['delivery_telephone'], // For Japanese Language Pack
+            'fax' => $order->fields['delivery_fax'], // For Japanese Language Pack
+            'name_kana' => $order->fields['delivery_name_kana'], // For Japanese Language Pack
+            'timespec' => $order->fields['delivery_timespec'], // For Japanese Language Pack
         ];
         $this->delivery['zone_id'] = $this->getCountryZoneId((int)$this->delivery['country']['id'], $this->delivery['state']);
 
@@ -279,9 +279,9 @@ class order extends base
             'state' => $order->fields['billing_state'],
             'country' => $this->getCountryInfo($order->fields['billing_country']),
             'format_id' => $order->fields['billing_address_format_id'],
-            'telephone' => $order->fields['billing_telephone'],
-            'fax' => $order->fields['billing_fax'],
-            'name_kana' => $order->fields['billing_name_kana'],
+            'telephone' => $order->fields['billing_telephone'], // For Japanese Language Pack
+            'fax' => $order->fields['billing_fax'], // For Japanese Language Pack
+            'name_kana' => $order->fields['billing_name_kana'], // For Japanese Language Pack
         ];
         $this->billing['zone_id'] = $this->getCountryZoneId((int)$this->billing['country']['id'], $this->billing['state']);
 
@@ -559,9 +559,9 @@ class order extends base
         if ($this->content_type === 'virtual') {
             $this->delivery = [
                 'firstname' => '',
-                'firstname_kana' => '',
+                'firstname_kana' => '', // For Japanese Language Pack
                 'lastname' => '',
-                'lastname_kana' => '',
+                'lastname_kana' => '', // For Japanese Language Pack
                 'company' => '',
                 'street_address' => '',
                 'suburb' => '',
@@ -577,8 +577,8 @@ class order extends base
                 ],
                 'country_id' => 0,
                 'format_id' => 0,
-                'telephone' => '',
-                'fax' => '',
+                'telephone' => '', // For Japanese Language Pack
+                'fax' => '', // For Japanese Language Pack
             ];
         } elseif (!is_null($deliveryKey)) {
             $this->delivery = $this->getAddress($customerAddresses, $deliveryKey);
@@ -909,33 +909,33 @@ class order extends base
 
         $sql_data_array = [
             'customers_id' => $_SESSION['customer_id'],
-            'customers_name' => ($this->customer['country']['id'] == $japan_id) ? $this->customer['lastname'] . ' ' . $this->customer['firstname'] : $this->customer['firstname'] . ' ' . $this->customer['lastname'],
+            'customers_name' => ($this->customer['country']['id'] == $japan_id) ? $this->customer['lastname'] . ' ' . $this->customer['firstname'] : $this->customer['firstname'] . ' ' . $this->customer['lastname'], // For Japanese Language Pack
             'customers_company' => $this->customer['company'],
             'customers_street_address' => $this->customer['street_address'],
             'customers_suburb' => $this->customer['suburb'],
             'customers_city' => $this->customer['city'],
             'customers_postcode' => $this->customer['postcode'],
-            'customers_state' => $_SESSION['language'] === 'japanese' && $this->customer['country']['title'] === 'Japan' ? $this->customer['state_code'] : $this->customer['state'],
+            'customers_state' => $_SESSION['language'] === 'japanese' && $this->customer['country']['title'] === 'Japan' ? $this->customer['state_code'] : $this->customer['state'], // For Japanese Language Pack
             'customers_country' => $this->customer['country']['title'],
             'customers_telephone' => $this->customer['telephone'],
             'customers_email_address' => $this->customer['email_address'],
             'customers_address_format_id' => $this->customer['format_id'],
-            'delivery_name' => ($this->delivery['country']['id'] == $japan_id) ? $this->delivery['lastname'] . ' ' . $this->delivery['firstname'] : $this->delivery['firstname'] . ' ' . $this->delivery['lastname'],
+            'delivery_name' => ($this->delivery['country']['id'] == $japan_id) ? $this->delivery['lastname'] . ' ' . $this->delivery['firstname'] : $this->delivery['firstname'] . ' ' . $this->delivery['lastname'], // For Japanese Language Pack
             'delivery_company' => $this->delivery['company'],
             'delivery_street_address' => $this->delivery['street_address'],
             'delivery_suburb' => $this->delivery['suburb'],
             'delivery_city' => $this->delivery['city'],
             'delivery_postcode' => $this->delivery['postcode'],
-            'delivery_state' => $_SESSION['language'] === 'japanese' && $this->delivery['country']['title'] === 'Japan' ? $this->delivery['state_code'] : $this->delivery['state'],
+            'delivery_state' => $_SESSION['language'] === 'japanese' && $this->delivery['country']['title'] === 'Japan' ? $this->delivery['state_code'] : $this->delivery['state'], // For Japanese Language Pack
             'delivery_country' => $this->delivery['country']['title'],
             'delivery_address_format_id' => (int)$this->delivery['format_id'],
-            'billing_name' => ($this->billing['country']['id'] == $japan_id) ? $this->billing['lastname'] . ' ' . $this->billing['firstname'] : $this->billing['firstname'] . ' ' . $this->billing['lastname'],
+            'billing_name' => ($this->billing['country']['id'] == $japan_id) ? $this->billing['lastname'] . ' ' . $this->billing['firstname'] : $this->billing['firstname'] . ' ' . $this->billing['lastname'], // For Japanese Language Pack
             'billing_company' => $this->billing['company'],
             'billing_street_address' => $this->billing['street_address'],
             'billing_suburb' => $this->billing['suburb'],
             'billing_city' => $this->billing['city'],
             'billing_postcode' => $this->billing['postcode'],
-            'billing_state' => $_SESSION['language'] === 'japanese' && $this->billing['country']['title'] === 'Japan' ? $this->billing['state_code'] : $this->billing['state'],
+            'billing_state' => $_SESSION['language'] === 'japanese' && $this->billing['country']['title'] === 'Japan' ? $this->billing['state_code'] : $this->billing['state'], // For Japanese Language Pack
             'billing_country' => $this->billing['country']['title'],
             'billing_address_format_id' => $this->billing['format_id'],
             'payment_method' => (($this->info['payment_module_code'] === '' && $this->info['payment_method'] === '') ? PAYMENT_METHOD_GV : $this->info['payment_method']),
@@ -958,6 +958,7 @@ class order extends base
             'language_code' => $_SESSION['languages_code'],
             'order_weight' => $_SESSION['cart']->weight,
             'is_wholesale' => $this->info['is_wholesale'],
+// BOF Japanese Language Pack modification
             'customers_fax' => $this->customer['fax'],
             'customers_name_kana' => $this->customer['lastname_kana'] . ' ' . $this->customer['firstname_kana'],
             'delivery_telephone' => $this->delivery['telephone'],
@@ -967,6 +968,7 @@ class order extends base
             'billing_fax' => $this->billing['fax'],
             'billing_name_kana' => $this->billing['lastname_kana'] . ' ' . $this->billing['firstname_kana'],
             'delivery_timespec' => $this->delivery['timespec'],
+// EOF Japanese Language Pack modification
         ];
 
         zen_db_perform(TABLE_ORDERS, $sql_data_array);
@@ -1368,12 +1370,14 @@ class order extends base
         // let's start with the email confirmation
         // make an array to store the html version
         $html_msg = [];
+// BOF Japanese Language Pack modification
         $japan_id = zen_country_iso_to_id('JP');
         $customerGreet = $this->customer['country']['id'] == $japan_id || $_SESSION['language'] === 'japanese' ? $this->customer['lastname'] . ' ' . $this->customer['firstname'] . EMAIL_GREET : $this->customer['firstname'] . ' ' . $this->customer['lastname'];
 
         //intro area
         $email_order = EMAIL_TEXT_HEADER . "\n\n" .
             $customerGreet . "\n\n" .
+// EOF Japanese Language Pack modification
             EMAIL_THANKS_FOR_SHOPPING . "\n" . EMAIL_DETAILS_FOLLOW . "\n" .
             EMAIL_SEPARATOR . "\n" .
             EMAIL_TEXT_ORDER_NUMBER . ' ' . $zf_insert_id . "\n" .
@@ -1383,7 +1387,7 @@ class order extends base
         $html_msg['EMAIL_TEXT_HEADER'] = EMAIL_TEXT_HEADER;
         $html_msg['EMAIL_TEXT_FROM'] = EMAIL_TEXT_FROM;
         $html_msg['INTRO_STORE_NAME'] = STORE_NAME;
-        $html_msg['EMAIL_GREET'] = EMAIL_GREET;
+        $html_msg['EMAIL_GREET'] = EMAIL_GREET; // For Japanese Language Pack
         $html_msg['EMAIL_THANKS_FOR_SHOPPING'] = EMAIL_THANKS_FOR_SHOPPING;
         $html_msg['EMAIL_DETAILS_FOLLOW'] = EMAIL_DETAILS_FOLLOW;
         $html_msg['INTRO_ORDER_NUM_TITLE'] = EMAIL_TEXT_ORDER_NUMBER;
@@ -1437,19 +1441,21 @@ class order extends base
         }
         $html_msg['SHIPPING_METHOD_TITLE'] = HEADING_SHIPPING_METHOD;
         $html_msg['SHIPPING_METHOD_DETAIL'] = (!empty($this->info['shipping_method'])) ? $this->info['shipping_method'] : 'n/a';
+// BOF Japanese Language Pack modification
         $html_msg['TEXT_TIME_SPECIFY'] = (!empty($this->delivery['timespec'])) ? TEXT_TIME_SPECIFY : '';
-        $html_msg['TIMESPEC'] = (!empty($this->delivery['timespec'])) ? $this->delivery['timespec'] : '';
+        $html_msg['TIMESPEC'] = (!empty($this->delivery['timespec'])) ? zen_output_string_protected($this->delivery['timespec']) : '';
 
         if ($this->content_type !== 'virtual' && !$storepickup) {
             if (!empty($this->delivery['timespec'])) {
             $email_order .= "\n" . EMAIL_TEXT_DELIVERY_ADDRESS . "\n" .
                 EMAIL_SEPARATOR . "\n" . zen_address_label($_SESSION['customer_id'], $_SESSION['sendto'], false, '', "\n") . "\n" .
-                EMAIL_TEXT_TELEPHONE . $this->delivery['telephone'] . "\n" . TEXT_TIME_SPECIFY . $this->delivery['timespec'] . "\n\n";
+                EMAIL_TEXT_TELEPHONE . $this->delivery['telephone'] . "\n" . TEXT_TIME_SPECIFY . zen_output_string_protected($this->delivery['timespec']) . "\n\n";
             } else {
             $email_order .= "\n" . EMAIL_TEXT_DELIVERY_ADDRESS . "\n" .
                 EMAIL_SEPARATOR . "\n" .
                 zen_address_label($_SESSION['customer_id'], $_SESSION['sendto'], false, '', "\n") . "\n";
             }
+// EOF Japanese Language Pack modification
         }
         if (!empty($this->customer['telephone'])) {
             $email_order .= EMAIL_TEXT_TELEPHONE . $this->customer['telephone'] . "\n\n";
@@ -1571,7 +1577,7 @@ class order extends base
             'suburb' => $address['suburb'],
             'city' => $address['city'],
             'postcode' => $address['postcode'],
-            'state' => ((zen_not_null($address['state'])) ? $address['state'] : $address['zone_name']),
+            'state' => ((zen_not_null($address['state'])) ? ($_SESSION['language'] === 'japanese' && $address['country_name'] === 'Japan' ? $address['zone_iso'] : $address['state']) : $address['zone_name']), // For Japanese Language Pack
             'state_code' => ((zen_not_null($address['zone_iso'])) ? $address['zone_iso'] : $address['zone_name']),
             'zone_id' => $address['zone_id'],
             'country' => [
@@ -1582,10 +1588,12 @@ class order extends base
             ],
             'country_id' => $address['country_id'],
             'format_id' => $customerAddresses[$arrayKey]['format_id'],
+// BOF Japanese Language Pack modification
             'firstname_kana' => $address['firstname_kana'],
             'lastname_kana' => $address['lastname_kana'],
             'telephone' => $address['telephone'],
             'fax' => $address['fax'],
+// EOF Japanese Language Pack modification
         ];
     }
 }

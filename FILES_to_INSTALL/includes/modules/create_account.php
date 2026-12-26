@@ -123,7 +123,8 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
         $messageStack->add('create_account', ENTRY_LAST_NAME_ERROR);
     }
 
-    if ($_SESSION['language'] == 'japanese') {
+// BOF Japanese Language Pack modification
+    if ($_SESSION['language'] === 'japanese') {
         $firstname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['firstname_kana']));
         $lastname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['lastname_kana']));
         if (mb_strlen($firstname_kana) < ENTRY_FIRST_NAME_MIN_LENGTH) {
@@ -135,6 +136,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
             $messageStack->add('checkout_address', ENTRY_LAST_NAME_KANA_ERROR);
         }
     }
+// EOF Japanese Language Pack modification
 
     if (ACCOUNT_DOB === 'true') {
         if (ENTRY_DOB_MIN_LENGTH > 0 or !empty($_POST['dob'])) {
@@ -295,7 +297,8 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
 
         $customer = new Customer();
 
-        if ($_SESSION['language'] == 'japanese') {
+// BOF Japanese Language Pack modification
+        if ($_SESSION['language'] === 'japanese') {
             $data = compact(
                 'firstname', 'firstname_kana', 'lastname', 'lastname_kana', 'email_address', 'nick', 'email_format', 'telephone', 'fax',
                 'newsletter', 'password', 'customers_authorization', 'customers_referral',
@@ -310,6 +313,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
                 'suburb', 'city', 'zone_id', 'state', 'postcode', 'country', 'ip_address'
             );
         }
+// EOF Japanese Language Pack modification
 
         $result = $customer->create($data);
         if (!empty($result)) {

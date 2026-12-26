@@ -68,7 +68,8 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
             $messageStack->add('checkout_address', ENTRY_LAST_NAME_ERROR);
         }
 
-        if ($_SESSION['language'] == 'japanese') {
+// BOF Japanese Language Pack modification
+        if ($_SESSION['language'] === 'japanese') {
           $firstname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['firstname_kana']));
           $lastname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['lastname_kana']));
           if (mb_strlen($firstname_kana) < ENTRY_FIRST_NAME_MIN_LENGTH) {
@@ -80,6 +81,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
             $messageStack->add('checkout_address', ENTRY_LAST_NAME_KANA_ERROR);
           }
         }
+// EOF Japanese Language Pack modification
 
         if (mb_strlen($street_address) < ENTRY_STREET_ADDRESS_MIN_LENGTH) {
             $error = true;
@@ -150,12 +152,14 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
             $error = true;
             $messageStack->add('checkout_address', ENTRY_COUNTRY_ERROR);
         }
+// BOF Japanese Language Pack modification
         $telephone = zen_db_prepare_input($_POST['telephone']);
         if (strlen($telephone) < ENTRY_TELEPHONE_MIN_LENGTH) {
           $error = true;
           $messageStack->add('create_account', ENTRY_TELEPHONE_NUMBER_ERROR);
         }
         $fax = zen_db_prepare_input($_POST['fax']);
+// EOF Japanese Language Pack modification
 
         $zco_notifier->notify('NOTIFY_MODULE_CHECKOUT_NEW_ADDRESS_VALIDATION', [], $error);
 

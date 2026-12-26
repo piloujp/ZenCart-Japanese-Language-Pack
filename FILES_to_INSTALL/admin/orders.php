@@ -608,12 +608,14 @@ if (!empty($action) && $order_exists === true) {
                                 <td><strong><?= ENTRY_CUSTOMER_ADDRESS ?></strong><br>
                                         <button type="button" class="btn btn-xs btn-default mt-3" title="<?= TEXT_COPY ?>" onclick="copyToClipboard('customer', this)"><?= TEXT_COPY ?></button>
                                 </td>
+<?php // BOF Japanese Language Pack modification ?>
                                 <td>
                                 <?php
                                 echo zen_address_format($order->customer['format_id'], $order->customer, 1, '', '<br>');
                                 echo !empty($order->customer['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . zen_output_string_protected($order->customer['name_kana']) . '</small>' : '';
                                 ?>
                                 </td>
+<?php // EOF Japanese Language Pack modification ?>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
@@ -646,6 +648,7 @@ if (!empty($action) && $order_exists === true) {
                                 <td><strong><?= ENTRY_TELEPHONE_NUMBER ?></strong></td>
                                 <td><a href="tel:<?= preg_replace('/\s+/', '', zen_output_string_protected($order->customer['telephone'])) ?>"><?= zen_output_string_protected($order->customer['telephone']) ?></a></td>
                             </tr>
+<?php // BOF Japanese Language Pack modification ?>
                             <?php
                             if (!empty($order->customer['fax']) && (preg_replace('/\s+/', '', zen_output_string_protected($order->customer['fax'])) != preg_replace('/\s+/', '', zen_output_string_protected($order->customer['telephone'])))) {
                             ?>
@@ -656,6 +659,7 @@ if (!empty($action) && $order_exists === true) {
                             <?php
                             }
                             ?>
+<?php // EOF Japanese Language Pack modification ?>
                             <tr>
                                 <td><strong><?= ENTRY_EMAIL_ADDRESS ?></strong></td>
                                 <td><?= '<a href="mailto:' . zen_output_string_protected($order->customer['email_address']) . '">' . zen_output_string_protected($order->customer['email_address']) . '</a>' ?></td>
@@ -703,6 +707,7 @@ if (!empty($action) && $order_exists === true) {
                                     <button type="button" class="btn btn-xs btn-default mt-3" title="<?= TEXT_COPY ?>" onclick="copyToClipboard('delivery', this)"><?= TEXT_COPY ?></button>
                                     <?php } ?>
                                 </td>
+<?php // BOF Japanese Language Pack modification ?>
                                 <td><?php echo (empty($order->delivery)) ? TEXT_NONE : zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>');
                                     echo !empty($order->delivery['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . zen_output_string_protected($order->delivery['name_kana']) . '</small>' : '';
                                     echo !empty($order->delivery['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($order->delivery['telephone']) . '</small>' : '';
@@ -710,6 +715,7 @@ if (!empty($action) && $order_exists === true) {
                                     echo !empty($order->delivery['timespec']) ? '<br><small>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) . '</small>' :'';
                                     ?>
                                 </td>
+<?php // EOF Japanese Language Pack modification ?>
                             </tr>
 <?php if (!empty($order->delivery)) { ?>
                             <tr>
@@ -748,12 +754,14 @@ if (!empty($action) && $order_exists === true) {
                                 <td><strong><?= ENTRY_BILLING_ADDRESS ?></strong><br>
                                         <button type="button" class="btn btn-xs btn-default mt-3" title="<?= TEXT_COPY ?>" onclick="copyToClipboard('billing', this)"><?= TEXT_COPY ?></button>
                                 </td>
+<?php // BOF Japanese Language Pack modification ?>
                                 <td><?php echo zen_address_format($order->billing['format_id'], $order->billing, 1, '', '<br>');
                                     echo !empty($order->billing['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . zen_output_string_protected($order->billing['name_kana']) . '</small>' : '';
                                     echo !empty($order->billing['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($order->billing['telephone']) . '</small>' : '';
                                     echo (!empty($order->delivery['fax']) && $order->delivery['fax'] != $order->delivery['telephone']) ? '<br><small>' . ENTRY_FAX_NUMBER . zen_output_string_protected($order->delivery['fax']) . '</small>' : '';
                                     ?>
                                 </td>
+<?php // EOF Japanese Language Pack modification ?>
                             </tr>
                             <tr>
                                 <td>&nbsp;</td>
