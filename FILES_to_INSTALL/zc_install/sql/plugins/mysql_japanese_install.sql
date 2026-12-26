@@ -10,8 +10,14 @@
 # NOTE: UTF8 files need to be saved with encoding format set to UTF8-without-BOM.
 #
 
-Set @japan_id = (Select countries_id from countries where countries_iso_code_2 = 'JP' LIMIT 1);
-Set @default_lang = (SELECT languages_id FROM languages WHERE code = (SELECT configuration_value FROM configuration WHERE configuration_key = 'DEFAULT_LANGUAGE'));
+SET @japan_id = (
+SELECT countries_id
+FROM countries WHERE countries_iso_code_2 = 'JP' LIMIT 1);
+SET @default_lang = (
+SELECT languages_id
+FROM languages WHERE code = (
+SELECT configuration_value
+FROM configuration WHERE configuration_key = 'DEFAULT_LANGUAGE'));
 
 
 #PROGRESS_FEEDBACK:!TEXT=Adding Japanese zones...
@@ -86,16 +92,23 @@ ALTER TABLE orders ADD COLUMN billing_fax varchar(32) NULL;
 ALTER TABLE orders ADD COLUMN customers_fax varchar(32) NULL;
 
 #送信モヂュール用
-ALTER TABLE orders ADD COLUMN delivery_timespec     varchar(32) default null;
+ALTER TABLE orders ADD COLUMN delivery_timespec varchar(32) default null;
 
 #注文ステータス
-SET @last_status_id = (SELECT orders_status_id FROM orders_status WHERE language_id = '1' ORDER BY orders_status_id DESC LIMIT 1) + 1;
-INSERT IGNORE INTO orders_status (orders_status_id, language_id, orders_status_name, orders_status_color_code, sort_order) VALUES (@last_status_id, '1', 'Sent', '#004040', 15);
+SET @last_status_id = (
+SELECT orders_status_id
+FROM orders_status WHERE language_id = '1'
+ORDER BY orders_status_id DESC LIMIT 1) + 1;
+INSERT IGNORE INTO orders_status (orders_status_id, language_id, orders_status_name, orders_status_color_code, sort_order)
+VALUES (@last_status_id, '1', 'Sent', '#004040', 15);
 
-#PROGRESS_FEEDBACK:!TEXT=Adding Japanese address format
 #住所フォーマット
 INSERT INTO address_format (address_format, address_summary) VALUES ('〒$postcode$cr$state$city$streets$cr$lastname$firstname$salutation', '〒$postcode$state$city');
-UPDATE countries SET address_format_id = (SELECT address_format_id FROM address_format WHERE address_format LIKE '〒%') WHERE countries_id = @japan_id;
+UPDATE countries
+SET address_format_id = (
+SELECT address_format_id
+FROM address_format WHERE address_format LIKE '〒%')
+WHERE countries_id = @japan_id;
 
 #単位を kg と cm に設定します
 UPDATE configuration SET configuration_value = 'kgs' WHERE configuration_key = 'SHIPPING_WEIGHT_UNITS';
@@ -116,16 +129,20 @@ UPDATE currencies SET value='0.005299', last_updated = now() WHERE code='GBP';
 UPDATE currencies SET value='0.009952', last_updated = now() WHERE code='CAD';
 UPDATE currencies SET value='0.010792', last_updated = now() WHERE code='AUD';
 
-#PROGRESS_FEEDBACK:!TEXT=Adding Japanese tax
 # 税金・税率設定
 INSERT INTO tax_class (tax_class_title, tax_class_description, last_modified, date_added) VALUES ('消費税', '消費税（日本）', now(), now());
 INSERT INTO geo_zones (geo_zone_name, geo_zone_description, last_modified, date_added) VALUES ('日本', '日本（消費税）', now(), now());
-INSERT INTO zones_to_geo_zones (zone_country_id, geo_zone_id, last_modified, date_added) SELECT @japan_id, geo_zone_id, now(), now() FROM geo_zones WHERE geo_zone_name = '日本';
+INSERT INTO zones_to_geo_zones (zone_country_id, geo_zone_id, last_modified, date_added)
+SELECT @japan_id, geo_zone_id, now(), now()
+FROM geo_zones WHERE geo_zone_name = '日本';
 SET @taxdescription = 'Japan Sale Tax: 10%' COLLATE utf8mb4_general_ci;
-INSERT INTO tax_rates (tax_zone_id, tax_class_id, tax_priority, tax_rate, last_modified, date_added) SELECT ztg.association_id, tc.tax_class_id, '1', '10.0', now(), now()
-FROM tax_class tc, zones_to_geo_zones ztg INNER JOIN geo_zones gz ON ztg.geo_zone_id = gz.geo_zone_id WHERE tc.tax_class_title = '消費税' AND gz.geo_zone_name ='日本';
-INSERT INTO tax_rates_description (tax_rates_id, language_id, tax_description)
-VALUES (LAST_INSERT_ID(), @default_lang, @taxdescription);
+SET  @geozoneid = (SELECT ztg.geo_zone_id
+FROM zones_to_geo_zones ztg
+INNER JOIN geo_zones gz ON ztg.geo_zone_id = gz.geo_zone_id WHERE gz.geo_zone_name ='日本');
+INSERT INTO tax_rates (tax_zone_id, tax_class_id, tax_priority, tax_rate, last_modified, date_added)
+SELECT @geozoneid, tc.tax_class_id, '1', '10.0', now(), now()
+FROM tax_class tc WHERE tc.tax_class_title = '消費税';
+INSERT INTO tax_rates_description (tax_rates_id, language_id, tax_description) VALUES (LAST_INSERT_ID(), @default_lang, @taxdescription);
 
 #PROGRESS_FEEDBACK:!TEXT=Updating admin configuration
 #販売国
@@ -145,31 +162,46 @@ UPDATE configuration SET configuration_value = 'true', last_modified = now() WHE
 #日本語を設定
 INSERT IGNORE INTO languages (name, code, image, directory, sort_order) VALUES ('Japanese', 'ja', 'icon.gif', 'japanese', '1');
 
-Set @lan_id = (SELECT languages_id FROM languages WHERE code = 'ja');
+Set @lan_id = (
+SELECT languages_id
+FROM languages WHERE code = 'ja');
 
-INSERT IGNORE INTO categories_description (categories_id, language_id, categories_name, categories_description) SELECT categories_id, @lan_id, categories_name, categories_description FROM categories_description WHERE language_id = @default_lang;
-INSERT IGNORE INTO products_description (products_id, language_id, products_name, products_description, products_url) SELECT products_id, @lan_id, products_name, products_description, products_url FROM products_description WHERE language_id = @default_lang;
-INSERT IGNORE INTO meta_tags_products_description (products_id, language_id, metatags_title, metatags_keywords, metatags_description) SELECT products_id, @lan_id, metatags_title, metatags_keywords, metatags_description FROM meta_tags_products_description WHERE language_id = @default_lang;
-INSERT IGNORE INTO meta_tags_categories_description (categories_id, language_id, metatags_title, metatags_keywords, metatags_description) SELECT categories_id, @lan_id, metatags_title, metatags_keywords, metatags_description FROM meta_tags_categories_description WHERE language_id = @default_lang;
-INSERT IGNORE INTO products_options (products_options_id, language_id, products_options_name, products_options_sort_order, products_options_type, products_options_length, products_options_comment, products_options_size, products_options_images_per_row, products_options_images_style) SELECT products_options_id, @lan_id, products_options_name, products_options_sort_order, products_options_type, products_options_length, products_options_comment, products_options_size, products_options_images_per_row, products_options_images_style FROM products_options WHERE language_id = @default_lang;
-INSERT IGNORE INTO products_options_values (products_options_values_id, language_id, products_options_values_name, products_options_values_sort_order) SELECT products_options_values_id, @lan_id, products_options_values_name, products_options_values_sort_order FROM products_options_values WHERE language_id = @default_lang;
-INSERT IGNORE INTO manufacturers_info (manufacturers_id, languages_id, manufacturers_url) SELECT manufacturers_id, @lan_id, manufacturers_url FROM manufacturers_info WHERE languages_id = @default_lang;
-INSERT IGNORE INTO orders_status (orders_status_id, language_id, orders_status_name, orders_status_color_code, sort_order) SELECT orders_status_id, @lan_id, orders_status_name, orders_status_color_code, sort_order FROM orders_status WHERE language_id = @default_lang;
-INSERT IGNORE INTO tax_rates_description (tax_rates_id, language_id, tax_description) SELECT tax_rates_id, @lan_id, tax_description FROM tax_rates_description WHERE language_id = @default_lang;
-INSERT IGNORE INTO coupons_description (coupon_id, language_id, coupon_name, coupon_description) SELECT coupon_id, @lan_id, coupon_name, coupon_description FROM coupons_description WHERE language_id = @default_lang;
-INSERT IGNORE INTO ezpages_content (pages_id, languages_id, pages_title, pages_html_text) SELECT pages_id, @lan_id, pages_title, pages_html_text FROM ezpages_content WHERE languages_id = @default_lang;
+INSERT IGNORE INTO categories_description (categories_id, language_id, categories_name, categories_description)
+SELECT categories_id, @lan_id, categories_name, categories_description
+FROM categories_description WHERE language_id = @default_lang;
+INSERT IGNORE INTO products_description (products_id, language_id, products_name, products_description, products_url)
+SELECT products_id, @lan_id, products_name, products_description, products_url
+FROM products_description WHERE language_id = @default_lang;
+INSERT IGNORE INTO meta_tags_products_description (products_id, language_id, metatags_title, metatags_keywords, metatags_description)
+SELECT products_id, @lan_id, metatags_title, metatags_keywords, metatags_description
+FROM meta_tags_products_description WHERE language_id = @default_lang;
+INSERT IGNORE INTO meta_tags_categories_description (categories_id, language_id, metatags_title, metatags_keywords, metatags_description)
+SELECT categories_id, @lan_id, metatags_title, metatags_keywords, metatags_description
+FROM meta_tags_categories_description WHERE language_id = @default_lang;
+INSERT IGNORE INTO products_options (products_options_id, language_id, products_options_name, products_options_sort_order, products_options_type, products_options_length, products_options_comment, products_options_size, products_options_images_per_row, products_options_images_style)
+SELECT products_options_id, @lan_id, products_options_name, products_options_sort_order, products_options_type, products_options_length, products_options_comment, products_options_size, products_options_images_per_row, products_options_images_style
+FROM products_options WHERE language_id = @default_lang;
+INSERT IGNORE INTO products_options_values (products_options_values_id, language_id, products_options_values_name, products_options_values_sort_order)
+SELECT products_options_values_id, @lan_id, products_options_values_name, products_options_values_sort_order
+FROM products_options_values WHERE language_id = @default_lang;
+INSERT IGNORE INTO manufacturers_info (manufacturers_id, languages_id, manufacturers_url)
+SELECT manufacturers_id, @lan_id, manufacturers_url
+FROM manufacturers_info WHERE languages_id = @default_lang;
+INSERT IGNORE INTO orders_status (orders_status_id, language_id, orders_status_name, orders_status_color_code, sort_order)
+SELECT orders_status_id, @lan_id, orders_status_name, orders_status_color_code, sort_order
+FROM orders_status WHERE language_id = @default_lang;
+INSERT IGNORE INTO tax_rates_description (tax_rates_id, language_id, tax_description)
+SELECT tax_rates_id, @lan_id, tax_description
+FROM tax_rates_description WHERE language_id = @default_lang;
+INSERT IGNORE INTO coupons_description (coupon_id, language_id, coupon_name, coupon_description)
+SELECT coupon_id, @lan_id, coupon_name, coupon_description
+FROM coupons_description WHERE language_id = @default_lang;
+INSERT IGNORE INTO ezpages_content (pages_id, languages_id, pages_title, pages_html_text)
+SELECT pages_id, @lan_id, pages_title, pages_html_text
+FROM ezpages_content WHERE languages_id = @default_lang;
 
 #Set Japanese as default language
 UPDATE configuration SET configuration_value = 'ja', last_modified = now() WHERE configuration_key = 'DEFAULT_LANGUAGE';
-
-CREATE TABLE IF NOT EXISTS products_options_stock_names (
-            pos_name_id int NOT NULL default 0,
-            language_id int NOT NULL default 1,
-            pos_name varchar(64) NOT NULL default '',
-            PRIMARY KEY (pos_name_id, language_id)
-        ) ENGINE=MyISAM;
-INSERT IGNORE INTO products_options_stock_names (pos_name_id, language_id, pos_name) VALUE (1, @default_lang, 'Back-ordered');
-INSERT INTO products_options_stock_names (pos_name_id, language_id, pos_name) VALUE (1, @lan_id, 'バックオーダー') ON DUPLICATE KEY UPDATE pos_name='バックオーダー';
 
 UPDATE orders_status SET orders_status_name='処理待ち', sort_order=0 WHERE language_id=@lan_id AND orders_status_name='Pending';
 UPDATE orders_status SET orders_status_name='処理中', sort_order=10 WHERE language_id=@lan_id AND orders_status_name='Processing';
@@ -189,4 +221,4 @@ FROM project_version;
 
 ## Now set to new version
 UPDATE project_version SET project_version_comment = 'New Installation with Japanese Pack v2.2.5', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Main';
-UPDATE project_version SET project_version_minor = '2.0210', project_version_comment = 'New Installation with Japanese Pack v2.2.4', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Database';
+UPDATE project_version SET project_version_minor = '2.0210', project_version_comment = 'New Installation with Japanese Pack v2.2.5', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Database';
