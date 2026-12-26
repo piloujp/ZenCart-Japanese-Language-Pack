@@ -166,7 +166,7 @@ a.anclink {
         ZC v2.0.0-2.0.1 --&gt; Japanese Language Pack v2.0.1<br>
         ZC v2.1.0 --&gt; Japanese Language Pack v2.1.3j<br>
         ZC v2.2.2 (or v2.2.1) --&gt; Japanese Language Pack v2.2.3 or v2.2.2<br>
-        ZC v2.2.x --&gt; Japanese Language Pack v2.2.4<br>
+        ZC v2.2.3 --&gt; Japanese Language Pack v2.2.5<br>
       </p>
       <p class="texte">If you don't respect this, database version will not be
         recognized correctly and database will not be updated to Japanese
@@ -247,8 +247,8 @@ a.anclink {
         <p class="texte">After clicking on 'Upgrade' button, on next screen you
           will have to <b>enter your superuser credentials</b>, but before you
           must check that on the list above there is at least <b>one option</b>
-          like '2.2.0 to 2.2.0210' that correspond to your version. You can then
-          proceed as a normal install.</p>
+          like '2.2.0 to 2.2.0210' that correspond to your database version. You
+          can then proceed as a normal install.</p>
         <p class="texte">If all is good, you can go to configuration chapter.</p>
       </div>
       <p class="title3"><a class="menu_links" onclick="shide('mergeinst')">Installation
@@ -443,7 +443,7 @@ YourAdminFolderName)/includes/languages/english/extra_definitions/lang.japanese_
           we need to upgrade Zen Cart database:</p>
         <p class="texte">&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;
           'mysql_upgrade_zencart_220210.sql' to upgrade from ZC database v2.2.0
-          to Japanese Language Pack v2.2.2 (database v210).</p>
+          to Japanese Language Pack v2.2.5 (database v210).</p>
         <p class="texte">This file contains database modifications and
           configurations for this Japanese Language Pack. It includes new fields
           for furigana, phone, fax number and delivery time in tables orders,
@@ -631,8 +631,9 @@ YourAdminFolderName)/includes/languages/english/extra_definitions/lang.japanese_
         need to merge those rather than copy them.<br>
       </p>
       <p class="title2">Version history</p>
-      <p class="texte"> V2.2.4 - Dec 22 2026<br>
+      <p class="texte"> V2.2.5 - Dec 28 2026<br>
         Japanese Language Pack for Zen Cart release v2.2.3.<br>
+        Important fixes for databases using tables with prefixes.<br>
         There are only few files update to follow this ZC minor release.<br>
         <br>
         V2.2.3 - October 10 2026<br>
@@ -909,7 +910,7 @@ YourAdminFolderName)/includes/languages/english/extra_definitions/lang.japanese_
         ZC v2.0.0-2.0.1 --&gt; 日本語言語パック v2.0.1<br>
         ZC v2.1.0 --&gt; 日本語言語パック v2.1.3j<br>
         ZC v2.2.2（またはv2.2.1） --&gt; 日本語言語パック v2.2.3またはv2.2.2<br>
-        ZC v2.2.x --&gt; 日本語言語パック v2.2.4<br>
+        ZC v2.2.3 --&gt; 日本語言語パック v2.2.5<br>
       </p>
       <p class="texte">これを尊重しないと、データベースのバージョンが正しく認識され ず、データベースが日本語バージョンに更新されません。</p>
       <p class="texte">最後に、カートがすでにインストールされている場合は、<span id="important">データベースを含む完
@@ -967,8 +968,11 @@ YourAdminFolderName)/includes/languages/english/extra_definitions/lang.japanese_
                 する必要があります。</span></span></span><span class="HwtZe" lang="ja"><span
 
               class="jCAhz JxVs2d ChMk0b"><span class="ryNqvb">ただし、その前に、上記のリストに、
-                お使いのバージョンに対応する「2.2.0 ～ 2.2.0210」などの<b>オプションが少なくとも 1 つあること</b>を確認
-                する必要があります。</span></span></span>その後、通常のインストールとして続行できます。</p>
+                お使いの</span></span></span><span class="HwtZe" lang="ja"><span class="jCAhz JxVs2d ChMk0b"><span
+
+                class="ryNqvb">データベースバージョンに対応する「2.2.0 ～ 2.2.0210」などの<b>オプションが少なく
+                  とも 1 つあること</b>を確認 する必要があります。</span></span></span>その後、通常のインストール
+          として続行できます。</p>
         <p class="texte">すべて問題なければ、構成の章に進むことができます。</p>
       </div>
       <p class="title3"><a class="menu_links" onclick="shide('mergeinstjp')">
@@ -1154,7 +1158,7 @@ YourAdminFolderName)/includes/languages/english/extra_definitions/lang.japanese_
           データベースを更新するために必要な SQL ファイルがあります。</p>
         <p class="texte">&nbsp;&nbsp;&nbsp;&nbsp;
           'mysql_upgrade_zencart_220210.sql'
-          、ZCデータベースv2.2.0から日本語言語パックv2.2.2（データベースv210）にアップグレードします。</p>
+          、ZCデータベースv2.2.0から日本語言語パックv2.2.5（データベースv210）にアップグレードします。</p>
         <p class="texte"> このファイルには、この日本語言語パックのデータベースの変更と構成が含まれています。これには、テーブル
           order、address_book、customers にフリガナ、電話番号、FAX 番号、配達時間の新しいフィールドが追加され。<br>
           「phpMyAdmin」 インポート機能または Zen Cart admin を使用して、<b>このファイルを</b>カートのデータベースに<b>イ
@@ -1315,8 +1319,9 @@ YourAdminFolderName)/includes/languages/english/extra_definitions/lang.japanese_
         ださい。</p>
       <p class="texte"> </p>
       <p class="title2">バーションヒストリー</p>
-      <p class="texte"> V2.2.4 - ２０２６年１２月２２日<br>
+      <p class="texte"> V2.2.5 - ２０２６年１２月２８日<br>
         Zen Cart v2.2.3用日本語パックです。<br>
+        プレフィックス付きのテーブルを使用するデータベースに関する重要な修正。<br>
         今回のZen Cartマイナーリリースに伴い、一部のファイルのみ更新されています。<br>
         <br>
         V2.2.3 - ２０２６年１０月１０日<br>
