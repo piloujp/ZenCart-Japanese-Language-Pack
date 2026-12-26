@@ -633,7 +633,7 @@ if ($action === 'edit' || $action === 'update') {
                 </div>
             </div>
 <?php // BOF Japanese Language Pack ?>
-             <div class="form-group">
+            <div class="form-group">
                 <?= zen_draw_label(ENTRY_TELEPHONE_NUMBER, 'customers_telephone', 'class="col-sm-3 control-label"') ?>
                 <div class="col-sm-9 col-md-6">
                     <?= zen_draw_input_field(
@@ -1094,8 +1094,8 @@ if ($action === 'edit' || $action === 'update') {
     foreach ($addressArray as $addresses) {
 ?>
                     <h3 class="addressBookDefaultName">
-                        <?= !empty($addresses['firstname_kana']) ? '<small>' . $addresses['firstname_kana'] . '</small>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' : '' // For Japanese Language Pack ?>
-                        <?= !empty($addresses['lastname_kana']) ? '&nbsp;<small>' . $addresses['lastname_kana'] . '</small><br>' : '' // For Japanese Language Pack ?>
+                        <?= !empty($addresses['firstname_kana']) ? '<small>' . zen_output_string_protected($addresses['firstname_kana']) . '</small>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' : '' // For Japanese Language Pack ?>
+                        <?= !empty($addresses['lastname_kana']) ? '&nbsp;<small>' . zen_output_string_protected($addresses['lastname_kana']) . '</small><br>' : '' // For Japanese Language Pack ?>
                         <?= zen_output_string_protected($addresses['firstname'] . ' ' . $addresses['lastname']) ?>
                         <?= ((int)$addresses['address_book_id'] === zen_get_customers_address_primary((int)$_GET['cID'])) ?
                             '&nbsp;' . PRIMARY_ADDRESS :
@@ -1109,8 +1109,8 @@ if ($action === 'edit' || $action === 'update') {
                             ' ',
                             '<br>'
                         ) ?>
-                        <?= !empty($addresses['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . $addresses['telephone'] . '</small>' : '' // For Japanese Language Pack ?>
-                        <?= !empty($addresses['fax']) ? '<br><small>' . ENTRY_FAX_NUMBER . $addresses['fax'] . '</small>' : '' // For Japanese Language Pack ?>
+                        <?= !empty($addresses['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($addresses['telephone']) . '</small>' : '' // For Japanese Language Pack ?>
+                        <?= !empty($addresses['fax']) ? '<br><small>' . ENTRY_FAX_NUMBER . zen_output_string_protected($addresses['fax']) . '</small>' : '' // For Japanese Language Pack ?>
                     </address>
 
                     <br class="clearBoth">

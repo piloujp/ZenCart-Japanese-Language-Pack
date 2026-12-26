@@ -150,9 +150,8 @@ function selectAll(FormName, SelectBox) {
         $audience[$customer['customers_info_id']] = '1';
       }
     } else {
-      $chosen = $_POST['chosen'];
-
-      $ids = zen_db_input(implode(',', $chosen));
+      $chosen = array_values(array_filter(array_map('intval', (array)($_POST['chosen'] ?? []))));
+      $ids = implode(',', $chosen ?: [0]);
 
       $products = $db->Execute("SELECT DISTINCT customers_id
                                 FROM " . TABLE_PRODUCTS_NOTIFICATIONS . "
@@ -172,7 +171,7 @@ function selectAll(FormName, SelectBox) {
     }
 
     $confirm_string = '<div class="row">' . PHP_EOL;
-    $confirm_string .= '<div class="col-sm-12"><span class="text-danger"><strong>' . sprintf(TEXT_COUNT_CUSTOMERS, count($audience)) . '</strong></span></div>' . PHP_EOL;
+    $confirm_string .= '<div class="col-sm-12"><span class="text-danger"><strong>' . sprintf(TEXT_COUNT_CUSTOMERS, sizeof($audience)) . '</strong></span></div>' . PHP_EOL;
     $confirm_string .= '</div>' . PHP_EOL;
     $confirm_string .= '<div class="row">' . PHP_EOL;
     $confirm_string .= zen_draw_separator() . PHP_EOL;
@@ -197,11 +196,11 @@ function selectAll(FormName, SelectBox) {
     $confirm_string .= '</div>' . PHP_EOL;
     $confirm_string .= zen_draw_form('confirm', FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $_GET['nID'] . '&action=confirm_send') . PHP_EOL;
     $confirm_string .= '<div class="row text-right">' . PHP_EOL;
-    if (count($audience) > 0) {
+    if (sizeof($audience) > 0) {
       if (isset($_GET['global']) && ($_GET['global'] == 'true')) {
         $confirm_string .= zen_draw_hidden_field('global', 'true') . PHP_EOL;
       } else {
-        for ($i = 0, $n = count($chosen); $i < $n; $i++) {
+        for ($i = 0, $n = sizeof($chosen); $i < $n; $i++) {
           $confirm_string .= zen_draw_hidden_field('chosen[]', $chosen[$i]) . PHP_EOL;
         }
       }
@@ -249,9 +248,8 @@ function selectAll(FormName, SelectBox) {
           'email_address' => $customer['customers_email_address']);
       }
     } else {  //not global==true; instead, process all selected products
-      $chosen = $_POST['chosen'];
-
-      $ids = zen_db_input(implode(',', $chosen));
+      $chosen = array_values(array_filter(array_map('intval', (array)($_POST['chosen'] ?? []))));
+      $ids = implode(',', $chosen ?: [0]);
 
       $products = $db->Execute("SELECT DISTINCT pn.customers_id, c.customers_firstname,
                                                 c.customers_lastname, c.customers_email_address
@@ -285,7 +283,7 @@ function selectAll(FormName, SelectBox) {
 
 //send emails
     $i = 0;
-    foreach ($audience as $value) {
+    foreach ($audience as $key => $value) {
       $i++;
       $html_msg['EMAIL_SALUTATION'] = EMAIL_SALUTATION;
       $html_msg['EMAIL_FIRST_NAME'] = $value['firstname'];

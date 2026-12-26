@@ -1454,13 +1454,13 @@ class order extends base
         $html_msg['SHIPPING_METHOD_DETAIL'] = (!empty($this->info['shipping_method'])) ? $this->info['shipping_method'] : 'n/a';
 // BOF Japanese Language Pack modification
         $html_msg['TEXT_TIME_SPECIFY'] = (!empty($this->delivery['timespec'])) ? TEXT_TIME_SPECIFY : '';
-        $html_msg['TIMESPEC'] = (!empty($this->delivery['timespec'])) ? $this->delivery['timespec'] : '';
+        $html_msg['TIMESPEC'] = (!empty($this->delivery['timespec'])) ? zen_output_string_protected($this->delivery['timespec']) : '';
 
         if ($this->content_type !== 'virtual' && !$storepickup) {
             if (!empty($this->delivery['timespec'])) {
             $email_order .= "\n" . EMAIL_TEXT_DELIVERY_ADDRESS . "\n" .
                 EMAIL_SEPARATOR . "\n" . zen_address_label($_SESSION['customer_id'], $_SESSION['sendto'], false, '', "\n") . "\n" .
-                EMAIL_TEXT_TELEPHONE . $this->delivery['telephone'] . "\n" . TEXT_TIME_SPECIFY . $this->delivery['timespec'] . "\n\n";
+                EMAIL_TEXT_TELEPHONE . $this->delivery['telephone'] . "\n" . TEXT_TIME_SPECIFY . zen_output_string_protected($this->delivery['timespec']) . "\n\n";
             } else {
             $email_order .= "\n" . EMAIL_TEXT_DELIVERY_ADDRESS . "\n" .
                 EMAIL_SEPARATOR . "\n" .

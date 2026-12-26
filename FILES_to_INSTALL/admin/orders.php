@@ -610,8 +610,11 @@ if (!empty($action) && $order_exists === true) {
                                         <button type="button" class="btn btn-xs btn-default mt-3" title="<?= TEXT_COPY ?>" onclick="copyToClipboard('customer', this)"><?= TEXT_COPY ?></button>
                                 </td>
 <?php // BOF Japanese Language Pack modification ?>
-                                <td><?= zen_address_format($order->customer['format_id'], $order->customer, 1, '', '<br>')
-                                    . (!empty($order->customer['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . $order->customer['name_kana'] . '</small>' : '') ?>
+                                <td>
+                                <?php
+                                echo zen_address_format($order->customer['format_id'], $order->customer, 1, '', '<br>');
+                                echo !empty($order->customer['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . zen_output_string_protected($order->customer['name_kana']) . '</small>' : '';
+                                ?>
                                 </td>
 <?php // EOF Japanese Language Pack modification ?>
                             </tr>
@@ -660,7 +663,7 @@ if (!empty($action) && $order_exists === true) {
 <?php // EOF Japanese Language Pack modification ?>
                             <tr>
                                 <td><strong><?= ENTRY_EMAIL_ADDRESS ?></strong></td>
-                                <td><?= '<a href="mailto:' . $order->customer['email_address'] . '">' . $order->customer['email_address'] . '</a>' ?></td>
+                                <td><?= '<a href="mailto:' . zen_output_string_protected($order->customer['email_address']) . '">' . zen_output_string_protected($order->customer['email_address']) . '</a>' ?></td>
                             </tr>
                             <tr>
                                 <td><strong><?= TEXT_INFO_IP_ADDRESS ?></strong></td>
@@ -706,11 +709,12 @@ if (!empty($action) && $order_exists === true) {
                                     <?php } ?>
                                 </td>
 <?php // BOF Japanese Language Pack modification ?>
-                                <td><?= (empty($order->delivery) ? TEXT_NONE : zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>'))
-                                    . (!empty($order->delivery['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . $order->delivery['name_kana'] . '</small>' : '')
-                                    . (!empty($order->delivery['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . $order->delivery['telephone'] . '</small>' : '')
-                                    . (!empty($order->delivery['fax']) && $order->delivery['fax'] != $order->delivery['telephone'] ? '<br><small>' . ENTRY_FAX_NUMBER . $order->delivery['fax'] . '</small>' : '')
-                                    . (!empty($order->delivery['timespec']) ? '<br><small>' . TEXT_TIME_SPECIFY . $order->delivery['timespec'] . '</small>' :'') ?>
+                                <td><?php echo (empty($order->delivery)) ? TEXT_NONE : zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>');
+                                    echo !empty($order->delivery['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . zen_output_string_protected($order->delivery['name_kana']) . '</small>' : '';
+                                    echo !empty($order->delivery['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($order->delivery['telephone']) . '</small>' : '';
+                                    echo (!empty($order->delivery['fax']) && $order->delivery['fax'] != $order->delivery['telephone']) ? '<br><small>' . ENTRY_FAX_NUMBER . zen_output_string_protected($order->delivery['fax']) . '</small>' : '';
+                                    echo !empty($order->delivery['timespec']) ? '<br><small>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) . '</small>' :'';
+                                    ?>
                                 </td>
 <?php // EOF Japanese Language Pack modification ?>
                             </tr>
@@ -752,10 +756,11 @@ if (!empty($action) && $order_exists === true) {
                                         <button type="button" class="btn btn-xs btn-default mt-3" title="<?= TEXT_COPY ?>" onclick="copyToClipboard('billing', this)"><?= TEXT_COPY ?></button>
                                 </td>
 <?php // BOF Japanese Language Pack modification ?>
-                                <td><?= zen_address_format($order->billing['format_id'], $order->billing, 1, '', '<br>')
-                                    . (!empty($order->billing['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . $order->billing['name_kana'] . '</small>' : '')
-                                    . (!empty($order->billing['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . $order->billing['telephone'] . '</small>' : '')
-                                    . ((!empty($order->delivery['fax']) && $order->delivery['fax'] != $order->delivery['telephone']) ? '<br><small>' . ENTRY_FAX_NUMBER . $order->delivery['fax'] . '</small>' : '') ?>
+                                <td><?php echo zen_address_format($order->billing['format_id'], $order->billing, 1, '', '<br>');
+                                    echo !empty($order->billing['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . zen_output_string_protected($order->billing['name_kana']) . '</small>' : '';
+                                    echo !empty($order->billing['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($order->billing['telephone']) . '</small>' : '';
+                                    echo (!empty($order->delivery['fax']) && $order->delivery['fax'] != $order->delivery['telephone']) ? '<br><small>' . ENTRY_FAX_NUMBER . zen_output_string_protected($order->delivery['fax']) . '</small>' : '';
+                                    ?>
                                 </td>
 <?php // EOF Japanese Language Pack modification ?>
                             </tr>
@@ -1757,7 +1762,7 @@ if ($show_orders_weights === true) {
                                                 '</fieldset></form>' . "\n"];
 
                                         $contents[] = ['text' => '<br>' . TEXT_DATE_ORDER_CREATED . ' ' . zen_date_short($oInfo->date_purchased)];
-                                        $contents[] = ['text' => '<br>' . '<a href="' . zen_href_link(FILENAME_CUSTOMERS, 'cID=' . $oInfo->customers_id, 'NONSSL') . '">' . $oInfo->customers_email_address . '</a>' ];
+                                        $contents[] = ['text' => '<br>' . '<a href="' . zen_href_link(FILENAME_CUSTOMERS, 'cID=' . $oInfo->customers_id, 'NONSSL') . '">' . zen_output_string_protected($oInfo->customers_email_address) . '</a>' ];
                                         $contents[] = ['text' => TEXT_INFO_IP_ADDRESS . ' ' . $oInfo->ip_address];
                                         if (zen_not_null($oInfo->last_modified)) {
                                             $contents[] = ['text' => TEXT_DATE_ORDER_LAST_MODIFIED . ' ' . zen_date_short($oInfo->last_modified)];

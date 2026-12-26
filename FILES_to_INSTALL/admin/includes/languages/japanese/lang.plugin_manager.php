@@ -61,6 +61,7 @@ $define = [
     'TEXT_UNINSTALL_SUCCESS' => 'プラグインが正常にアンインストールされました',
     'TEXT_UPGRADE' => 'アップグレード',
     'TEXT_UPGRADE_AVAILABLE' => 'アップグレードが可能です',
+    'TEXT_CAUTION_PLUGIN_UPGRADE_AVAILABLE' => '%1$s：バージョン %2$s がインストールされていますが、プラグインフォルダーにはバージョン %3$s が存在します。プラグインを選択し、<strong>アップグレード可能</strong>をクリックしてアップグレードしてください。',
     'TEXT_UPGRADE_SUCCESS' => 'プラグインが正常にアップグレードされました',
     'TEXT_VERSION_INSTALLED' => '<strong>インストール済みバージョン：</strong>%s',
 

@@ -267,7 +267,7 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
   $classes = $iconMap[$icon];
   if (is_array($classes)) {
     return "<div class=\"icon-{$icon} fa-stack\"{$tooltip}{$fw}>" .
-      implode(
+      join(
         '',
         array_map(
           function ($cls) {
@@ -299,7 +299,7 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
   function zen_draw_separator($image = 'pixel_black.gif', $width = '100%', $height = '1') {
     if (!empty($width)) {
         if (substr(rtrim($width), -1) !== '%') {
-            $width .= 'px';
+            $width = $width . 'px';
         }
         $param = 'style="width:' . $width . ';"';
     } else {
@@ -334,13 +334,13 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
         $output_string .= '  } else if (' . $country . ' == "' . $countries->fields['zone_country_id'] . '") {' . "\n";
       }
 
-// BOF Japanese Language Pack Modification
+// BOF Japanese Language Pack modification
       $zone_var_name = ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) ? 'zone_id' : 'zone_name';
       $states = $db->Execute("SELECT zone_code AS zone_name, zone_id
                               FROM " . TABLE_ZONES . "
                               WHERE zone_country_id = '" . $countries->fields['zone_country_id'] . "'
                               ORDER BY " . $zone_var_name);
-// EOF Japanese Language Pack Modification
+// EOF Japanese Language Pack modification
 
       $num_state = 1;
       while (!$states->EOF) {
