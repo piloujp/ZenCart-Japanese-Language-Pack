@@ -96,7 +96,7 @@
 <?php
 //display delivery time option if available for Japanese Language Pack
 if (isset ($quotes[$i]['methods'][$j]['option'])) {
-echo zen_output_string_protected($quotes[$i]['methods'][$j]['option']);}
+echo $quotes[$i]['methods'][$j]['option'];}
 // EOF Japanese Language Pack modification
 ?>
 <br class="clearBoth">
