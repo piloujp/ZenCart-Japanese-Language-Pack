@@ -2,16 +2,17 @@
 # * Database modifications for Japanese Zen Cart
 # * @package Installer
 # * @access private
-# * @copyright Copyright 2003-2025 Zen Cart Development Team
-# * @copyright Portions Copyright 2003 osCommerce
+# * @copyright Copyright 2003-2026 Zen Cart Development Team
 # * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
-# * @version $Id: pilou2/piloujp 2024 Feb 22 Modified in v1.5.8a $
-#
-# NOTE: UTF8 files need to be saved with encoding format set to UTF8-without-BOM.
+# * @version $Id: pilou2/piloujp 2026 DEC 28 Modified in v2.2.3 $
 #
 
-Set @japan_id = (Select countries_id from countries where countries_iso_code_2 = 'JP' LIMIT 1);
+SET @japan_id = (
+SELECT countries_id
+FROM countries WHERE countries_iso_code_2 = 'JP' LIMIT 1);
 
+
+#PROGRESS_FEEDBACK:!TEXT=Adding Japanese zones...
 #地域設定
 # Japan zones
 INSERT INTO zones (zone_country_id, zone_code, zone_name) VALUES (@japan_id,'北海道','北海道');
@@ -109,6 +110,7 @@ INSERT INTO zones (zone_country_id, zone_code, zone_name) VALUES(@japan_id, '山
 INSERT INTO zones (zone_country_id, zone_code, zone_name) VALUES(@japan_id, '山口県', 'Yamaguchi');
 INSERT INTO zones (zone_country_id, zone_code, zone_name) VALUES(@japan_id, '山梨県', 'Yamanashi');
 
+#PROGRESS_FEEDBACK:!TEXT=Adding Japanese name reading
 # カナを追加する
 ALTER TABLE address_book ADD COLUMN entry_firstname_kana     varchar(32) NULL;
 ALTER TABLE address_book ADD COLUMN entry_lastname_kana      varchar(32) NULL;
@@ -118,6 +120,7 @@ ALTER TABLE orders       ADD COLUMN customers_name_kana      varchar(64) NULL;
 ALTER TABLE orders       ADD COLUMN delivery_name_kana       varchar(64) NULL;
 ALTER TABLE orders       ADD COLUMN billing_name_kana        varchar(64) NULL;
 
+#PROGRESS_FEEDBACK:!TEXT=Adding Japanese invoice data
 # 住所に電話番号を追加、個人情報側からは電話番号削除
 ALTER TABLE address_book ADD COLUMN entry_telephone varchar(32) NULL;
 ALTER TABLE address_book ADD COLUMN entry_fax varchar(32) NULL;
@@ -128,18 +131,22 @@ ALTER TABLE orders ADD COLUMN billing_fax varchar(32) NULL;
 ALTER TABLE orders ADD COLUMN customers_fax varchar(32) NULL;
 
 #送信モヂュール用
-ALTER TABLE orders ADD COLUMN delivery_timespec     varchar(32) default null;
-ALTER TABLE products ADD COLUMN products_length      float NOT NULL default 0;
-ALTER TABLE products ADD COLUMN products_width      float NOT NULL default 0;
-ALTER TABLE products ADD COLUMN products_height      float NOT NULL default 0;
-ALTER TABLE products ADD COLUMN products_barcode     varchar(32);
+ALTER TABLE orders ADD COLUMN delivery_timespec varchar(32) default null;
+ALTER TABLE products ADD COLUMN products_length float NOT NULL default 0;
+ALTER TABLE products ADD COLUMN products_width float NOT NULL default 0;
+ALTER TABLE products ADD COLUMN products_height float NOT NULL default 0;
+ALTER TABLE products ADD COLUMN products_barcode varchar(32);
 
 #注文ステータス
 INSERT INTO orders_status VALUES ('5', '1', 'Sent', 40);
 
 #住所フォーマット
 INSERT INTO address_format (address_format, address_summary) VALUES ('〒$postcode$cr$state$city$streets$cr$lastname $firstname 様', '$city $country');
-UPDATE countries SET address_format_id = (SELECT address_format_id from address_format WHERE address_format LIKE '%様') WHERE countries_id = @japan_id;
+UPDATE countries
+SET address_format_id = (
+SELECT address_format_id
+FROM address_format WHERE address_format LIKE '%様')
+WHERE countries_id = @japan_id;
 
 #言語設定
 UPDATE layout_boxes SET layout_box_status=1, layout_box_sort_order=0 WHERE layout_box_name = 'languages.php';
@@ -147,18 +154,24 @@ UPDATE layout_boxes SET layout_box_status=1, layout_box_sort_order=0 WHERE layou
 #通貨設定
 INSERT INTO currencies (title, code, symbol_left, symbol_right, decimal_point, thousands_point, decimal_places, value, last_updated) VALUES ('Japanese Yen','JPY','￥','','.',',','0','1.000000', now());
 UPDATE configuration SET configuration_value = 'JPY', last_modified = now() WHERE configuration_key = 'DEFAULT_CURRENCY';
-UPDATE currencies SET value='0.006978', last_updated = now() WHERE code='USD';
-UPDATE currencies SET value='0.006119', last_updated = now() WHERE code='EUR';
-UPDATE currencies SET value='0.005302', last_updated = now() WHERE code='GBP';
-UPDATE currencies SET value='0.009681', last_updated = now() WHERE code='CAD';
-UPDATE currencies SET value='0.010864', last_updated = now() WHERE code='AUD';
+UPDATE currencies SET value='0.006178', last_updated = now() WHERE code='USD';
+UPDATE currencies SET value='0.005775', last_updated = now() WHERE code='EUR';
+UPDATE currencies SET value='0.004827', last_updated = now() WHERE code='GBP';
+UPDATE currencies SET value='0.008860', last_updated = now() WHERE code='CAD';
+UPDATE currencies SET value='0.009473', last_updated = now() WHERE code='AUD';
 
 # 税金・税率設定
 INSERT INTO tax_class (tax_class_title, tax_class_description, last_modified, date_added) VALUES ('消費税', '消費税（日本）', now(), now());
 INSERT INTO geo_zones (geo_zone_name, geo_zone_description, last_modified, date_added) VALUES ('日本', '日本（消費税）', now(), now());
-INSERT INTO zones_to_geo_zones (zone_country_id, geo_zone_id, last_modified, date_added) SELECT @japan_id, geo_zone_id, now(), now() FROM geo_zones WHERE geo_zone_name = '日本';
-INSERT INTO tax_rates (tax_zone_id, tax_class_id, tax_priority, tax_rate, tax_description, last_modified, date_added) SELECT ztg.association_id, tc.tax_class_id, '1', '10.0', '（内消費税：10%）', now(), now() FROM tax_class tc, zones_to_geo_zones ztg JOIN geo_zones gz ON ztg.geo_zone_id = gz.geo_zone_id WHERE tc.tax_class_title = '消費税' AND gz.geo_zone_name ='日本';
+INSERT INTO zones_to_geo_zones (zone_country_id, geo_zone_id, last_modified, date_added)
+SELECT @japan_id, geo_zone_id, now(), now()
+FROM geo_zones WHERE geo_zone_name = '日本';
+INSERT INTO tax_rates (tax_zone_id, tax_class_id, tax_priority, tax_rate, tax_description, last_modified, date_added)
+SELECT ztg.association_id, tc.tax_class_id, '1', '10.0', '（内消費税：10%）', now(), now()
+FROM tax_class tc, zones_to_geo_zones ztg
+LEFT JOIN geo_zones gz ON ztg.geo_zone_id = gz.geo_zone_id WHERE tc.tax_class_title = '消費税' AND gz.geo_zone_name ='日本' WHERE gz.geo_zone_id IS NOT NULL;
 
+#PROGRESS_FEEDBACK:!TEXT=Updating admin configuration
 #販売国
 UPDATE configuration SET configuration_value = @japan_id, last_modified = now() WHERE configuration_key='STORE_COUNTRY';
 

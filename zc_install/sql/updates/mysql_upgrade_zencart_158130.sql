@@ -157,7 +157,10 @@ INSERT INTO orders_status VALUES ('5', '1', 'Sent', 40);
 
 #住所フォーマット
 INSERT INTO address_format (address_format, address_summary) VALUES ('〒$postcode$cr$state$city$streets$cr$lastname $firstname 様', '$city $country');
-UPDATE countries SET address_format_id = (SELECT address_format_id from address_format WHERE address_format LIKE '%様') WHERE countries_id = 107;
+UPDATE countries SET address_format_id = (
+SELECT address_format_id
+FROM address_format WHERE address_format LIKE '%様')
+WHERE countries_id = 107;
 
 #言語設定
 UPDATE layout_boxes SET layout_box_status=1, layout_box_sort_order=0 WHERE layout_box_name = 'languages.php';
@@ -174,8 +177,13 @@ UPDATE currencies SET value='0.011295', last_updated = now() WHERE code='AUD';
 # 税金・税率設定
 INSERT INTO tax_class (tax_class_title, tax_class_description, last_modified, date_added) VALUES ('消費税', '消費税（日本）', now(), now());
 INSERT INTO geo_zones (geo_zone_name, geo_zone_description, last_modified, date_added) VALUES ('日本', '日本（消費税）', now(), now());
-INSERT INTO zones_to_geo_zones (zone_country_id, geo_zone_id, last_modified, date_added) SELECT '107', geo_zone_id, now(), now() FROM geo_zones WHERE geo_zone_name = '日本';
-INSERT INTO tax_rates (tax_zone_id, tax_class_id, tax_priority, tax_rate, tax_description, last_modified, date_added) SELECT ztg.association_id, tc.tax_class_id, '1', '10.0', '（内消費税：10%）', now(), now() FROM tax_class tc, zones_to_geo_zones ztg JOIN geo_zones gz ON ztg.geo_zone_id = gz.geo_zone_id WHERE tc.tax_class_title = '消費税' AND gz.geo_zone_name ='日本';
+INSERT INTO zones_to_geo_zones (zone_country_id, geo_zone_id, last_modified, date_added)
+SELECT '107', geo_zone_id, now(), now()
+FROM geo_zones WHERE geo_zone_name = '日本';
+INSERT INTO tax_rates (tax_zone_id, tax_class_id, tax_priority, tax_rate, tax_description, last_modified, date_added)
+SELECT ztg.association_id, tc.tax_class_id, '1', '10.0', '（内消費税：10%）', now(), now()
+FROM tax_class tc, zones_to_geo_zones ztg
+LEFT JOIN geo_zones gz ON ztg.geo_zone_id = gz.geo_zone_id WHERE tc.tax_class_title = '消費税' AND gz.geo_zone_name ='日本' AND gz.geo_zone_id IS NOT NULL;
 
 #販売国
 #UPDATE configuration SET configuration_value = '107', last_modified = now() WHERE configuration_key='STORE_COUNTRY';
