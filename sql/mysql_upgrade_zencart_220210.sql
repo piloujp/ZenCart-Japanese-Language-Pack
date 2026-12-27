@@ -1,10 +1,10 @@
 #
-# * This SQL script upgrades the Zen Cart database structure from v2.2.0 to Japanese Language Pack database v2.1.0
+# * This SQL script upgrades the Zen Cart database structure
 # *
 # * @access private
 # * @copyright Copyright 2003-2026 Zen Cart Development Team
 # * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
-# * @version $Id: pilou2/piloujp 2026 Mar 20 Modified in v2.2.1 $
+# * @version $Id: pilou2/piloujp 2026 Dec 28 Modified in v2.2.3 $
 #
 
 # Purging caches ...
@@ -168,21 +168,18 @@ INSERT IGNORE INTO coupons_description (coupon_id, language_id, coupon_name, cou
 INSERT IGNORE INTO ezpages_content (pages_id, languages_id, pages_title, pages_html_text) SELECT pages_id, @lan_id, pages_title, pages_html_text FROM ezpages_content WHERE languages_id = @default_lang;
 
 # For backward compatibility with ZC version < 2.2.0
-SET @tbl_tax_rate_desc_exists = (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'tax_rates_description');
+SET @tbl_tax_rate_desc_exists = (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name LIKE '%tax_rates_description');
 SET @sql_trd = IF(@tbl_tax_rate_desc_exists = 0,'SELECT 1','INSERT IGNORE INTO tax_rates_description (tax_rates_id, language_id, tax_description) SELECT tax_rates_id, @lan_id, tax_description FROM tax_rates_description WHERE language_id = @default_lang;');
 PREPARE stmt FROM @sql_trd;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
-# Add table for POSM plugin if not already installed
-CREATE TABLE IF NOT EXISTS products_options_stock_names (
-            pos_name_id int NOT NULL default 0,
-            language_id int NOT NULL default 1,
-            pos_name varchar(64) NOT NULL default '',
-            PRIMARY KEY (pos_name_id, language_id)
-        ) ENGINE=MyISAM;
-INSERT IGNORE INTO products_options_stock_names (pos_name_id, language_id, pos_name) VALUE (1, @default_lang, 'Back-ordered');
-INSERT INTO products_options_stock_names (pos_name_id, language_id, pos_name) VALUE (1, @lan_id, 'バックオーダー') ON DUPLICATE KEY UPDATE pos_name='バックオーダー';
+# if POSM is installed
+SET @tbl_posm_exists = (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name LIKE '%products_options_stock_names');
+SET @sql_posm = IF(@tbl_posm_exists = 0,'SELECT 1','INSERT INTO products_options_stock_names (pos_name_id, language_id, pos_name)　VALUE (1, @lan_id, "バックオーダー") ON DUPLICATE KEY UPDATE pos_name="バックオーダー"');
+PREPARE stmt_posm FROM @sql_posm;
+EXECUTE stmt_posm;
+DEALLOCATE PREPARE stmt_posm;
 
 # Translation for Order Status and Tax description
 UPDATE orders_status SET orders_status_name='処理待ち', sort_order=0 WHERE language_id=@lan_id AND orders_status_name='Pending';
@@ -201,7 +198,7 @@ SELECT project_version_key, project_version_major, project_version_minor, projec
 FROM project_version;
 
 ## Now set to new version
-UPDATE project_version SET project_version_comment = 'Version Update with Japanese Pack v2.2.2', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Main';
-UPDATE project_version SET project_version_minor = '2.0210', project_version_comment = 'Version Update with Japanese Pack v2.2.2', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Database';
+UPDATE project_version SET project_version_comment = 'Version Update with Japanese Pack v2.2.5', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Main';
+UPDATE project_version SET project_version_minor = '2.0210', project_version_comment = 'Version Update with Japanese Pack v2.2.5', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Database';
 
 ##### END OF UPGRADE SCRIPT
