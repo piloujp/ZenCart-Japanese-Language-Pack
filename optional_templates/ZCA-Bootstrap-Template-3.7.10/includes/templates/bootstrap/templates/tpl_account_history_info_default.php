@@ -242,7 +242,7 @@ if (!empty($order->info['shipping_method'])) {
                         <div id="shippingMethod-card" class="card">
                             <h4 id="shippingMethod-card-header" class="card-header"><?= HEADING_SHIPPING_METHOD ?></h4>
                             <div id="shippingMethod-card-body" class="card-body">
-                                <div><?= $order->info['shipping_method'] . (!empty($order->delivery['timespec']) ? '<br>' . TEXT_TIME_SPECIFY . $order->delivery['timespec'] :'') ?></div>
+                                <div><?= $order->info['shipping_method'] . (!empty($order->delivery['timespec']) ? '<br>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) : '') ?></div>
                             </div>
                         </div>
 <?php
