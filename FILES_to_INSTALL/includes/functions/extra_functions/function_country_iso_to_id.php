@@ -11,7 +11,7 @@ function zen_country_iso_to_id(string $country_code): ?int
     global $db;
 
     $result = $db->Execute(
-        "SELECT countries_id FROM countries
+        "SELECT countries_id FROM " . TABLE_COUNTRIES . "
         WHERE countries_iso_code_2 = '" . $country_code . "'
         LIMIT 1",
         null,
