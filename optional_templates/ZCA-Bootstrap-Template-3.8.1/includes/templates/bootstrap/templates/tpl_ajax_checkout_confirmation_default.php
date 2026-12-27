@@ -124,7 +124,7 @@ if ($_SESSION['sendto'] != false) {
                             <?= HEADING_SHIPPING_METHOD ?>
                         </h4>
                         <div id="shippingMethod-card-body" class="card-body">
-                            <h4><?= $order->info['shipping_method'] . (!empty($order->delivery['timespec']) ? '<br>' . TEXT_TIME_SPECIFY . $order->delivery['timespec'] : '') ?></h4>
+                            <h4><?= $order->info['shipping_method'] . (!empty($order->delivery['timespec']) ? '<br>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) : '') ?></h4>
                         </div>
                     </div>
 <?php
@@ -257,6 +257,7 @@ if (zen_config('MODULE_ORDER_TOTAL_INSTALLED')) {
             </div>
         </div>
     </div>
+
 
     <?= zen_draw_form('checkout_confirmation', $form_action_url, 'post', 'id="checkout_confirmation" onsubmit="submitonce();"') ?>
     <div id="processButtonHolder"></div>
