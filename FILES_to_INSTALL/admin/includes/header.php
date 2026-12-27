@@ -70,7 +70,7 @@ if (zen_config('MODULE_ORDER_TOTAL_GV_SHOW_QUEUE_IN_ADMIN') === 'true' && check_
 zen_define_default('ADMIN_NAV_TIMEZONE_FORMAT', '(%z)');
 $admin_ip = $_SERVER['REMOTE_ADDR'];
 $admin_host = gethostname();
-$admin_time = mb_convert_encoding($zcDate->output(ADMIN_NAV_DATE_TIME_FORMAT, time(), ADMIN_NAV_DATE_CALENDAR), 'UTF-8');
+$admin_time = mb_convert_encoding($zcDate->output(ADMIN_NAV_DATE_TIME_FORMAT, time(), ADMIN_NAV_DATE_CALENDAR), 'UTF-8'); // For Japanese Language Pack
 $admin_tz = date_default_timezone_get() . ' ' . $zcDate->output(ADMIN_NAV_TIMEZONE_FORMAT, time());
 $admin_locale = setlocale(LC_TIME, '0');
 

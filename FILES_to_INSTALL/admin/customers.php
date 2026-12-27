@@ -520,6 +520,7 @@ if ($action === 'edit' || $action === 'update') {
                 </div>
             </div>
             <div class="form-group">
+<?php // BOF Japanese Language Pack ?>
                 <?= zen_draw_label(ENTRY_FIRST_NAME_KANA, 'customers_firstname_kana', 'class="col-sm-3 control-label"') ?>
                 <div class="col-sm-9 col-md-6">
                     <?= zen_draw_input_field(
@@ -539,6 +540,7 @@ if ($action === 'edit' || $action === 'update') {
                 </div>
             </div>
             <div class="form-group">
+<?php // EOF Japanese Language Pack ?>
                 <?= zen_draw_label(ENTRY_LAST_NAME, 'customers_lastname', 'class="col-sm-3 control-label"') ?>
                 <div class="col-sm-9 col-md-6">
                     <?= zen_draw_input_field(
@@ -559,6 +561,7 @@ if ($action === 'edit' || $action === 'update') {
                 </div>
             </div>
             <div class="form-group">
+<?php // BOF Japanese Language Pack ?>
                 <?= zen_draw_label(ENTRY_LAST_NAME_KANA, 'customers_lastname_kana', 'class="col-sm-3 control-label"') ?>
                  <div class="col-sm-9 col-md-6">
                     <?= zen_draw_input_field(
@@ -577,6 +580,7 @@ if ($action === 'edit' || $action === 'update') {
                     ) ?>
                 </div>
             </div>
+<?php // EOF Japanese Language Pack ?>
 <?php
     if (zen_config('ACCOUNT_DOB') === 'true') {
 ?>
@@ -784,6 +788,7 @@ if ($action === 'edit' || $action === 'update') {
                     ) ?>
                 </div>
             </div>
+<?php // BOF Japanese Language Pack modification ?>
             <div class="form-group">
                 <?= zen_draw_label(ENTRY_TELEPHONE_NUMBER, 'entry_telephone', 'class="col-sm-3 control-label"') ?>
                 <div class="col-sm-9 col-md-6">
@@ -829,6 +834,7 @@ if ($action === 'edit' || $action === 'update') {
                 ) . ' class="form-control" id="entry_fax"'
             );
         }
+// EOF Japanese Language Pack modification
 ?>
                 </div>
             </div>
@@ -1025,8 +1031,8 @@ if ($action === 'edit' || $action === 'update') {
     foreach ($addressArray as $addresses) {
 ?>
                     <h3 class="addressBookDefaultName">
-                        <?= !empty($addresses['firstname_kana']) ? '<small>' . $addresses['firstname_kana'] . '</small>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' : '' ?>
-                        <?= !empty($addresses['lastname_kana']) ? '&nbsp;<small>' . $addresses['lastname_kana'] . '</small><br>' : '' ?>
+                        <?= !empty($addresses['firstname_kana']) ? '<small>' . zen_output_string_protected($addresses['firstname_kana']) . '</small>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' : '' // For Japanese Language Pack ?>
+                        <?= !empty($addresses['lastname_kana']) ? '&nbsp;<small>' . zen_output_string_protected($addresses['lastname_kana']) . '</small><br>' : '' // For Japanese Language Pack ?>
                         <?= zen_output_string_protected($addresses['firstname'] . ' ' . $addresses['lastname']) ?>
                         <?= ((int)$addresses['address_book_id'] === zen_get_customers_address_primary((int)$_GET['cID'])) ?
                             '&nbsp;' . PRIMARY_ADDRESS :
@@ -1040,8 +1046,8 @@ if ($action === 'edit' || $action === 'update') {
                             ' ',
                             '<br>'
                         ) ?>
-                        <?= !empty($addresses['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . $addresses['telephone'] . '</small>' : '' ?>
-                        <?= !empty($addresses['fax']) ? '<br><small>' . ENTRY_FAX_NUMBER . $addresses['fax'] . '</small>' : '' ?>
+                        <?= !empty($addresses['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($addresses['telephone']) . '</small>' : '' // For Japanese Language Pack ?>
+                        <?= !empty($addresses['fax']) ? '<br><small>' . ENTRY_FAX_NUMBER . zen_output_string_protected($addresses['fax']) . '</small>' : '' // For Japanese Language Pack ?>
                     </address>
 
                     <br class="clearBoth">
@@ -1072,14 +1078,14 @@ if ($action === 'edit' || $action === 'update') {
         'id-asc' => "ci.customers_info_date_account_created",
         'firstname' => "c.customers_firstname",
         'firstname-desc' => "c.customers_firstname DESC",
-        'firstname_kana' => "c.customers_firstname_kana",
-        'firstname_kana-desc' => "c.customers_firstname_kana DESC",
+        'firstname_kana' => "c.customers_firstname_kana", // For Japanese Language Pack
+        'firstname_kana-desc' => "c.customers_firstname_kana DESC", // For Japanese Language Pack
         'group-asc' => "c.customers_group_pricing",
         'group-desc' => "c.customers_group_pricing DESC",
         'lastname' => "c.customers_lastname, c.customers_firstname",
         'lastname-desc' => "c.customers_lastname DESC, c.customers_firstname",
-        'lastname_kana' => "c.customers_lastname_kana, c.customers_firstname_kana",
-        'lastname_kana-desc' => "c.customers_lastname_kana DESC, c.customers_firstname_kana",
+        'lastname_kana' => "c.customers_lastname_kana, c.customers_firstname_kana", // For Japanese Language Pack
+        'lastname_kana-desc' => "c.customers_lastname_kana DESC, c.customers_firstname_kana", // For Japanese Language Pack
         'company' => "a.entry_company",
         'company-desc' => "a.entry_company DESC",
         'login-asc' => "ci.customers_info_date_of_last_logon",
@@ -1121,6 +1127,7 @@ if ($action === 'edit' || $action === 'update') {
                                         '<span class="SortOrderHeaderLink">' . TEXT_DESC . '</span>' ?>
                                 </a>
                             </th>
+<?php // BOF Japanese Language Pack ?>
                             <th class="dataTableHeadingContent">
                                 <?= (($_GET['list_order'] === 'lastname_kana' || $_GET['list_order'] === 'lastname_kana-desc') ?
                                     '<span class="SortOrderHeader">' . TABLE_HEADING_LASTNAME_KANA . '</span>' :
@@ -1137,6 +1144,7 @@ if ($action === 'edit' || $action === 'update') {
                                         '<span class="SortOrderHeaderLink">' . TEXT_DESC . '</span>' ?>
                                 </a>
                             </th>
+<?php // EOF Japanese Language Pack ?>
                             <th class="dataTableHeadingContent">
                                 <?= ($_GET['list_order'] === 'firstname' || $_GET['list_order'] === 'firstname-desc') ?
                                     '<span class="SortOrderHeader">' . TABLE_HEADING_FIRSTNAME . '</span>' :
@@ -1153,6 +1161,7 @@ if ($action === 'edit' || $action === 'update') {
                                         '<span class="SortOrderHeaderLink">' . TEXT_DESC . '</span>' ?>
                                 </a>
                             </th>
+<?php // BOF Japanese Language Pack ?>
                             <th class="dataTableHeadingContent">
                                 <?= ($_GET['list_order'] === 'firstname_kana' || $_GET['list_order'] === 'firstname_kana-desc') ?
                                     '<span class="SortOrderHeader">' . TABLE_HEADING_FIRSTNAME_KANA . '</span>' :
@@ -1169,6 +1178,7 @@ if ($action === 'edit' || $action === 'update') {
                                         '<span class="SortOrderHeaderLink">' . TEXT_DESC . '</span>' ?>
                                 </a>
                             </th>
+<?php // EOF Japanese Language Pack ?>
 <?php
     if (zen_config('ACCOUNT_COMPANY') === 'true') {
 ?>
@@ -1355,9 +1365,9 @@ if ($action === 'edit' || $action === 'update') {
         $keywords = zen_db_input(zen_db_prepare_input($_GET['search']));
         $keyword_search_fields = [
             'c.customers_lastname',
-            'c.customers_lastname_kana',
+            'c.customers_lastname_kana', // For Japanese Language Pack
             'c.customers_firstname',
-            'c.customers_firstname_kana',
+            'c.customers_firstname_kana', // For Japanese Language Pack
             'c.customers_email_address',
             'c.customers_telephone',
             'c.customers_id',
@@ -1463,9 +1473,9 @@ if ($action === 'edit' || $action === 'update') {
                                     ) ?>
                                 </td>
                                 <td class="dataTableContent"><?= zen_output_string_protected($customer['customers_lastname']) ?></td>
-                                <td class="dataTableContent"><?= zen_output_string_protected($customer['customers_lastname_kana']) ?></td>
+                                <td class="dataTableContent"><?= zen_output_string_protected($customer['customers_lastname_kana']) // For Japanese Language Pack ?></td>
                                 <td class="dataTableContent"><?= zen_output_string_protected($customer['customers_firstname']) ?></td>
-                                <td class="dataTableContent"><?= zen_output_string_protected($customer['customers_firstname_kana']) ?></td>
+                                <td class="dataTableContent"><?= zen_output_string_protected($customer['customers_firstname_kana']) // For Japanese Language Pack ?></td>
 <?php
         if (zen_config('ACCOUNT_COMPANY') === 'true') {
 ?>

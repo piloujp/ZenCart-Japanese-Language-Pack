@@ -67,7 +67,7 @@
     if ($order->info['shipping_method']) {
 ?>
   <h3 id="checkoutConfirmDefaultShipment"><?php echo HEADING_SHIPPING_METHOD; ?></h3>
-  <h4 id="checkoutConfirmDefaultShipmentTitle"><?php echo $order->info['shipping_method'] . (!empty($order->delivery['timespec']) ? '<br>' . TEXT_TIME_SPECIFY . $order->delivery['timespec'] :''); ?></h4>
+  <h4 id="checkoutConfirmDefaultShipmentTitle"><?php echo $order->info['shipping_method'] . (!empty($order->delivery['timespec']) ? '<br>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) :''); // For Japanese Language Pack ?></h4>
 
 <?php
     }

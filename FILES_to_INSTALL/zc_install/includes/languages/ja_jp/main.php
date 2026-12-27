@@ -127,6 +127,8 @@ return [
     'TEXT_ERROR_PROBLEMS_WRITING_CONFIGUREPHP_FILES' => 'configure.phpファイルの生成と保存で問題が発生しました。インストールは正しく行われていません！！.<br>詳しい技術的情報は/logs/フォルダにあります。',
     'TEXT_ERROR_COULD_NOT_READ_CFGFILE_TEMPLATE' => 'マスタの設定ファイルレイアウトが読み取れませんでした：%s。ファイルが存在し、読み取り可能であることを確認してください。',
     'TEXT_ERROR_COULD_NOT_WRITE_CONFIGFILE' => '生成された設定ファイルを書き込めませんでした：%s。ファイルが存在し、書き込み可能であることを確認してください。',
+    'TEXT_ERROR_DATABASE_HOLDS_STORE' => '何も変更されませんでした。そのデータベースにはすでにZen Cartストアが存在しており、入力された設定は、そのストアの「configure.php」ファイル内の設定と一致していません。既存のストアに上書きする形で再インストールを行うには、そのストアの正しいデータベース設定を入力するか、あらかじめストアの「configure.php」ファイルを削除してください。',
+    'TEXT_ERROR_CONFIGFILE_DATABASE_CHANGED' => '設定ファイルは書き込まれませんでした。%s はすでに別のデータベース設定を使用しています。別のデータベースにインストールするには、既存のストアの「configure.php」ファイルを削除してから、インストーラーを再度実行してください。',
     'TEXT_ERROR_STORE_CONFIGURE' => "メインの/includes/configure.phpファイルが存在しないか読み取り出来ない、または書き込みできません",
     'TEXT_ERROR_PHP_VERSION' => str_replace(["\n", "\r"], '', 'PHP バージョンが正しくありません。<p>お使いの PHPバージョン (' . PHP_VERSION . ') は、利用できません。</p><p>このバージョンの Zen Cart&reg; は PHP バージョン 8.2 ～ 8.5 に対応しており。<br><a href="https://www.zen-cart.com">www.zen-cart.com</a> のウェブサイトより最新版の Zen Cart&reg;をご確認ください。</p>'),
     'TEXT_ERROR_PHP_VERSION_RECOMMENDED' => '最大限のセキュリティと互換性を保つためにはPHP%s以降を使用するべきです。現状のままでもインストールを進めることができます。ただ、あなたのサイトが古いソフトウェアを実行している場合、PCI準拠ではないことを覚えておいてください。',

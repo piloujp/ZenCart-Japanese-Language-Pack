@@ -642,8 +642,9 @@ if (!empty($action) && $order_exists === true) {
                                 <td><strong><?= ENTRY_TELEPHONE_NUMBER ?></strong></td>
                                 <td><a href="tel:<?= preg_replace('/\s+/', '', zen_output_string_protected($order->customer['telephone'])) ?>"><?= zen_output_string_protected($order->customer['telephone']) ?></a></td>
                             </tr>
+<?php // BOF Japanese Language Pack modification ?>
                             <?php
-                            if (!empty($order->customer['fax'])) {
+                            if (!empty($order->customer['fax']) && (preg_replace('/\s+/', '', zen_output_string_protected($order->customer['fax'])) != preg_replace('/\s+/', '', zen_output_string_protected($order->customer['telephone'])))) {
                             ?>
                             <tr>
                                 <td><strong><?php echo ENTRY_FAX_NUMBER; ?></strong></td>
@@ -652,9 +653,10 @@ if (!empty($action) && $order_exists === true) {
                             <?php
                             }
                             ?>
+<?php // EOF Japanese Language Pack modification ?>
                             <tr>
                                 <td><strong><?= ENTRY_EMAIL_ADDRESS ?></strong></td>
-                                <td><?= '<a href="mailto:' . $order->customer['email_address'] . '">' . $order->customer['email_address'] . '</a>' ?></td>
+                                <td><?= '<a href="mailto:' . zen_output_string_protected($order->customer['email_address']) . '">' . zen_output_string_protected($order->customer['email_address']) . '</a>' ?></td>
                             </tr>
                             <tr>
                                 <td><strong><?= TEXT_INFO_IP_ADDRESS ?></strong></td>

@@ -10,6 +10,7 @@ $define = [
     'TABLE_HEADING_NEW_PAYMENT_ADDRESS' => 'アドレス帳から選択する',
     'TITLE_CONTINUE_CHECKOUT_PROCEDURE' => '<strong>次画面へ進む</strong>',
     'TEXT_CONTINUE_CHECKOUT_PROCEDURE' => '→支払い方法を記入',
+    'ERROR_ADDRESS_BOOK_FULL' => 'アドレス帳がいっぱいです。新しいアドレスを保存するには、不要なアドレスを削除してください。',
 ];
 
 return $define;

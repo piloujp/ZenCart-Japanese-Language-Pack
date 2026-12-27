@@ -55,7 +55,7 @@ if (($action == 'send_email_to_user') && isset($_POST['customers_email_address']
     $html_msg['EMAIL_SALUTATION'] = EMAIL_SALUTATION;
     $html_msg['EMAIL_FIRST_NAME'] = $item['customers_firstname'];
     $html_msg['EMAIL_LAST_NAME'] = $item['customers_lastname'];
-    $html_msg['EMAIL_GREET'] = EMAIL_GREET;
+    $html_msg['EMAIL_GREET'] = EMAIL_GREET; // For Japanese Language Pack
     $rc = zen_mail($item['customers_firstname'] . ' ' . $item['customers_lastname'], $item['customers_email_address'], $subject, $message, zen_config('STORE_NAME'), $from, $html_msg, 'direct_email', array('file' => $attachment_file, 'name' => basename($attachment_file), 'mime_type' => $attachment_filetype));
     if ($rc === '') $recip_count++;
   }

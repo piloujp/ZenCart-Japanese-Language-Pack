@@ -310,6 +310,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
 
         $customer = new Customer();
 
+// BOF Japanese Language Pack modification
         if ($_SESSION['language'] === 'japanese') {
             $data = compact(
                 'firstname', 'firstname_kana', 'lastname', 'lastname_kana', 'email_address', 'nick', 'email_format', 'telephone', 'fax',
@@ -325,6 +326,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'process') && !isset($login
                 'suburb', 'city', 'zone_id', 'state', 'postcode', 'country', 'ip_address'
             );
         }
+// EOF Japanese Language Pack modification
 
         $result = $customer->create($data);
         if (!empty($result)) {

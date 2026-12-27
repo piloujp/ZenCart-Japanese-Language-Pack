@@ -95,6 +95,9 @@ class ot_paypal_fee
                 } else {
                     $paypal_cost = (($orderTotal * zen_config('MODULE_ORDER_TOTAL_PAYPAL_FEE10000') / 100) + $paypalFixedFee) / (1 - (zen_config('MODULE_ORDER_TOTAL_PAYPAL_FEE10000') / 100));}
                     break;
+                default:
+                    $paypal_cost = (($orderTotal * zen_config('MODULE_ORDER_TOTAL_PAYPAL_FEE0') / 100) + $paypalFixedFee) / (1 - (zen_config('MODULE_ORDER_TOTAL_PAYPAL_FEE0') / 100));
+                    break;
             }
             $order->info['total'] += $paypal_cost;
             $this->output[] = array('title' => $this->title . ':',

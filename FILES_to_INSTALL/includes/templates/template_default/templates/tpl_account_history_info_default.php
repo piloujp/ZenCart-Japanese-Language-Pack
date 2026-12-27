@@ -201,7 +201,7 @@ if (!empty($order->statuses)) {
     if (!empty($order->info['shipping_method'])) {
 ?>
 <h4><?php echo HEADING_SHIPPING_METHOD; ?></h4>
-<div><?php echo $order->info['shipping_method'] . (!empty($order->delivery['timespec']) ? '<br>' . TEXT_TIME_SPECIFY . $order->delivery['timespec'] :''); ?></div>
+<div><?php echo $order->info['shipping_method'] . (!empty($order->delivery['timespec']) ? '<br>' . TEXT_TIME_SPECIFY . zen_output_string_protected($order->delivery['timespec']) :''); // For Japanese Language Pack ?></div>
 <?php } else { ?>
 <div><?php echo TEXT_MISSING_SHIPPING_INFO; ?></div>
 <?php
