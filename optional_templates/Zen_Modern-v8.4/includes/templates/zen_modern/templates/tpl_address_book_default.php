@@ -47,7 +47,7 @@
 ?>
 </fieldset>
 
-<div class="otherbuttuns2"> 
+<div class="otherbuttuns2">
   <?php
     if (count($addressArray) < MAX_ADDRESS_BOOK_ENTRIES) {
   ?>

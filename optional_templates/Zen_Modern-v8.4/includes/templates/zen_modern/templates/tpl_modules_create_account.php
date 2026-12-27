@@ -86,13 +86,10 @@
 ?>
 <!--moved alert to align with label -->
 <label class="inputLabel" for="stateZone" id="zoneLabel"><?php echo ENTRY_STATE; 
-if (!empty(ENTRY_STATE_TEXT)) echo '&nbsp;<span class="alert">' . ENTRY_STATE_TEXT . '</span>';
+        if (!empty(ENTRY_STATE_TEXT)) echo '&nbsp;<span class="alert">' . ENTRY_STATE_TEXT . '</span>'; ?></label>
 <?php
-      echo zen_draw_pull_down_menu('zone_id', zen_prepare_country_zones_pull_down($selected_country), $zone_id, 'id="stateZone"');
-    }
+        echo zen_draw_pull_down_menu('zone_id', zen_prepare_country_zones_pull_down($selected_country), $zone_id, 'id="stateZone"');
 ?>
-
-<?php if ($flag_show_pulldown_states == true) { ?>
 <br class="clearBoth" id="stBreak">
 <?php } ?>
 <label class="inputLabel" for="state" id="stateLabel"><?php echo $state_field_label; ?></label>

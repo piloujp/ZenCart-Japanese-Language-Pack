@@ -27,14 +27,14 @@
 <h2 class="addressBookDefaultName"><?php echo zen_output_string_protected($addresses['firstname'] . ' ' . $addresses['lastname']); ?></h2>
 
 <address><?php echo zen_address_format($addresses['format_id'], $addresses['address'], true, ' ', '<br>') . EMAIL_GREET; // For Japanese Language Pack ?></address>
-  
+
 <div class="buttonRow button_accounts "><?php echo '<a href="' . zen_href_link(FILENAME_ADDRESS_BOOK_PROCESS, 'edit=' . $addresses['address_book_id'], 'SSL') . '">' . zen_image_button(BUTTON_IMAGE_EDIT_SMALL, BUTTON_EDIT_SMALL_ALT) . '</a> <a href="' . zen_href_link(FILENAME_ADDRESS_BOOK_PROCESS, 'delete=' . $addresses['address_book_id'], 'SSL') . '">' . zen_image_button(BUTTON_IMAGE_DELETE, BUTTON_DELETE_ALT) . '</a>'; ?></div>
 
 <?php
   }
 ?>
 </fieldset>
- 
+
 
 <div class="buttonRow fowardcontinue"><?php echo '<a href="' . $origin_href . '">' . zen_image_button(BUTTON_IMAGE_CONTINUE, BUTTON_CONTINUE_ALT) . '</a>'; ?></div>
 </div>
