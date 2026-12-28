@@ -1,4 +1,4 @@
-Zen Cart v2.2.3, Japanese Language Pack v2.2.4
+Zen Cart v2.2.3, Japanese Language Pack v2.2.5
 
 All information for this plugin are in doc folder in index.html file. Please have a look there.
 
