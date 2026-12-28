@@ -4,7 +4,7 @@
 # * @access private
 # * @copyright Copyright 2003-2026 Zen Cart Development Team
 # * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
-# * @version $Id: pilou2/piloujp 2026 DEC 27 Modified in v3.0.0-alpha1 $
+# * @version $Id: pilou2/piloujp 2026 DEC 28 Modified in v3.0.0-alpha1 $
 #
 
 #PROGRESS_FEEDBACK:!TEXT=Purging caches ...
@@ -125,7 +125,7 @@ ALTER TABLE orders ADD COLUMN billing_fax varchar(32) NULL;
 ALTER TABLE orders ADD COLUMN customers_fax varchar(32) NULL;
 
 #送信モヂュール用
-ALTER TABLE orders ADD COLUMN delivery_timespec     varchar(32) default null;
+ALTER TABLE orders ADD COLUMN delivery_timespec varchar(32) default null;
 
 #注文ステータス
 SET @last_status_id = (
@@ -134,16 +134,16 @@ FROM orders_status WHERE language_id = '1' ORDER BY orders_status_id DESC LIMIT 
 INSERT IGNORE INTO orders_status (orders_status_id, language_id, orders_status_name, orders_status_color_code, sort_order) VALUES (@last_status_id, '1', 'Sent', '#004040', 15);
 
 #住所フォーマット
-SET @Formid = (
+SET @formatid = (
 SELECT address_format_id
 FROM address_format WHERE address_format LIKE '〒%' ORDER BY address_format_id DESC LIMIT 1);
-REPLACE INTO address_format (address_format_id, address_format, address_summary) VALUES (@formid, '〒$postcode$cr$state$city$streets$cr$lastname$firstname$salutation', '〒$postcode$state$city');
-UPDATE countries SET address_format_id = (
+REPLACE INTO address_format (address_format_id, address_format, address_summary) VALUES (@formatid, '〒$postcode$cr$state$city$streets$cr$lastname$firstname$salutation', '〒$postcode$state$city');
+UPDATE countries
+SET address_format_id = (
 SELECT address_format_id
 FROM address_format WHERE address_format LIKE '〒%' ORDER BY address_format_id DESC LIMIT 1)
 WHERE countries_id = @japan_id;
 
-#PROGRESS_FEEDBACK:!TEXT=Updating admin configuration...
 #単位を kg と cm に設定します
 UPDATE configuration SET configuration_value = 'kgs' WHERE configuration_key = 'SHIPPING_WEIGHT_UNITS';
 UPDATE configuration SET configuration_value = 'centimeters' WHERE configuration_key = 'SHIPPING_DIMENSION_UNITS';
@@ -220,25 +220,9 @@ INSERT IGNORE INTO ezpages_content (pages_id, languages_id, pages_title, pages_h
 SELECT pages_id, @lan_id, pages_title, pages_html_text
 FROM ezpages_content WHERE languages_id = @default_lang;
 
-# For backward compatibility with ZC version < 2.2.0
-SET @tbl_tax_rate_desc_exists = (SELECT COUNT(*)
-FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name LIKE '%tax_rates_description');
-SET @sql_trd = IF(@tbl_tax_rate_desc_exists = 0,'SELECT 1','
 INSERT IGNORE INTO tax_rates_description (tax_rates_id, language_id, tax_description)
 SELECT tax_rates_id, @lan_id, tax_description
-FROM tax_rates_description WHERE language_id = @default_lang;');
-PREPARE stmt FROM @sql_trd;
-EXECUTE stmt;
-DEALLOCATE PREPARE stmt;
-
-# if POSM is installed
-SET @tbl_posm_exists = (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name LIKE '%products_options_stock_names');
-SET @sql_posm = IF(@tbl_posm_exists = 0,'SELECT 1','
-INSERT INTO products_options_stock_names (pos_name_id, language_id, pos_name)
-VALUE (1, @lan_id, "バックオーダー") ON DUPLICATE KEY UPDATE pos_name="バックオーダー"');
-PREPARE stmt_posm FROM @sql_posm;
-EXECUTE stmt_posm;
-DEALLOCATE PREPARE stmt_posm;
+FROM tax_rates_description WHERE language_id = @default_lang;
 
 # Translation for Order Status and Tax description
 UPDATE orders_status SET orders_status_name='処理待ち', sort_order=0 WHERE language_id=@lan_id AND orders_status_name='Pending';

@@ -3,11 +3,8 @@
 # * @package Installer
 # * @access private
 # * @copyright Copyright 2003-2026 Zen Cart Development Team
-# * @copyright Portions Copyright 2003 osCommerce
 # * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
-# * @version $Id: pilou2/piloujp 2026 DEC 27 Modified in v3.0.0-alpha1 $
-#
-# NOTE: UTF8 files need to be saved with encoding format set to UTF8-without-BOM.
+# * @version $Id: pilou2/piloujp 2026 DEC 28 Modified in v2.2.3 $
 #
 
 SET @japan_id = (
@@ -123,11 +120,11 @@ UPDATE layout_boxes SET layout_box_status=1, layout_box_sort_order=0 WHERE layou
 #通貨設定
 INSERT INTO currencies (title, code, symbol_left, symbol_right, decimal_point, thousands_point, decimal_places, value, last_updated) VALUES ('Japanese Yen','JPY','￥','','.',',','0','1.000000', now());
 UPDATE configuration SET configuration_value = 'JPY', last_modified = now() WHERE configuration_key = 'DEFAULT_CURRENCY';
-UPDATE currencies SET value='0.007126', last_updated = now() WHERE code='USD';
-UPDATE currencies SET value='0.006073', last_updated = now() WHERE code='EUR';
-UPDATE currencies SET value='0.005299', last_updated = now() WHERE code='GBP';
-UPDATE currencies SET value='0.009952', last_updated = now() WHERE code='CAD';
-UPDATE currencies SET value='0.010792', last_updated = now() WHERE code='AUD';
+UPDATE currencies SET value='0.006178', last_updated = now() WHERE code='USD';
+UPDATE currencies SET value='0.005775', last_updated = now() WHERE code='EUR';
+UPDATE currencies SET value='0.004827', last_updated = now() WHERE code='GBP';
+UPDATE currencies SET value='0.008860', last_updated = now() WHERE code='CAD';
+UPDATE currencies SET value='0.009473', last_updated = now() WHERE code='AUD';
 
 # 税金・税率設定
 INSERT INTO tax_class (tax_class_title, tax_class_description, last_modified, date_added) VALUES ('消費税', '消費税（日本）', now(), now());
@@ -203,6 +200,7 @@ FROM ezpages_content WHERE languages_id = @default_lang;
 #Set Japanese as default language
 UPDATE configuration SET configuration_value = 'ja', last_modified = now() WHERE configuration_key = 'DEFAULT_LANGUAGE';
 
+# Translation for Order Status and Tax description
 UPDATE orders_status SET orders_status_name='処理待ち', sort_order=0 WHERE language_id=@lan_id AND orders_status_name='Pending';
 UPDATE orders_status SET orders_status_name='処理中', sort_order=10 WHERE language_id=@lan_id AND orders_status_name='Processing';
 UPDATE orders_status SET orders_status_name='完了', sort_order=20 WHERE language_id=@lan_id AND orders_status_name='Delivered';
@@ -220,5 +218,5 @@ SELECT project_version_key, project_version_major, project_version_minor, projec
 FROM project_version;
 
 ## Now set to new version
-UPDATE project_version SET project_version_comment = 'New Installation with Japanese Pack v3.0.0', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Main';
-UPDATE project_version SET project_version_minor = '0.0210', project_version_comment = 'New Installation with Japanese Pack v3.0.0', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Database';
+UPDATE project_version SET project_version_comment = 'New Installation with Japanese Pack v2.2.5', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Main';
+UPDATE project_version SET project_version_minor = '2.0210', project_version_comment = 'New Installation with Japanese Pack v2.2.5', project_version_date_applied = now() WHERE project_version_key = 'Zen-Cart Database';
