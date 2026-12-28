@@ -1,8 +1,8 @@
 <?php
 $define = [
-    'TEXT_GREETING_GUEST' => '<span class="greetUser">ゲスト</span>様、いらっしゃいませ。<a href="%s">ログイン</a>しますか?',
+    'TEXT_GREETING_GUEST' => '<span class="greetUser">ゲスト</span>様、いらっしゃいませ。<a href="%s">ログイン</a>しますか？',
     'TEXT_GREETING_GUEST_SHOWCASE' => 'ようこそ、当ショップをお楽しみください。',
-    'TEXT_GREETING_PERSONAL' => '<span class="greetUser">%1$s</span>様、いらっしゃいませ。商品の<a href="%2$s">新着情報</a>をご覧になりますか?',
+    'TEXT_GREETING_PERSONAL' => '<span class="greetUser">%1$s</span>様、いらっしゃいませ。商品の<a href="%2$s">新着情報</a>をご覧になりますか？',
     'TEXT_INFORMATION' => 'ここでメインのインデックス ページを定義します。',
     'TEXT_NO_PRODUCTS' => 'このカテゴリには商品がありません。',
     'TEXT_NO_PRODUCTS2' => 'このメーカーの商品はありません。',
