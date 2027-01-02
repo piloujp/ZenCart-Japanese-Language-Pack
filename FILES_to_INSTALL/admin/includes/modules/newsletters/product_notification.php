@@ -197,11 +197,11 @@ function selectAll(FormName, SelectBox) {
     $confirm_string .= '</div>' . PHP_EOL;
     $confirm_string .= zen_draw_form('confirm', FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $_GET['nID'] . '&action=confirm_send') . PHP_EOL;
     $confirm_string .= '<div class="row text-right">' . PHP_EOL;
-    if (count($audience) > 0) {
+    if (sizeof($audience) > 0) {
       if (isset($_GET['global']) && ($_GET['global'] == 'true')) {
         $confirm_string .= zen_draw_hidden_field('global', 'true') . PHP_EOL;
       } else {
-        for ($i = 0, $n = count($chosen); $i < $n; $i++) {
+        for ($i = 0, $n = sizeof($chosen); $i < $n; $i++) {
           $confirm_string .= zen_draw_hidden_field('chosen[]', $chosen[$i]) . PHP_EOL;
         }
       }
@@ -285,12 +285,12 @@ function selectAll(FormName, SelectBox) {
 
 //send emails
     $i = 0;
-    foreach ($audience as $value) {
+    foreach ($audience as $key => $value) {
       $i++;
       $html_msg['EMAIL_SALUTATION'] = EMAIL_SALUTATION;
       $html_msg['EMAIL_FIRST_NAME'] = $value['firstname'];
       $html_msg['EMAIL_LAST_NAME'] = $value['lastname'];
-      $html_msg['EMAIL_GREET'] = EMAIL_GREET;
+      $html_msg['EMAIL_GREET'] = EMAIL_GREET; // For Japanese Language Pack
       $html_msg['EMAIL_MESSAGE_HTML'] = $this->content_html;
       zen_mail($value['firstname'] . ' ' . $value['lastname'], $value['email_address'], $this->title, $this->content, STORE_NAME, EMAIL_FROM, $html_msg, 'product_notification', '');
       echo zen_icon('tick', $value['email_address'], 'lg');

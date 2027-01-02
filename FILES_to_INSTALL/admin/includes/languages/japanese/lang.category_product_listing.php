@@ -28,7 +28,7 @@ $define = [
     'TEXT_INFO_HEADING_DELETE_PRODUCT' => '商品を削除',
     'TEXT_DELETE_PRODUCT_INTRO' => 'この商品の<strong>カテゴリリンクだけを削除</strong>もしくは、<strong>商品そのものを完全に削除</strong>します。<br>商品リンクの設定を簡単に変更するには、<a href="index.php?cmd=' . FILENAME_PRODUCTS_TO_CATEGORIES . '&amp;products_filter=%u">カテゴリリンクマネージャー</a>を利用できます。<br><br>商品を完全に削除するには、マスターカテゴリを含むすべてのカテゴリを選択してください。',
     'TEXT_INFO_HEADING_MOVE_PRODUCT' => '商品を移動',
-    'TEXT_MOVE_PRODUCTS_INTRO' => '<b>%s</b>を移動する先のカテゴリを選んでください。',
+    'TEXT_MOVE_PRODUCTS_INTRO' => 'この商品を、現在のカテゴリから選択したカテゴリへ移動します。<br>現在のカテゴリがこの商品の「マスターカテゴリ」である場合、マスターカテゴリも選択したカテゴリに変更されます。<br>',
     'TEXT_INFO_CURRENT_CATEGORIES' => '現在のカテゴリ： ',
     'TEXT_INFO_HEADING_COPY_TO' => 'コピー先',
     'TEXT_INFO_CURRENT_PRODUCT' => '選択されている商品： ',

@@ -68,7 +68,8 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
             $messageStack->add('checkout_address', ENTRY_LAST_NAME_ERROR);
         }
 
-        if ($_SESSION['language'] == 'japanese') {
+// BOF Japanese Language Pack modification
+        if ($_SESSION['language'] === 'japanese') {
           $firstname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['firstname_kana']));
           $lastname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['lastname_kana']));
           if (mb_strlen($firstname_kana) < ENTRY_FIRST_NAME_MIN_LENGTH) {
@@ -80,6 +81,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
             $messageStack->add('checkout_address', ENTRY_LAST_NAME_KANA_ERROR);
           }
         }
+// EOF Japanese Language Pack modification
 
         if (mb_strlen($street_address) < ENTRY_STREET_ADDRESS_MIN_LENGTH) {
             $error = true;
@@ -150,12 +152,14 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
             $error = true;
             $messageStack->add('checkout_address', ENTRY_COUNTRY_ERROR);
         }
+// BOF Japanese Language Pack modification
         $telephone = zen_db_prepare_input($_POST['telephone']);
         if (strlen($telephone) < ENTRY_TELEPHONE_MIN_LENGTH) {
           $error = true;
-          $messageStack->add('create_account', ENTRY_TELEPHONE_NUMBER_ERROR);
+          $messageStack->add('checkout_address', ENTRY_TELEPHONE_NUMBER_ERROR);
         }
         $fax = zen_db_prepare_input($_POST['fax']);
+// EOF Japanese Language Pack modification
 
         $zco_notifier->notify('NOTIFY_MODULE_CHECKOUT_NEW_ADDRESS_VALIDATION', [], $error);
 
@@ -188,14 +192,16 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
                     $sql_data_array[] = ['fieldName' => 'entry_state', 'value' => $state, 'type' => 'stringIgnoreNull'];
                 }
             }
+// BOF Japanese Language Pack modification
           $sql_data_array[] = ['fieldName'=>'entry_telephone', 'value'=>$telephone, 'type'=>'stringIgnoreNull'];
           if (ACCOUNT_FAX_NUMBER == 'true') {
               $sql_data_array[] = ['fieldName'=>'entry_fax', 'value'=>$fax, 'type'=>'stringIgnoreNull'];
           }
-          if ($_SESSION['language'] == 'japanese') {
+          if ($_SESSION['language'] === 'japanese') {
             $sql_data_array[] = ['fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull'];
             $sql_data_array[] = ['fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull'];
           }
+// EOF Japanese Language Pack modification
             $db->perform(TABLE_ADDRESS_BOOK, $sql_data_array);
             $address_book_id = $db->insert_ID();
             $zco_notifier->notify('NOTIFY_MODULE_CHECKOUT_ADDED_ADDRESS_BOOK_RECORD', array_merge(['address_id' => $address_book_id], $sql_data_array));

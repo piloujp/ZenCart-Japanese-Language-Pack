@@ -284,7 +284,7 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
   $classes = $iconMap[$icon];
   if (is_array($classes)) {
     return "<div class=\"icon-{$icon} fa-stack\"{$tooltip}{$fw}>" .
-      implode(
+      join(
         '',
         array_map(
           function ($cls) {
@@ -316,7 +316,7 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
   function zen_draw_separator($image = 'pixel_black.gif', $width = '100%', $height = '1') {
     if (!empty($width)) {
         if (substr(rtrim($width), -1) !== '%') {
-            $width .= 'px';
+            $width = $width . 'px';
         }
         $param = 'style="width:' . $width . ';"';
     } else {
@@ -351,17 +351,19 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
         $output_string .= '  } else if (' . $country . ' == "' . $countries->fields['zone_country_id'] . '") {' . "\n";
       }
 
-      if ($_SESSION['language'] == "japanese" AND (int)$countries->fields['zone_country_id'] == zen_country_iso_to_id('JP')) {
-      $states = $db->Execute("SELECT zone_code AS zone_name, zone_id
-                              FROM " . TABLE_ZONES . "
-                              WHERE zone_country_id = '" . $countries->fields['zone_country_id'] . "'
-                              ORDER BY zone_id");
+// BOF Japanese Language Pack modification
+      if ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) {
+          $zoneName = 'zone_code AS zone_name';
+          $zoneOrdName = 'zone_id';
       } else {
-      $states = $db->Execute("SELECT zone_name, zone_id
+          $zoneName = 'zone_name';
+          $zoneOrdName = 'zone_name';
+      }
+      $states = $db->Execute("SELECT " . $zoneName . ", zone_id
                               FROM " . TABLE_ZONES . "
                               WHERE zone_country_id = '" . $countries->fields['zone_country_id'] . "'
-                              ORDER BY zone_name");
-      }
+                              ORDER BY " . $zoneOrdName);
+// EOF Japanese Language Pack modification
 
       $num_state = 1;
       while (!$states->EOF) {

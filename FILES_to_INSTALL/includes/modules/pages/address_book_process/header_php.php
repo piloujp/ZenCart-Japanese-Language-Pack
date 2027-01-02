@@ -5,7 +5,7 @@
  * @copyright Copyright 2003-2026 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
- * @version $Id: torvista 2026 Mar 13 Modified in v2.2.1 $
+ * @version $Id: Scott C Wilson 2026 Dec 14 Modified in v2.2.3 $
  */
 // This should be first line of the script:
 $zco_notifier->notify('NOTIFY_HEADER_START_ADDRESS_BOOK_PROCESS');
@@ -93,6 +93,7 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
     $messageStack->add('addressbook', ENTRY_LAST_NAME_ERROR);
   }
 
+// BOF Japanese Language Pack modification
   if ($_SESSION['language'] == 'japanese') {
     $firstname_kana = zen_db_prepare_input(zen_sanitize_string($_POST['firstname_kana']));
     if (mb_strlen($firstname_kana) < ENTRY_FIRST_NAME_MIN_LENGTH) {
@@ -113,6 +114,7 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
   if (ACCOUNT_FAX_NUMBER == 'true') {
       $entry_fax = zen_db_prepare_input($_POST['entry_fax']);
   }
+// EOF Japanese Language Pack modification
   if (mb_strlen($street_address) < ENTRY_STREET_ADDRESS_MIN_LENGTH) {
     $error = true;
     $messageStack->add('addressbook', ENTRY_STREET_ADDRESS_ERROR);
@@ -210,14 +212,16 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
       }
     }
 
+// BOF Japanese Language Pack modification
       if ($_SESSION['language'] == 'japanese') {
-        $sql_data_array[] = array('fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull');
-        $sql_data_array[] = array('fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull');
+        $sql_data_array[] = ['fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull'];
+        $sql_data_array[] = ['fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull'];
       }
-        $sql_data_array[] = array('fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull');
+        $sql_data_array[] = ['fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull']);
         if (ACCOUNT_FAX_NUMBER == 'true') {
-          $sql_data_array[] = array('fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull');
+          $sql_data_array[] = ['fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull'];
         }
+// EOF Japanese Language Pack modification
 
     if ($_POST['action'] == 'update') {
       $where_clause = "address_book_id = :edit and customers_id = :customersID";
@@ -238,6 +242,17 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
         $sql_data_array = array(array('fieldName'=>'customers_firstname', 'value'=>$firstname, 'type'=>'stringIgnoreNull'),
                                 array('fieldName'=>'customers_lastname', 'value'=>$lastname, 'type'=>'stringIgnoreNull'),
                                 array('fieldName'=>'customers_default_address_id', 'value'=>$_GET['edit'], 'type'=>'integer'));
+
+// BOF Japanese Language Pack modification
+      if ($_SESSION['language'] == 'japanese') {
+        $sql_data_array[] = ['fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull'];
+        $sql_data_array[] = ['fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull'];
+      }
+        $sql_data_array[] = ['fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull'];
+        if (zen_config('ACCOUNT_FAX_NUMBER') === 'true') {
+          $sql_data_array[] = ['fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull'];
+        }
+// EOF Japanese Language Pack modification
 
         if (ACCOUNT_GENDER == 'true') $sql_data_array[] = array('fieldName'=>'customers_gender', 'value'=>$gender, 'type'=>'enum:m|f');
         $where_clause = "customers_id = :customersID";
@@ -334,9 +349,9 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
 
   $entry->fields['entry_gender'] = 'm';
   $entry->fields['entry_firstname'] = '';
-  $entry->fields['entry_firstname_kana'] = '';
+  $entry->fields['entry_firstname_kana'] = ''; // For Japanese Language Pack
   $entry->fields['entry_lastname'] = '';
-  $entry->fields['entry_lastname_kana'] = '';
+  $entry->fields['entry_lastname_kana'] = ''; // For Japanese Language Pack
   $entry->fields['entry_company'] = '';
   $entry->fields['entry_street_address'] = '';
   $entry->fields['entry_suburb'] = '';
@@ -344,8 +359,8 @@ if (isset($_GET['edit']) && is_numeric($_GET['edit'])) {
   $entry->fields['entry_state'] = '';
   $entry->fields['entry_zone_id'] = 0;
   $entry->fields['entry_postcode'] = '';
-  $entry->fields['entry_telephone'] = '';
-  $entry->fields['entry_fax'] = '';
+  $entry->fields['entry_telephone'] = ''; // For Japanese Language Pack
+  $entry->fields['entry_fax'] = ''; // For Japanese Language Pack
 }
 /*
  * Set flags for template use:

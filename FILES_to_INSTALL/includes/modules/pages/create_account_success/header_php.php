@@ -23,7 +23,7 @@ if (!zen_is_logged_in()) {
 }
 //-EOF-lat9
 
-if (count($_SESSION['navigation']->snapshot) > 0) {
+if (sizeof($_SESSION['navigation']->snapshot) > 0) {
   $origin_href = zen_href_link($_SESSION['navigation']->snapshot['page'], zen_array_to_string($_SESSION['navigation']->snapshot['get'], array(zen_session_name())), $_SESSION['navigation']->snapshot['mode']);
   $_SESSION['navigation']->clear_snapshot();
 } else {
@@ -38,6 +38,7 @@ if ($_SESSION['cart']->count_contents() > 0) {
 }
 
 /*  prepare address list */
+// For Japanese Language Pack
 $addresses_query = "SELECT address_book_id, entry_firstname as firstname, entry_firstname_kana as firstname_kana, entry_lastname as lastname, entry_lastname_kana as lastname_kana,
                            entry_company as company, entry_street_address as street_address,
                            entry_suburb as suburb, entry_city as city, entry_postcode as postcode,

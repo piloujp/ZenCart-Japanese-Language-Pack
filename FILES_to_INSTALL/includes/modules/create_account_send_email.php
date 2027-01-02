@@ -42,12 +42,12 @@ if ($send_welcome_email !== true) {
 }
 
 // build the message content
-$name = $firstname . ' ' . $lastname;
+$name = $_SESSION['language'] === 'japanese' ? $lastname . ' ' . $firstname : $firstname . ' ' . $lastname; // For Japanese Language Pack
 
 if (ACCOUNT_GENDER === 'true') {
     $email_text = sprintf(($gender === 'm') ? EMAIL_GREET_MR : EMAIL_GREET_MS, $lastname);
 } else {
-    $email_text = sprintf(EMAIL_GREET_NONE, $_SESSION['language'] == 'japanese' ? $lastname : $firstname);
+    $email_text = sprintf(EMAIL_GREET_NONE, $_SESSION['language'] === 'japanese' ? $lastname : $firstname); // For Japanese Language Pack
 }
 $html_msg['EMAIL_GREETING'] = str_replace('\n', '', $email_text);
 $html_msg['EMAIL_FIRST_NAME'] = $firstname;

@@ -461,7 +461,6 @@ class shipping
             }
             $box_sizes_array[] = [$maxlength, $maxwidth, $box_height];
         }
-        return $box_sizes_array;
     }
 
     // return an array filled with id, weight, qty, length, width, height, girth and volume of each item in cart.
@@ -616,7 +615,6 @@ class shipping
             }
         }
         $this->notify('NOTIFY_SHIPPING_MODULE_CALCULATE_BOXES_AND_TARE', [], $total_weight, $shipping_weight, $shipping_quoted, $shipping_num_boxes, $box_array, $total_boxes_weight, $max_shipping_weight);
-        return $box_array;
     }
 
     /**

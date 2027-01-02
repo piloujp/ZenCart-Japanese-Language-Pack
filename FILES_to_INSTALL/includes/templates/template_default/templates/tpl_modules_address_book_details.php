@@ -31,6 +31,7 @@
 <?php
   }
 ?>
+<?php // BOF Japanese Language Pack modification ?>
 <?php if ($_SESSION['language'] == 'japanese') { ?>
 
 <label class="inputLabel" for="lastname"><?php echo ENTRY_LAST_NAME; ?></label>
@@ -115,6 +116,7 @@
 ?>
 
 <?php } else { ?>
+<?php // EOF Japanese Language Pack modification ?>
 
 <label class="inputLabel" for="firstname"><?php echo ENTRY_FIRST_NAME; ?></label>
 <?php echo zen_draw_input_field('firstname', $entry->fields['entry_firstname'], zen_set_field_length(TABLE_CUSTOMERS, 'customers_firstname', '40') . ' id="firstname" placeholder="' . ENTRY_FIRST_NAME_TEXT . '"' . ((int)ENTRY_FIRST_NAME_MIN_LENGTH > 0 ? ' required' : '')); ?>
@@ -186,6 +188,7 @@
 <?php echo zen_get_country_list('zone_country_id', $entry->fields['entry_country_id'], 'id="country"' . ($flag_show_pulldown_states == true ? ' onchange="update_zone(this.form);"' : '')); ?>
 <br class="clearBoth">
 
+<?php // BOF Japanese Language Pack modification ?>
 <?php } ?>
 
 <label class="inputLabel" for="telephone"><?php echo ENTRY_TELEPHONE_NUMBER; ?></label>
@@ -197,6 +200,7 @@
 <?php echo zen_draw_input_field('entry_fax', $entry->fields['entry_fax'], 'id="fax" placeholder="' . ENTRY_FAX_NUMBER_TEXT . '"', 'tel'); ?>
 <br class="clearBoth">
 <?php } ?>
+<?php // EOF Japanese Language Pack modification ?>
 
 <?php
   if ((isset($_GET['edit']) && ($_SESSION['customer_default_address_id'] != $_GET['edit'])) || (isset($_GET['edit']) == false) ) {

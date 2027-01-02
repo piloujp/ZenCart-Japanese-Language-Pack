@@ -76,7 +76,7 @@ if ($_GET['action'] == 'confirmrelease' && isset($_POST['gid'])) {
       $html_msg['EMAIL_SALUTATION'] = EMAIL_SALUTATION;
       $html_msg['EMAIL_FIRST_NAME'] = $mail->fields['customers_firstname'];
       $html_msg['EMAIL_LAST_NAME'] = $mail->fields['customers_lastname'];
-      $html_msg['EMAIL_GREET'] = EMAIL_GREET;
+      $html_msg['EMAIL_GREET'] = EMAIL_GREET; // For Japanese Language Pack
       $html_msg['GV_NOTICE_HEADER'] = TEXT_REDEEM_GV_MESSAGE_HEADER;
       $html_msg['GV_NOTICE_RELEASED'] = TEXT_REDEEM_GV_MESSAGE_RELEASED;
       $html_msg['GV_NOTICE_AMOUNT_REDEEM'] = sprintf(TEXT_REDEEM_GV_MESSAGE_AMOUNT, '<strong>' . $currencies->format($gv_amount) . '</strong>');
