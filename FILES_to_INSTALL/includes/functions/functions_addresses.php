@@ -141,9 +141,9 @@ function zen_get_country_zones(int|string $country_id): array
         $zones_array[] = [
             'id' => $zone['zone_id'],
             'text' => $zone[$zone_var_name],
-// EOF Japanese Language Pack modification
             'zone_code' => $zone['zone_code'],
             ];
+// EOF Japanese Language Pack modification
     }
 
     return $zones_array;

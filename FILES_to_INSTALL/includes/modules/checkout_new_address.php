@@ -156,7 +156,7 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
         $telephone = zen_db_prepare_input($_POST['telephone']);
         if (strlen($telephone) < zen_config('ENTRY_TELEPHONE_MIN_LENGTH')) {
           $error = true;
-          $messageStack->add('create_account', ENTRY_TELEPHONE_NUMBER_ERROR);
+          $messageStack->add('checkout_address', ENTRY_TELEPHONE_NUMBER_ERROR);
         }
         $fax = zen_db_prepare_input($_POST['fax']);
 // EOF Japanese Language Pack modification

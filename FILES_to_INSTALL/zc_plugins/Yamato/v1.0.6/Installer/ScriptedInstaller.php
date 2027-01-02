@@ -115,11 +115,10 @@ class ScriptedInstaller extends ScriptedInstallBase
                 ('Yamato', 'Takyubin', '" . $this->imple_date . "', NOW(), '" . json_encode($this->default_priceranks) . "', '" . json_encode($this->default_priceranks_headers) . "'),
                 ('Yamato', 'CoolTakyubin', '" . $this->imple_date . "', NOW(), '" . json_encode($this->default_coolyamato_surcharge) . "', '" . json_encode($this->default_coolyamato_headers) . "'),
                 ('Yamato', 'Compact', '" . $this->imple_yamatocompact_date . "', NOW(), '" . json_encode($this->default_yamatocompact_priceranks) . "', '" . json_encode($this->default_yamatocompact_headers) . "')
-            AS newshippingrates
             ON DUPLICATE KEY UPDATE
                 update_date = NOW(),
-                quote_zone = newshippingrates.quote_zone,
-                quote_header = newshippingrates.quote_header
+                quote_zone = VALUES(quote_zone),
+                quote_header = VALUES(quote_header)
             ;"
         );
 

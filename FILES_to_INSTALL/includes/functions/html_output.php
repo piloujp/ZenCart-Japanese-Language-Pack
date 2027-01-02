@@ -583,11 +583,19 @@ function zen_js_zone_list(string $country, string $form, string $field) {
             $output_string .= '  } else if (' . $country . ' == "' . $countries->fields['zone_country_id'] . '") {' . "\n";
         }
 
-        $zone_var_name = ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) ? 'zone_id' : 'zone_name'; // For Japanese Language Pack
-        $sql = "SELECT zone_name, zone_id
+// BOF Japanese Language Pack modification
+        if ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) {
+            $zoneName = 'zone_code AS zone_name';
+            $zoneOrdName = 'zone_id';
+        } else {
+            $zoneName = 'zone_name';
+            $zoneOrdName = 'zone_name';
+        }
+        $sql = "SELECT " . $zoneName . ", zone_id
                 FROM " . TABLE_ZONES . "
                 WHERE zone_country_id = " . (int)$countries->fields['zone_country_id'] . "
-                ORDER BY " . $zone_var_name; // For Japanese Language Pack
+                ORDER BY " . $zoneOrdName;
+// EOF Japanese Language Pack modification
         $results = $db->Execute($sql);
         $num_state = 1;
         foreach ($results as $state) {

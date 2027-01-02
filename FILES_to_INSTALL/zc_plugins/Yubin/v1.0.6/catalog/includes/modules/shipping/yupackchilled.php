@@ -161,7 +161,7 @@ class yupackchilled extends ZenShipping
         global $shipping;
 
         $selected = $a_yupack_time[0]['id'];
-        if (isset($_POST['yupackchilled_timespec'])) {
+        if (isset($_POST['yupackchilled_timespec']) && in_array($_POST['yupackchilled_timespec'], array_column($a_yupack_time, 'id'))) {
             $selected = $_POST['yupackchilled_timespec'];
         } elseif (is_array($shipping)) {
             list($module, $method) = explode('_', $shipping['id']);

@@ -25,6 +25,7 @@ $define = [
     'TEXT_INFO_TEMPLATE_AUTHOR' => 'テンプレート製作者：',
     'TEXT_INFO_TEMPLATE_DESCRIPTION' => 'テンプレートの概要：',
     'TEXT_INFO_TEMPLATE_INSTALLED' => 'テンプレートは利用可能',
+    'TEXT_INFO_LAYOUT_BOXES_NEXT_STEP' => 'テンプレートを変更した後は、レイアウトボックスを配置します。',
     'TEXT_INFO_HEADING_NEW_TEMPLATE' => 'テンプレートを言語に連携',
     'TEXT_INFO_INSERT_INTRO' => '言語に対して連携させるテンプレートを以下から選択',
     'IMAGE_NEW_TEMPLATE' => '言語とテンプレートの連携を作成',

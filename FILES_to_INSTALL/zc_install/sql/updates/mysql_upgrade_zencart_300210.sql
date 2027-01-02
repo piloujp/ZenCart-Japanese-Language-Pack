@@ -4,7 +4,7 @@
 # * @access private
 # * @copyright Copyright 2003-2026 Zen Cart Development Team
 # * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
-# * @version $Id: pilou2/piloujp 2026 DEC 28 Modified in v3.0.0-alpha1 $
+# * @version $Id: pilou2/piloujp 2026 DEC 28 Modified in v2.2.3 $
 #
 
 #PROGRESS_FEEDBACK:!TEXT=Purging caches ...

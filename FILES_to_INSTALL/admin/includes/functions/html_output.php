@@ -124,7 +124,7 @@ if (!function_exists('zen_image')) {
         return $image_html;
     }
     // end hook
-    if ($src === DIR_WS_CATALOG_IMAGES) {
+    if ($src === '' || $src === DIR_WS_CATALOG_IMAGES || $src === DIR_WS_CATALOG . DIR_WS_IMAGES) {
       return '';
     }
     $image = '<img src="' . $src . '" alt="' . zen_output_string($alt) . '"';
@@ -335,11 +335,17 @@ function zen_icon(string $icon, ?string $tooltip = null, string $size = '', bool
       }
 
 // BOF Japanese Language Pack modification
-      $zone_var_name = ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) ? 'zone_id' : 'zone_name';
-      $states = $db->Execute("SELECT zone_code AS zone_name, zone_id
+      if ($_SESSION['language'] === "japanese" && (int)$countries->fields['zone_country_id'] === zen_country_iso_to_id('JP')) {
+          $zoneName = 'zone_code AS zone_name';
+          $zoneOrdName = 'zone_id';
+      } else {
+          $zoneName = 'zone_name';
+          $zoneOrdName = 'zone_name';
+      }
+      $states = $db->Execute("SELECT " . $zoneName . ", zone_id
                               FROM " . TABLE_ZONES . "
                               WHERE zone_country_id = '" . $countries->fields['zone_country_id'] . "'
-                              ORDER BY " . $zone_var_name);
+                              ORDER BY " . $zoneOrdName);
 // EOF Japanese Language Pack modification
 
       $num_state = 1;

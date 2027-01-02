@@ -133,11 +133,10 @@ class ScriptedInstaller extends ScriptedInstallBase
                 (module, method, imple_date, update_date, quote_zone, quote_header)
             VALUES
                 ('Sagawa', 'Express', '" . $this->imple_date . "', NOW(), '" . json_encode($this->default_priceranks) . "', '" . json_encode($this->default_priceranks_headers) . "')
-            AS newshippingrates
             ON DUPLICATE KEY UPDATE
                 update_date = NOW(),
-                quote_zone = newshippingrates.quote_zone,
-                quote_header = newshippingrates.quote_header
+                quote_zone = VALUES(quote_zone),
+                quote_header = VALUES(quote_header)
             ;"
         );
 

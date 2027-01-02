@@ -14,7 +14,7 @@ function zen_parse_search_string($search_str = '', &$objects = [])
     $search_str = mb_trim(strtolower($search_str)); // For Japanese Language Pack
 
 // Break up $search_str on whitespace; quoted string will be reconstructed later
-    $pieces = mb_split('[[:space:]]+', $search_str); // For Japanese Language Pack
+    $pieces = preg_split('/[[:space:]\x{3000}]+/u', $search_str) ?? preg_split('/[[:space:]]+/', $search_str); // For Japanese Language Pack
     $objects = [];
     $tmpstring = '';
     $flag = '';

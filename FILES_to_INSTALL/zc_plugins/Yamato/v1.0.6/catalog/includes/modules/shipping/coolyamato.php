@@ -120,7 +120,7 @@ class coolyamato extends ZenShipping
                                 $this->quotes['module'] .= ', ' . $box_array[$b]['box_weight'] . TEXT_SHIPPING_WEIGHT . ', ' . $bgirth[$b] . 'cm';
                             }
                             if ($b == $shipping_num_boxes-1) {
-                                $this->quotes['module'] .= ')' . ' <span style="color:red;">' . ($_POST['coolyamato_type'] ?? '') . '</span>';
+                                $this->quotes['module'] .= ')' . ' <span style="color:red;">' . $this->get_cooltype() . '</span>';
                             }
                             $total_boxes_quote += $tmpQuote['cost'];
                         }
@@ -141,7 +141,7 @@ class coolyamato extends ZenShipping
             if (!isset($tmpQuote['error'])) {
                 // 配送時刻指定
                 $timespec = $this->get_timespec();
-                $cooltype = $_POST['coolyamato_type'] ?? MODULE_SHIPPING_COOLYAMATO_DEFAULT_COOLING;
+                $cooltype = $this->get_cooltype();
                 $tmpQuote['option'] = MODULE_SHIPPING_COOLYAMATO_CHOOSE_TYPE . zen_draw_pull_down_menu('coolyamato_type', $coolyamato_type, $cooltype,'style="width: 70px;"') .
                                       '&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;' .
                                       TEXT_TIME_SPECIFY . zen_draw_pull_down_menu('coolyamato_timespec', $a_yamato_time, $timespec,'style="width: 160px;"');
@@ -166,7 +166,7 @@ class coolyamato extends ZenShipping
         global $shipping;
 
         $selected = $a_yamato_time[0]['id'];
-        if (isset($_POST['coolyamato_timespec'])) {
+        if (isset($_POST['coolyamato_timespec']) && in_array($_POST['coolyamato_timespec'], array_column($a_yamato_time, 'id'))) {
             $selected = $_POST['coolyamato_timespec'];
         } elseif (is_array($shipping)) {
             list($module, $method) = explode('_', $shipping['id']);
@@ -175,6 +175,18 @@ class coolyamato extends ZenShipping
             }
         }
         return $selected;
+    }
+
+    /**
+     * Sanitize the cooling type choice
+     *
+     * @return string
+    **/
+    protected function get_cooltype()
+    {
+        global $coolyamato_type;
+
+        return (isset($_POST['coolyamato_type']) && in_array($_POST['coolyamato_type'], array_column($coolyamato_type, 'id')) ? $_POST['coolyamato_type'] : MODULE_SHIPPING_COOLYAMATO_DEFAULT_COOLING);
     }
 
     /**

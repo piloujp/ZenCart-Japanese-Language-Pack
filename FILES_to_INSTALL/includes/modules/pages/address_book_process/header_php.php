@@ -219,12 +219,12 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
 
 // BOF Japanese Language Pack modification
       if ($_SESSION['language'] == 'japanese') {
-        $sql_data_array[] = array('fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull');
-        $sql_data_array[] = array('fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull');
+        $sql_data_array[] = ['fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull'];
+        $sql_data_array[] = ['fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull'];
       }
-        $sql_data_array[] = array('fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull');
-        if (ACCOUNT_FAX_NUMBER == 'true') {
-          $sql_data_array[] = array('fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull');
+        $sql_data_array[] = ['fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull']);
+        if (zen_config('ACCOUNT_FAX_NUMBER') === 'true') {
+          $sql_data_array[] = ['fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull'];
         }
 // EOF Japanese Language Pack modification
 
@@ -250,12 +250,12 @@ if (isset($_POST['action']) && (($_POST['action'] == 'process') || ($_POST['acti
 
 // BOF Japanese Language Pack modification
       if ($_SESSION['language'] == 'japanese') {
-        $sql_data_array[] = array('fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull');
-        $sql_data_array[] = array('fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull');
+        $sql_data_array[] = ['fieldName'=>'entry_firstname_kana', 'value'=>$firstname_kana, 'type'=>'stringIgnoreNull'];
+        $sql_data_array[] = ['fieldName'=>'entry_lastname_kana', 'value'=>$lastname_kana, 'type'=>'stringIgnoreNull'];
       }
-        $sql_data_array[] = array('fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull');
+        $sql_data_array[] = ['fieldName'=>'entry_telephone', 'value'=>$entry_telephone, 'type'=>'stringIgnoreNull'];
         if (zen_config('ACCOUNT_FAX_NUMBER') === 'true') {
-          $sql_data_array[] = array('fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull');
+          $sql_data_array[] = ['fieldName'=>'entry_fax', 'value'=>$entry_fax, 'type'=>'stringIgnoreNull'];
         }
 // EOF Japanese Language Pack modification
 

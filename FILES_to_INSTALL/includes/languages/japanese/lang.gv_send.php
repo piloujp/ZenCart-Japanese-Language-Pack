@@ -23,7 +23,7 @@ $define = [
     'EMAIL_GV_MESSAGE' => 'メッセージ：',
     'EMAIL_GV_SEND_TO' => '%s様、こんにちは。',
     'EMAIL_GV_REDEEM' => '以下のURLをクリックすると、この' . TEXT_GV_NAME . 'を引き換えることができます。また、当ショップで直接' . TEXT_GV_REDEEM . '：%s を入力していただくことでも引き換えることもできます。' . "\n\n" . '',
-    'EMAIL_GV_VISIT' => 'または',
+    'EMAIL_GV_LINK' => '特典を利用するには、こちらをクリックしてください。',
     'EMAIL_GV_FIXED_FOOTER' => '上記のURLをクリックしてもうまく' . TEXT_GV_NAME . 'の引き換えができない場合は' . "\n" .
                                 'お手数ですがこの' . TEXT_GV_NAME . 'の' . TEXT_GV_REDEEM . 'を当ショップにて入力してください。',
     'EMAIL_GV_SHOP_FOOTER' => '',

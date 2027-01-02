@@ -8,7 +8,7 @@
 
 $define = [
     'HEADING_TITLE' => '注文管理',
-    'HEADING_TITLE_DETAILS' => '注文詳細',
+    'HEADING_TITLE_DETAILS' => '注文詳細（#%u）',
     'HEADING_TITLE_SEARCH' => '注文ID：',
     'HEADING_TITLE_STATUS' => 'ステータス：',
     'HEADING_TITLE_SEARCH_DETAIL_ORDERS_PRODUCTS' => '商品名や商品ID、商品型番での検索',

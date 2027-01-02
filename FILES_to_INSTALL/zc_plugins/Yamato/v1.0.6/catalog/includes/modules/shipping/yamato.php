@@ -163,7 +163,7 @@ class yamato extends ZenShipping
         global $shipping;
 
         $selected = $a_yamato_time[0]['id'];
-        if (isset($_POST['yamato_timespec'])) {
+        if (isset($_POST['yamato_timespec']) && in_array($_POST['yamato_timespec'], array_column($a_yamato_time, 'id'))) {
             $selected = $_POST['yamato_timespec'];
         } elseif (is_array($shipping)) {
             list($module, $method) = explode('_', $shipping['id']);

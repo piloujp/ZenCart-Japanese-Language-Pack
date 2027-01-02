@@ -215,11 +215,10 @@ class ScriptedInstaller extends ScriptedInstallBase
                 ('Yubin', 'jpparcelems', '" . $this->imple_date . "', NOW(), '" . json_encode($this->default_jpparcelems) . "', '" . json_encode($this->default_jpparcelems_headers) . "'),
                 ('Yubin', 'Yupack', '" . $this->yupack_imple_date . "', NOW(), '" . json_encode($this->default_yupack_pricerank) . "', '" . json_encode($this->default_yupack_priceranks_headers) . "'),
                 ('Yubin', 'YupackChilled', '" . $this->yupack_imple_date . "', NOW(), '" . json_encode($this->default_yupackchilled_surcharge) . "', '" . json_encode($this->default_yupackchilled_headers) . "')
-            AS newshippingrates
             ON DUPLICATE KEY UPDATE
                 update_date = NOW(),
-                quote_zone = newshippingrates.quote_zone,
-                quote_header = newshippingrates.quote_header
+                quote_zone = VALUES(quote_zone),
+                quote_header = VALUES(quote_header)
             ;"
         );
 

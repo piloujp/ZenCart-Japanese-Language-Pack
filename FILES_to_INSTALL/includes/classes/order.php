@@ -583,7 +583,7 @@ class order extends base
             ];
         } elseif (!is_null($deliveryKey)) {
             $this->delivery = self::getAddress($customerAddresses, $deliveryKey);
-            $this->delivery['timespec'] = (isset($_SESSION['shipping']['timespec'])) ? $_SESSION['shipping']['timespec'] : '';
+            $this->delivery['timespec'] = (isset($_SESSION['shipping']['timespec'])) ? $_SESSION['shipping']['timespec'] : ''; // For Japanese Language Pack
         }
 
         if (!is_null($billKey)) {
@@ -983,7 +983,7 @@ class order extends base
                 'text' => $zf_ot_modules[$i]['text'],
                 'value' => (is_numeric($zf_ot_modules[$i]['value'])) ? $zf_ot_modules[$i]['value'] : '0',
                 'class' => $zf_ot_modules[$i]['code'],
-                'sort_order' => $zf_ot_modules[$i]['sort_order'],
+                'sort_order' => (int)$zf_ot_modules[$i]['sort_order'],
             ];
 
             zen_db_perform(TABLE_ORDERS_TOTAL, $sql_data_array);

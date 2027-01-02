@@ -161,7 +161,7 @@ class sagawa extends ZenShipping
         global $shipping;
 
         $selected = $a_sagawa_time[0]['id'];
-        if (isset($_POST['sagawa_timespec'])) {
+        if (isset($_POST['sagawa_timespec']) && in_array($_POST['sagawa_timespec'], array_column($a_sagawa_time, 'id'))) {
             $selected = $_POST['sagawa_timespec'];
         } elseif (is_array($shipping)) {
             list($module, $method) = explode('_', $shipping['id']);

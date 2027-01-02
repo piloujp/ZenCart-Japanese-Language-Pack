@@ -639,7 +639,7 @@ if ($action === 'edit' || $action === 'update') {
                     <?= zen_draw_input_field(
                         'customers_telephone',
                         htmlspecialchars(
-                            $cInfo->customers_telephone,
+                            (string)$cInfo->customers_telephone,
                             ENT_COMPAT,
                             CHARSET,
                             true
