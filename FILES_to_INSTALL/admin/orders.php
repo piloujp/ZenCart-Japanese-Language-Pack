@@ -758,7 +758,7 @@ if (!empty($action) && $order_exists === true) {
                                 <td><?php echo zen_address_format($order->billing['format_id'], $order->billing, 1, '', '<br>');
                                     echo !empty($order->billing['name_kana']) ? '<br><small>' . ENTRY_NAME_KANA . zen_output_string_protected($order->billing['name_kana']) . '</small>' : '';
                                     echo !empty($order->billing['telephone']) ? '<br><small>' . ENTRY_TELEPHONE_NUMBER . zen_output_string_protected($order->billing['telephone']) . '</small>' : '';
-                                    echo (!empty($order->delivery['fax']) && $order->delivery['fax'] != $order->delivery['telephone']) ? '<br><small>' . ENTRY_FAX_NUMBER . zen_output_string_protected($order->delivery['fax']) . '</small>' : '';
+                                    echo (!empty($order->billing['fax']) && $order->billing['fax'] != $order->billing['telephone']) ? '<br><small>' . ENTRY_FAX_NUMBER . zen_output_string_protected($order->billing['fax']) . '</small>' : '';
                                     ?>
                                 </td>
 <?php // EOF Japanese Language Pack modification ?>

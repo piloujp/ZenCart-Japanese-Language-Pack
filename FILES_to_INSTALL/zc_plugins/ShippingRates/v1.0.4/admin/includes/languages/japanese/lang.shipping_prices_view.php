@@ -20,5 +20,6 @@ $define = [
     'SHIPPING_RATES_ZONE_ONLY_RATES' => '料金',
     'SHIPPING_RATES_SIZE_ONLY_TITLE' => '寸法：',
     'SHIPPING_RATES_SIZE_ONLY_RATES' => '料金：',
+    'SHIPPING_RATES_ERROR_NON_NUMERIC' => 'エラー：数値以外の値が入力されました！数値のみ入力可能です。',
 ];
 return $define;

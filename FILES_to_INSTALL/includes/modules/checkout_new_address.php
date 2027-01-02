@@ -156,9 +156,9 @@ if (isset($_POST['action']) && ($_POST['action'] === 'submit')) {
         $telephone = zen_db_prepare_input($_POST['telephone']);
         if (strlen($telephone) < ENTRY_TELEPHONE_MIN_LENGTH) {
           $error = true;
-          $messageStack->add('create_account', ENTRY_TELEPHONE_NUMBER_ERROR);
+          $messageStack->add('checkout_address', ENTRY_TELEPHONE_NUMBER_ERROR);
         }
-        $fax = zen_db_prepare_input($_POST['fax']);
+        $fax = zen_db_prepare_input($_POST['fax'] ?? '');
 // EOF Japanese Language Pack modification
 
         // the new-address form is hidden once the address book is full, but the POST can still be sent directly

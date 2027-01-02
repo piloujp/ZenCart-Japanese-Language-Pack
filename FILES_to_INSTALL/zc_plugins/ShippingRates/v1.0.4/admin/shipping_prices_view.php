@@ -21,10 +21,16 @@ if (isset($_POST['saverates'])) {
             $newrates_key = ($i < 9) ? 'N0' . $i + 1 : 'N' . $i + 1;
         }
         while (isset($_POST['rate'][$i . '-' . $j])) {
+            $newrate = $_POST['rate'][$i . '-' . $j];
+            if (!is_numeric($newrate) || $newrate < 0) {
+                $messageStack->add_session(SHIPPING_RATES_ERROR_NON_NUMERIC, 'error');
+                $getParam = $_GET['tid'] ? 'tid=' . (int)$_GET['tid'] . '#rate' . (int)$_GET['tid'] : '';
+                zen_redirect(zen_href_link(FILENAME_SHIPPING_PRICES_VIEW, $getParam));
+            }
             if ($_POST['method'] === 'YupackChilled' || $_POST['method'] === 'CoolTakyubin') {
-                $newrates[] = (int)$_POST['rate'][$i . '-' . $j];
+                $newrates[] = (float)$newrate;
             } else {
-                $newrates[$newrates_key][] = $_POST['rate'][$i . '-' . $j];
+                $newrates[$newrates_key][] = (float)$newrate;
             }
             $j++;
         }
@@ -34,18 +40,19 @@ if (isset($_POST['saverates'])) {
     if (!empty($_POST['imple_date'])) {
     $rates_update =
         "UPDATE " . TABLE_SHIPPING_RATES . " t1
-        SET t1.imple_date = :imd:, t1.update_date = NOW(), t1.quote_zone = '" . json_encode($newrates) . "'
+        SET t1.imple_date = :imd:, t1.update_date = NOW(), t1.quote_zone = :rates:
         WHERE id = :tid:
         ";
     $rates_update = $db->bindVars($rates_update, ':imd:', $_POST['imple_date'], 'string');
     } else {
         $rates_update =
             "UPDATE " . TABLE_SHIPPING_RATES . " t1
-            SET t1.update_date = NOW(), t1.quote_zone = '" . json_encode($newrates) . "'
+            SET t1.update_date = NOW(), t1.quote_zone = :rates:
             WHERE id = :tid:
             ";
     }
     $rates_update = $db->bindVars($rates_update, ':tid:', $_POST['tid'], 'integer');
+    $rates_update = $db->bindVars($rates_update, ':rates:', json_encode($newrates), 'string');
     $result = $db->Execute($rates_update);
     if (!$result) {
         $messageStack->add_session(SHIPPING_RATES_ERROR_SHIPPING_DATA_NOT_SAVED, 'error');

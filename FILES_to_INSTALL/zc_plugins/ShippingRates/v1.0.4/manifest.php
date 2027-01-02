@@ -1,6 +1,6 @@
 <?php
 return [
-    'pluginVersion' => 'v1.0.3',
+    'pluginVersion' => 'v1.0.4',
     'pluginName' => "Shipping Rates Editor",
     'pluginDescription' => 'With this plugin, it is possible to view and edit Japanese shipping modules rates.',
     'pluginAuthor' => 'piloujp',

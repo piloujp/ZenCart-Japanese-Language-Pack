@@ -579,6 +579,7 @@ class order extends base
                 'format_id' => 0,
                 'telephone' => '', // For Japanese Language Pack
                 'fax' => '', // For Japanese Language Pack
+                'timespec' => '', // For Japanese Language Pack
             ];
         } elseif (!is_null($deliveryKey)) {
             $this->delivery = $this->getAddress($customerAddresses, $deliveryKey);

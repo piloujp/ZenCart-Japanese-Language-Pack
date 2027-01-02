@@ -20,5 +20,6 @@ $define = [
     'SHIPPING_RATES_ZONE_ONLY_RATES' => 'Rates',
     'SHIPPING_RATES_SIZE_ONLY_TITLE' => 'Size:',
     'SHIPPING_RATES_SIZE_ONLY_RATES' => 'Rates:',
+    'SHIPPING_RATES_ERROR_NON_NUMERIC' => 'Error: a non numeric value was entered! Only numbers are acceptable.',
 ];
 return $define;
